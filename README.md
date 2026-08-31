@@ -11,7 +11,7 @@
 | Харнес (3 навыка × 4 контекста) | `test_gemma_m2.zsh` |
 | Сырые прогоны (запросы/ответы/код/вердикты) | `results/<timestamp>/` |
 | Статья для Habr + графики | `habr-post/` |
-| Генерация графиков | `habr-post/make_charts.R` (R + tidyverse/ggplot2, данные в скрипте) |
+| Генерация графиков | `habr-post/make_charts.R` (R + tidyverse/ggplot2) · единый Rmd: `habr-post/habr-gemma-backends-2026-08.Rmd` (текст+код, рендер: `knitr::knit()` или `rmarkdown::render()`) |
 | Полная вики-история кампании | Obsidian: `Gemma 4 M2 Benchmarks.md`, `Llama.cpp Tuning.md` |
 
 ## Харнес: `test_gemma_m2.zsh`
