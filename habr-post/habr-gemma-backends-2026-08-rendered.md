@@ -43,55 +43,35 @@ backend_colors <- c(
 )
 ctx_levels <- c("4K", "8K", "16K", "32K")
 
-walltime <- tibble::tribble(
-  ~ctx,        ~llama.cpp, ~mlx.lm, ~Ollama.MLX, ~AX.Engine,
-  "4K",        66.5,       NA,      NA,          57.3,
-  "8K",        128.5,      445.8,   NA,          147.5,
-  "16K",       708,        669,     364,         267,
-  "32K",       2413,       1257,    658,         NA
-) |>
-  pivot_longer(-ctx, names_to = "backend", values_to = "seconds") |>
-  mutate(ctx = factor(ctx, levels = ctx_levels),
-         backend = recode(backend, llama.cpp = "llama.cpp", mlx.lm = "mlx-lm",
-                          Ollama.MLX = "Ollama+MLX", AX.Engine = "AX Engine"))
+# Данные: единый CSV (data/benchmarks.csv) — замеры кампании 2026-08
+bench <- read.csv(file.path("data", "benchmarks.csv"), stringsAsFactors = FALSE)
 
-prefill <- tibble::tribble(
-  ~ctx,        ~llama.cpp, ~mlx.lm, ~Ollama.MLX, ~AX.Engine,
-  "4K",        99,         NA,      NA,          65,
-  "8K",        54,         NA,      NA,          43,
-  "16K",       20,         25,      100,         49,
-  "32K",       12,         25,      100,         NA
-) |>
-  pivot_longer(-ctx, names_to = "backend", values_to = "tps") |>
+walltime <- bench |>
+  filter(metric == "walltime_search_sec") |>
+  rename(seconds = value) |>
   mutate(ctx = factor(ctx, levels = ctx_levels),
-         backend = recode(backend, llama.cpp = "llama.cpp", mlx.lm = "mlx-lm",
-                          Ollama.MLX = "Ollama+MLX", AX.Engine = "AX Engine"))
+         backend = factor(backend, levels = names(backend_colors)))
 
-gen <- tibble::tribble(
-  ~backend,       ~tps, ~lo, ~hi,
-  "llama.cpp",    3.5,  2.6, 4.1,
-  "mlx-lm",       2.3,  2.0, 2.6,
-  "Ollama+MLX",   5.0,  4.0, 8.0
-) |>
+prefill <- bench |>
+  filter(metric == "prefill_tps") |>
+  rename(tps = value) |>
+  mutate(ctx = factor(ctx, levels = ctx_levels),
+         backend = factor(backend, levels = names(backend_colors)))
+
+gen <- bench |>
+  filter(metric == "gen_tps") |>
+  rename(tps = value) |>
   mutate(backend = factor(backend, levels = names(backend_colors)))
 
-code <- tibble::tribble(
-  ~ctx, ~backend,     ~seconds,
-  "4K", "llama.cpp",  453,
-  "4K", "Ollama+MLX", 666,
-  "8K", "llama.cpp",  1539,
-  "8K", "Ollama+MLX", 642
-) |>
+code <- bench |>
+  filter(metric == "code_sec") |>
+  rename(seconds = value) |>
   mutate(ctx = factor(ctx, levels = c("4K", "8K")),
          backend = factor(backend, levels = names(backend_colors)))
 
-thinking <- tibble::tribble(
-  ~backend,    ~tokens,
-  "AX Engine", 35,
-  "llama.cpp", 164,
-  "mlx-lm",    304,
-  "Ollama+MLX", 1337
-) |>
+thinking <- bench |>
+  filter(metric == "thinking_tokens") |>
+  rename(tokens = value) |>
   mutate(backend = factor(backend, levels = names(backend_colors)))
 ```
 
