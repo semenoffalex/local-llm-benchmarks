@@ -64,6 +64,10 @@ thinking <- bench |>
   rename(tokens = value) |>
   mutate(backend = factor(backend, levels = names(backend_colors)))
 
+reuse <- bench |>
+  filter(metric == "prefix_reuse_ratio") |>
+  mutate(backend = factor(backend, levels = names(backend_colors)))
+
 # ---------------------------------------------------------------------------
 # 01. Wall-time по бэкендам (log-шкала)
 # ---------------------------------------------------------------------------
@@ -174,6 +178,26 @@ p_thinking <- thinking |>
   theme_minimal(base_size = 13) +
   theme(legend.position = "none")
 ggsave(file.path(OUT, "05_thinking.png"), p_thinking,
+       width = 9, height = 5.2, dpi = 130, bg = "white")
+
+# ---------------------------------------------------------------------------
+# 06. Prefix reuse (ratio turn1/turn2, одинаковый 8k-префикс)
+# ---------------------------------------------------------------------------
+p_reuse <- reuse |>
+  ggplot(aes(x = backend, y = value, fill = backend)) +
+  geom_col(alpha = 0.85, width = 0.55) +
+  geom_text(aes(label = sprintf("%.1fx", value)), vjust = -0.5, size = 4) +
+  scale_fill_manual(values = backend_colors) +
+  coord_cartesian(ylim = c(0, 15)) +
+  labs(
+    title    = "Prefix reuse: oMLX — единственный с реальным реюзом",
+    subtitle = "Ускорение тёплого запроса (тот же 8k-префикс + хвост диалога), ×",
+    x        = NULL,
+    y        = "Ускорение тёплого запроса, ×"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "none")
+ggsave(file.path(OUT, "06_reuse.png"), p_reuse,
        width = 9, height = 5.2, dpi = 130, bg = "white")
 
 cat("charts written to", normalizePath(OUT), "\n")
