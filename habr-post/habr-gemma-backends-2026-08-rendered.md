@@ -36,6 +36,7 @@
 
 ``` r
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr); library(tidyr) })
+source("theme_wong.R")
 
 backend_colors <- c(
   "llama.cpp"  = "#c0392b", "mlx-lm" = "#8e44ad",
@@ -102,7 +103,7 @@ walltime |>
   labs(title = "Wall-time по бэкендам", subtitle = "Время полного ответа (search), сек — лог-шкала",
        x = "Контекст (filler + задача), токенов", y = "Время ответа, сек (log)",
        color = "Бэкенд") +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "bottom")
 ```
 
@@ -130,7 +131,7 @@ prefill |>
   scale_color_manual(values = backend_colors) +
   labs(title = "Префилл", subtitle = "Скорость ингеста промпта, ток/с",
        x = "Контекст, токенов", y = "Скорость префилла, ток/с", color = "Бэкенд") +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "bottom")
 ```
 
@@ -153,7 +154,7 @@ gen |>
   coord_cartesian(ylim = c(0, 9.2)) +
   labs(title = "Генерация", subtitle = "Чистая генерация, ток/с; голый mlx-lm без MTP — медленнее всех",
        x = NULL, y = "Чистая генерация, ток/с") +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "none")
 ```
 
@@ -174,7 +175,7 @@ code |>
   coord_cartesian(ylim = c(0, 1700)) +
   labs(title = "Code-тест", subtitle = "Шум thinking-токенов: разброс длины рассуждений у одной модели — до ×2.3",
        x = "Контекст", y = "Время code-теста, сек", fill = "Бэкенд") +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "bottom")
 ```
 
@@ -199,7 +200,7 @@ thinking |>
   coord_cartesian(ylim = c(0, 1500)) +
   labs(title = "Thinking-токены", subtitle = "Completion-токенов на один поисковый ответ @16K",
        x = NULL, y = "Completion-токены на ответ") +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "none")
 ```
 
@@ -228,7 +229,7 @@ reuse |>
   coord_cartesian(ylim = c(0, 15)) +
   labs(title = "Prefix reuse", subtitle = "Ускорение тёплого запроса (тот же 8k-префикс + хвост), ×",
        x = NULL, y = "Ускорение тёплого запроса, ×") +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "none")
 ```
 

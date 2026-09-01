@@ -14,6 +14,9 @@ suppressPackageStartupMessages({
   library(tidyr)
 })
 
+# Тема Wong (WSJ-стиль) из MiscR — источник: github.com/semenoffalex/MiscR
+source("theme_wong.R")
+
 OUT <- file.path("charts")
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 
@@ -84,7 +87,7 @@ p_walltime <- walltime |>
     y        = "Время ответа, сек (log)",
     color    = "Бэкенд"
   ) +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "bottom")
 ggsave(file.path(OUT, "01_walltime.png"), p_walltime,
        width = 9, height = 5.2, dpi = 130, bg = "white")
@@ -108,7 +111,7 @@ p_prefill <- prefill |>
     y        = "Скорость префилла, ток/с",
     color    = "Бэкенд"
   ) +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "bottom")
 ggsave(file.path(OUT, "02_prefill.png"), p_prefill,
        width = 9, height = 5.2, dpi = 130, bg = "white")
@@ -132,7 +135,7 @@ p_gen <- gen |>
     y        = "Чистая генерация, ток/с",
     fill     = "Бэкенд"
   ) +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "none")
 ggsave(file.path(OUT, "03_gen.png"), p_gen,
        width = 9, height = 5.2, dpi = 130, bg = "white")
@@ -154,7 +157,7 @@ p_code <- code |>
     y        = "Время code-теста, сек",
     fill     = "Бэкенд"
   ) +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "bottom")
 ggsave(file.path(OUT, "04_code.png"), p_code,
        width = 9, height = 5.2, dpi = 130, bg = "white")
@@ -175,7 +178,7 @@ p_thinking <- thinking |>
     y        = "Completion-токены на ответ",
     fill     = "Бэкенд"
   ) +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "none")
 ggsave(file.path(OUT, "05_thinking.png"), p_thinking,
        width = 9, height = 5.2, dpi = 130, bg = "white")
@@ -195,7 +198,7 @@ p_reuse <- reuse |>
     x        = NULL,
     y        = "Ускорение тёплого запроса, ×"
   ) +
-  theme_minimal(base_size = 13) +
+  theme_wong(style = "regal", base_size = 13) +
   theme(legend.position = "none")
 ggsave(file.path(OUT, "06_reuse.png"), p_reuse,
        width = 9, height = 5.2, dpi = 130, bg = "white")
