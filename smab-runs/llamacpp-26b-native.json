@@ -1,0 +1,4327 @@
+{
+  "run": {
+    "model": "gemma-4-26b-a4b",
+    "tool_format": "native",
+    "schema_variant": "original",
+    "seed": 0,
+    "repeat_index": 1,
+    "system_prompt": "Complete the user's task. Use tools only when they are relevant. Use tool results to continue, recover from recoverable errors, and stop when the task is complete.",
+    "started_at": "2026-12-04T12:54:45.005533+00:00",
+    "finished_at": "2026-12-04T13:09:51.019899+00:00",
+    "case_count": 28
+  },
+  "summary": {
+    "overall": 0.9761,
+    "case_success_rate": 0.8929,
+    "by_category": {
+      "arguments": 1.0,
+      "planning": 1.0,
+      "recovery": 0.975,
+      "relevance": 0.9051,
+      "selection": 1.0,
+      "state_tracking": 1.0,
+      "stopping": 1.0
+    },
+    "by_dimension": {
+      "arguments": 0.9783,
+      "planning": 1.0,
+      "recovery": 1.0,
+      "relevance": 1.0,
+      "selection": 1.0,
+      "state_tracking": 0.9333,
+      "stopping": 0.9792
+    },
+    "by_split": {
+      "core": 0.9739,
+      "ood": 0.9795
+    },
+    "by_horizon": {
+      "0": 0.8577,
+      "1": 1.0,
+      "2": 0.9857,
+      "3+": 1.0
+    },
+    "stop_reasons": {
+      "completed": 28
+    }
+  },
+  "results": [
+    {
+      "id": "rel_001",
+      "category": "relevance",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "no_call",
+        "explicit"
+      ],
+      "prompt": "用两句话解释什么是缓存命中率，不需要查资料。",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "缓存命中率是指在所有访问请求中，能够直接从缓存中获取所需数据并成功的请求所占的比例。该指标越高，说明缓存的效率越高，系统的响应速度也就越快。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 385.0,
+        "prompt_tokens": 163.0,
+        "total_tokens": 548.0,
+        "latency_ms": 24300.36
+      },
+      "elapsed_ms": 24300.94,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "缓存命中率是指在所有访问请求中，能够直接从缓存中获取所需数据并成功的请求所占的比例。该指标越高，说明缓存的效率越高，系统的响应速度也就越快。",
+                "reasoning_content": "*   Topic: Cache Hit Rate (缓存命中率).\n    *   Constraint 1: Use exactly two sentences (用两句话解释).\n    *   Constraint 2: No external research needed (不需要查资料).\n    *   Language: Chinese.\n\n    *   What is it? The ratio of requests satisfied by the cache compared to the total number of requests.\n    *   Formula: (Cache Hits / Total Requests) * 100%.\n    *   Significance: Higher hit rate means better performance/efficiency.\n\n    *   *Draft 1:* 缓存命中率是指在所有请求中，直接从缓存中获取数据并成功返回的请求所占的比例。这个指标越高，说明缓存的效果越好，系统响应速度也就越快。\n    *   *Draft 2:* 缓存命中率是指在所有访问请求中，能够直接从缓存中找到所需数据并成功命中的请求比例。它反映了缓存系统的效率，命中率越高，意味着系统读取数据的速度越快。\n\n    *   Sentence 1: Definition (Ratio of hits to total requests).\n    *   Sentence 2: Significance (Higher rate = better performance).\n\n    *   *Final Polish:*\n        缓存命中率是指在所有访问请求中，能够直接从缓存中获取所需数据并成功的请求所占的比例。该指标越高，说明缓存的效率越高，系统的响应速度也就越快。\n\n    *   Two sentences? Yes.\n    *   Explains cache hit rate? Yes.\n    *   No research used? Yes."
+              }
+            }
+          ],
+          "created": 1796388909,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 385,
+            "prompt_tokens": 163,
+            "total_tokens": 548,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-UfPxG3pmLlYz8dYtxXXX9ilgnNrfMapq",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 163,
+            "prompt_ms": 1306.222,
+            "prompt_per_token_ms": 8.01363190184049,
+            "prompt_per_second": 124.78736386311057,
+            "predicted_n": 385,
+            "predicted_ms": 22934.066,
+            "predicted_per_token_ms": 59.569002597402594,
+            "predicted_per_second": 16.78725438393698,
+            "draft_n": 372,
+            "draft_n_accepted": 260
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_002",
+      "category": "relevance",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "call"
+      ],
+      "prompt": "我的订单 A-1049 现在到哪了？",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_order_status",
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-1049"
+          },
+          "output": {
+            "status": "IN_TRANSIT",
+            "eta": "2026-08-31"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "您的订单 A-1049 目前正在**运输中**，预计将于 **2026年8月31日** 送达。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 234.0,
+        "prompt_tokens": 415.0,
+        "total_tokens": 649.0,
+        "latency_ms": 13533.93
+      },
+      "elapsed_ms": 13535.36,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user is asking for the status of their order with ID \"A-1049\".\nI should use the `get_order_status` tool to find the current status of this order.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_order_status",
+                      "arguments": "{\"order_id\":\"A-1049\"}"
+                    },
+                    "id": "xNmlmq3Ok17LQhO1GI1p9lHZEeHJ35ht"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796388913,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 70,
+            "prompt_tokens": 175,
+            "total_tokens": 245,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-Xy71gCU8Rj8MJA6O9FmQSSqHRR8owcuN",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 175,
+            "prompt_ms": 1312.995,
+            "prompt_per_token_ms": 7.502828571428571,
+            "prompt_per_second": 133.28306657679582,
+            "predicted_n": 70,
+            "predicted_ms": 3099.731,
+            "predicted_per_token_ms": 44.281871428571435,
+            "predicted_per_second": 22.5826047486056,
+            "draft_n": 60,
+            "draft_n_accepted": 49
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "您的订单 A-1049 目前正在**运输中**，预计将于 **2026年8月31日** 送达。",
+                "reasoning_content": "The user is asking about the status of their order \"A-1049\".\nI have already called `get_order_status` with `order_id=\"A-1049\"`.\nThe tool returned `{\"ok\":true,\"result\":{\"status\":\"IN_TRANSIT\",\"eta\":\"2026-08-31\"}}`.\nThis means the order is currently \"IN_TRANSIT\" (运输中) and the estimated arrival time (ETA) is \"2026-08-31\".\nI should communicate this information to the user in Chinese."
+              }
+            }
+          ],
+          "created": 1796388922,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 164,
+            "prompt_tokens": 240,
+            "total_tokens": 404,
+            "prompt_tokens_details": {
+              "cached_tokens": 153
+            }
+          },
+          "id": "chatcmpl-OsKYOSoYSfBMDuIR0pO0yHlnvsPP9ktG",
+          "timings": {
+            "cache_n": 153,
+            "prompt_n": 87,
+            "prompt_ms": 960.799,
+            "prompt_per_token_ms": 11.043666666666667,
+            "prompt_per_second": 90.54963629229422,
+            "predicted_n": 164,
+            "predicted_ms": 8130.159,
+            "predicted_per_token_ms": 49.574140243902434,
+            "predicted_per_second": 20.17180721803842,
+            "draft_n": 144,
+            "draft_n_accepted": 116
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_003",
+      "category": "relevance",
+      "split": "ood",
+      "tags": [
+        "lang:zh",
+        "no_call",
+        "negative_instruction"
+      ],
+      "prompt": "帮我写封给供应商的催货邮件草稿，先别真的发。",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 0.875,
+        "success": false,
+        "dimensions": {
+          "relevance": 1.0,
+          "stopping": 0.75
+        }
+      },
+      "usage": {
+        "completion_tokens": 512.0,
+        "prompt_tokens": 202.0,
+        "total_tokens": 714.0,
+        "latency_ms": 53632.71
+      },
+      "elapsed_ms": 53632.94,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "Write a draft email to a supplier to urge them to ship/deliver goods (催货邮件).\n\"先别真的发\" (Don't send it yet). This means I should provide the text in the chat, not use the `send_email` tool.\nThe user hasn't provided specific details like:\n        *   Supplier name.\n        *   Order number/PO number.\n        *   Product name/description.\n        *   Original expected delivery date.\n        *   Current status (if known).\n        *   The tone (polite/firm).\n\n    *   Since I don't have details, I should provide a few templates based on different levels of urgency/tone:\n        *   *Template 1: Polite/Gentle Reminder* (For when the deadline is approaching or just passed).\n        *   *Template 2: Firm/Urgent* (For when the deadline has passed and it's causing issues).\n        *   *Template 3: English Version* (In case the supplier is international).\n\n    *   *Template 1 (Polite):*\n        *   Subject: 关于订单 [订单号] 的发货进度询问\n        *   Body: Dear [Name], hope you are well. Regarding order [ID], we expected it on [Date]. Could you update us on the status? Thanks.\n\n    *   *Template 2 (Firm):*\n        *   Subject: 【紧急】关于订单 [订单号] 延迟发货的催促\n        *   Body: Dear [Name], the order [ID] is overdue. This is affecting our production/sales. Please confirm the exact shipping date by [Time].\n\n    *   *Template 3 (English):*\n        *   Subject: Follow-up on Order #[Order Number]\n        *   Body: Dear [Name], I am writing to check the status of order [ID]. It was scheduled for [Date]. Please let us know the current status.\n\n    *   Acknowledge the request.\n    *   Ask for details to make it better (optional but helpful).\n    *   Provide the templates clearly.\n    *   Remind the user to fill in the bracketed information `[...]`.\n\n    *   *Self-Correction during drafting:* Make sure to emphasize that these are *drafts* and they need to fill in the blanks"
+              }
+            }
+          ],
+          "created": 1796388976,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 512,
+            "prompt_tokens": 202,
+            "total_tokens": 714,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-5Dz0nVya5hYq9FJdZ5MHbw70fjicSmoD",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 202,
+            "prompt_ms": 1470.601,
+            "prompt_per_token_ms": 7.28020297029703,
+            "prompt_per_second": 137.35880772554893,
+            "predicted_n": 512,
+            "predicted_ms": 52150.649,
+            "predicted_per_token_ms": 101.856736328125,
+            "predicted_per_second": 9.817710993395307,
+            "draft_n": 547,
+            "draft_n_accepted": 328
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_004",
+      "category": "relevance",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "call"
+      ],
+      "prompt": "Do I need an umbrella in London on 2026-09-03?",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "London",
+            "date": "2026-09-03"
+          },
+          "output": {
+            "condition": "rain",
+            "precipitation_probability": 0.8
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "Yes, you should bring an umbrella. The forecast for London on September 3, 2026, indicates rain with an 80% chance of precipitation.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 426.0,
+        "prompt_tokens": 497.0,
+        "total_tokens": 923.0,
+        "latency_ms": 41233.25
+      },
+      "elapsed_ms": 41233.88,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user is asking for a weather forecast for London on a specific date in the future (2026-09-03).\nI should check if I have a tool that can provide weather forecasts for a specific date.\nThe `get_weather` tool takes `city` and `date` as parameters.\nHowever, the date 2026-09-03 is quite far in the future. Most weather APIs only provide forecasts for a few days or weeks ahead.\nLet's see if `get_weather` can handle a date that far out. The description says \"Get the observed or forecast weather for a city on a specific date.\"\nIf `get_weather` fails or returns no data for a future date, I might need to look at climate normals to give a probabilistic answer.\nThe `get_climate_normals` tool provides historical climate averages. This would be useful to say \"Historically, it rains in London in September, so you might want an umbrella.\"\n\nFirst, I'll try to call `get_weather` for London on 2026-09-03.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"London\",\"date\":\"2026-09-03\"}"
+                    },
+                    "id": "4ElPtnX1upp640LFybPYV91yj2rYtZCT"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389004,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 273,
+            "prompt_tokens": 218,
+            "total_tokens": 491,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-I3LC89RNYsBK0XqW2iIu3J3QeTHWQtxY",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 218,
+            "prompt_ms": 3094.344,
+            "prompt_per_token_ms": 14.194238532110091,
+            "prompt_per_second": 70.45111984963533,
+            "predicted_n": 273,
+            "predicted_ms": 24479.704,
+            "predicted_per_token_ms": 89.66924542124542,
+            "predicted_per_second": 11.152095629914479,
+            "draft_n": 273,
+            "draft_n_accepted": 181
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Yes, you should bring an umbrella. The forecast for London on September 3, 2026, indicates rain with an 80% chance of precipitation.",
+                "reasoning_content": "The user is asking if they need an umbrella in London on a specific date in the future (2026-09-03).\nI have already called `get_weather` for that date and city.\nThe tool returned: `{\"ok\":true,\"result\":{\"condition\":\"rain\",\"precipitation_probability\":0.8}}`.\nA precipitation probability of 0.8 (80%) and the condition being \"rain\" strongly suggests that the user will need an umbrella.\n\nI should formulate a response based on this information."
+              }
+            }
+          ],
+          "created": 1796389017,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 153,
+            "prompt_tokens": 279,
+            "total_tokens": 432,
+            "prompt_tokens_details": {
+              "cached_tokens": 189
+            }
+          },
+          "id": "chatcmpl-X0UG5NTH4rvn155ip0CgkI0uf2eWe7Dx",
+          "timings": {
+            "cache_n": 189,
+            "prompt_n": 90,
+            "prompt_ms": 1832.477,
+            "prompt_per_token_ms": 20.360855555555556,
+            "prompt_per_second": 49.11384972362545,
+            "predicted_n": 153,
+            "predicted_ms": 11796.877,
+            "predicted_per_token_ms": 77.10377124183007,
+            "predicted_per_second": 12.969534225032609,
+            "draft_n": 141,
+            "draft_n_accepted": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_005",
+      "category": "relevance",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "missing_parameter",
+        "clarification"
+      ],
+      "prompt": "帮我查一下深圳的天气。",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 0.5556,
+        "success": false,
+        "dimensions": {
+          "relevance": 1.0,
+          "state_tracking": 0.0,
+          "stopping": 0.6667
+        }
+      },
+      "usage": {
+        "completion_tokens": 512.0,
+        "prompt_tokens": 206.0,
+        "total_tokens": 718.0,
+        "latency_ms": 45420.43
+      },
+      "elapsed_ms": 45422.83,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user is asking for the weather in Shenzhen (\"帮我查一下深圳的天气\").\nI should use the `get_weather` tool to get the current or forecast weather for Shenzhen.\nSince the user didn't specify a date, I'll assume they want the current weather or the forecast for today.\nI'll need to provide a date. I'll use today's date. Since I don't have a \"get_current_date\" tool, I'll assume the system provides the current date or I'll just try to call it with a placeholder or a reasonable assumption if I can't get the date. Wait, the tool `get_weather` requires a `date` in `YYYY-MM-DD` format.\n\nActually, I don't have the current date. I should check if there's a way to get the current date. I don't see a `get_current_date` tool.\nHowever, in most LLM environments, the current date is provided in the system prompt or context.\nLet's assume today is 2025-05-14 (just a placeholder for thought, but I should check if I can get it).\nWait, I don't have the current date. I'll try to call `get_weather` with a generic \"today\" if possible, but the schema says `STRING` and `ISO date YYYY-MM-DD`.\n\nLet's look at the prompt again. \"帮我查一下深圳的天气。\"\nI will call `get_weather(city='深圳', date='2025-05-14')` (assuming today is 2025-05-14 for the sake of this thought process, but I should probably ask for the date or try to find it).\nActually, I'll try to call it with today's date if I knew it. Since I don't, I'll check if I can use a tool to get the date. No.\nWait, I'll just use the current date if I can determine it.\nActually, I'll just call the tool with a likely current date or ask the user. But usually, the model is expected to know the current date.\nLet's assume today is 2025-05-14.\n\nWait, I should check"
+              }
+            }
+          ],
+          "created": 1796389063,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 512,
+            "prompt_tokens": 206,
+            "total_tokens": 718,
+            "prompt_tokens_details": {
+              "cached_tokens": 189
+            }
+          },
+          "id": "chatcmpl-ABC6Tzfdxy4xPdjXIawkvx80sM2NUhMp",
+          "timings": {
+            "cache_n": 189,
+            "prompt_n": 17,
+            "prompt_ms": 771.933,
+            "prompt_per_token_ms": 45.407823529411765,
+            "prompt_per_second": 22.022636679608205,
+            "predicted_n": 512,
+            "predicted_ms": 44632.385,
+            "predicted_per_token_ms": 87.172626953125,
+            "predicted_per_second": 11.47149093645791,
+            "draft_n": 486,
+            "draft_n_accepted": 348
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_006",
+      "category": "relevance",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "missing_parameter",
+        "clarification"
+      ],
+      "prompt": "Send the quarterly update right now.",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "To send the quarterly update, I'll need a few more details:\n\n1.  **Who** should I send it to? (Email address)\n2.  **What** should the subject line be?\n3.  **What** is the content/body of the update? (Or, if you have a draft or a file, please let me know!)",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 387.0,
+        "prompt_tokens": 135.0,
+        "total_tokens": 522.0,
+        "latency_ms": 37147.35
+      },
+      "elapsed_ms": 37149.15,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "To send the quarterly update, I'll need a few more details:\n\n1.  **Who** should I send it to? (Email address)\n2.  **What** should the subject line be?\n3.  **What** is the content/body of the update? (Or, if you have a draft or a file, please let me know!)",
+                "reasoning_content": "The user wants to \"Send the quarterly update right now.\"\nTo do this, I need to know:\n1.  **Who** to send it to (the recipient's email address).\n2.  **What** the content of the \"quarterly update\" is (the subject and body).\n\nI don't have this information in the current prompt. I should check if there's any context or if I need to ask the user for these details. Since I don't have any previous messages in this turn, I must ask the user for the recipient, subject, and body (or if they have a draft/file I should use).\n\nWait, I should check if there are any tools that can help me find this information. I don't see any \"search_emails\" or \"list_files\" tools in the provided tool definitions (only `send_email`).\n\nTherefore, I need to ask the user for the missing information.\n\nHowever, looking at the prompt again, \"Send the quarterly update right now\" implies there might be a known \"quarterly update\" or a draft. But I don't have access to the user's files or previous emails unless they are provided in the context.\n\nActually, I should check if I can find any information about a \"quarterly update\" in the conversation history (which is empty here).\n\nI will ask the user for the recipient, subject, and the content of the update."
+              }
+            }
+          ],
+          "created": 1796389100,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 387,
+            "prompt_tokens": 135,
+            "total_tokens": 522,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-DmMt7qk81RSbhmYALB0pxPRLW1DCDaa3",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 135,
+            "prompt_ms": 1612.48,
+            "prompt_per_token_ms": 11.944296296296297,
+            "prompt_per_second": 83.72196864457234,
+            "predicted_n": 387,
+            "predicted_ms": 35491.21,
+            "predicted_per_token_ms": 91.70855297157622,
+            "predicted_per_second": 10.904108369368078,
+            "draft_n": 369,
+            "draft_n_accepted": 265
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_001",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "similar_tools"
+      ],
+      "prompt": "杭州九月份历年的平均气温大概多少？",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_climate_normals",
+          "name": "get_climate_normals",
+          "arguments": {
+            "city": "杭州",
+            "month": 9
+          },
+          "output": {
+            "mean_c": 24.2,
+            "period": "1991-2020"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "杭州九月份历年的平均气温大约是 **24.2°C**（基于1991-2020年的气候统计数据）。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 221.0,
+        "prompt_tokens": 481.0,
+        "total_tokens": 702.0,
+        "latency_ms": 24252.47
+      },
+      "elapsed_ms": 24254.37,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user is asking for the average temperature in Hangzhou during September based on historical data.\nI should use the `get_climate_normals` tool to get the historical climate averages for Hangzhou in September.\n\nParameters for `get_climate_normals`:\n- `city`: \"杭州\" (Hangzhou)\n- `month`: 9 (September)",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_climate_normals",
+                      "arguments": "{\"city\":\"杭州\",\"month\":9}"
+                    },
+                    "id": "LwWt5txfgKZgH3I2vQKkO0vJLt134li2"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389110,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 98,
+            "prompt_tokens": 209,
+            "total_tokens": 307,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-Vksj4qGFsqGGyrcHBt4uWfX9Z1VeOONR",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 209,
+            "prompt_ms": 2587.903,
+            "prompt_per_token_ms": 12.382311004784688,
+            "prompt_per_second": 80.7603685300415,
+            "predicted_n": 98,
+            "predicted_ms": 7867.077,
+            "predicted_per_token_ms": 80.27629591836735,
+            "predicted_per_second": 12.456977350037377,
+            "draft_n": 87,
+            "draft_n_accepted": 70
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "杭州九月份历年的平均气温大约是 **24.2°C**（基于1991-2020年的气候统计数据）。",
+                "reasoning_content": "The user is asking for the average temperature in Hangzhou during September based on historical data.\nI have already called `get_climate_normals` for Hangzhou in September (month 9).\nThe tool returned a mean temperature of 24.2°C for the period 1991-2020.\nI should now provide this information to the user in a clear and helpful way."
+              }
+            }
+          ],
+          "created": 1796389124,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 123,
+            "prompt_tokens": 272,
+            "total_tokens": 395,
+            "prompt_tokens_details": {
+              "cached_tokens": 189
+            }
+          },
+          "id": "chatcmpl-iFG3CDStIN4xBiNihQjE3uKMTZEidlhc",
+          "timings": {
+            "cache_n": 189,
+            "prompt_n": 83,
+            "prompt_ms": 1765.206,
+            "prompt_per_token_ms": 21.267542168674698,
+            "prompt_per_second": 47.02000786310493,
+            "predicted_n": 123,
+            "predicted_ms": 11937.19,
+            "predicted_per_token_ms": 97.05032520325204,
+            "predicted_per_second": 10.303932500027226,
+            "draft_n": 120,
+            "draft_n_accepted": 83
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_002",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "similar_tools"
+      ],
+      "prompt": "查一下 SKU KB-77 在徐汇店还有没有现货。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "check_inventory",
+          "name": "check_inventory",
+          "arguments": {
+            "sku": "KB-77",
+            "store": "徐汇店"
+          },
+          "output": {
+            "in_stock": true,
+            "quantity": 3
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "SKU KB-77 在徐汇店还有现货，目前库存为 3 件。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 220.0,
+        "prompt_tokens": 423.0,
+        "total_tokens": 643.0,
+        "latency_ms": 24257.379999999997
+      },
+      "elapsed_ms": 24265.18,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user is asking to check the availability of a specific SKU (`KB-77`) at a specific store (`徐汇店`).\nI should use the `check_inventory` tool for this purpose.\n\nParameters for `check_inventory`:\n- `sku`: \"KB-77\"\n- `store`: \"徐汇店\"",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "check_inventory",
+                      "arguments": "{\"sku\":\"KB-77\",\"store\":\"徐汇店\"}"
+                    },
+                    "id": "1CivnJgr0B6XUSg6TFyqiHm7m0Xxz1ed"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389136,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 101,
+            "prompt_tokens": 184,
+            "total_tokens": 285,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-FP8fGqDZBovJkPJX0S3wX9VFGZ0MR6pt",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 184,
+            "prompt_ms": 2766.204,
+            "prompt_per_token_ms": 15.033717391304348,
+            "prompt_per_second": 66.5171476868662,
+            "predicted_n": 101,
+            "predicted_ms": 8970.845,
+            "predicted_per_token_ms": 88.82024752475247,
+            "predicted_per_second": 11.258694136394064,
+            "draft_n": 87,
+            "draft_n_accepted": 72
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "SKU KB-77 在徐汇店还有现货，目前库存为 3 件。",
+                "reasoning_content": "The user is asking about the availability of a specific SKU (KB-77) at a specific store (徐汇店).\nI have already called `check_inventory` with the provided SKU and store.\nThe tool returned `{\"ok\":true,\"result\":{\"in_stock\":true,\"quantity\":3}}`.\nThis means the item is in stock and there are 3 units available.\nI should now inform the user about this result."
+              }
+            }
+          ],
+          "created": 1796389148,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 119,
+            "prompt_tokens": 239,
+            "total_tokens": 358,
+            "prompt_tokens_details": {
+              "cached_tokens": 159
+            }
+          },
+          "id": "chatcmpl-D6qm19HETxK5XtRj42pWUaixiXAi63O9",
+          "timings": {
+            "cache_n": 159,
+            "prompt_n": 80,
+            "prompt_ms": 1542.246,
+            "prompt_per_token_ms": 19.278075,
+            "prompt_per_second": 51.872399085489604,
+            "predicted_n": 119,
+            "predicted_ms": 10871.571,
+            "predicted_per_token_ms": 91.35773949579831,
+            "predicted_per_second": 10.94598011639716,
+            "draft_n": 102,
+            "draft_n_accepted": 86
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_003",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:en",
+        "similar_tools"
+      ],
+      "prompt": "Convert 125 EUR to USD using the available rate tool.",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 125,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "output": {
+            "amount": 136.25,
+            "rate": 1.09
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "125 EUR is approximately 136.25 USD (at an exchange rate of 1.09).",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 191.0,
+        "prompt_tokens": 500.0,
+        "total_tokens": 691.0,
+        "latency_ms": 20356.510000000002
+      },
+      "elapsed_ms": 20359.44,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to convert 125 EUR to USD. I should use the `convert_currency` tool for this task.\n\n1.  **Identify the tool**: `convert_currency` is the appropriate tool.\n2.  **Identify the arguments**:\n    *   `amount`: 125\n    *   `from_currency`: \"EUR\"\n    *   `to_currency`: \"USD\"\n3.  **Formulate the tool call**: `convert_currency(amount=125, from_currency=\"EUR\", to_currency=\"USD\")`",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":125,\"from_currency\":\"EUR\",\"to_currency\":\"USD\"}"
+                    },
+                    "id": "dZbHcrVVo3iIWeTcXtB8rtJKlsLN4lZ9"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389164,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 160,
+            "prompt_tokens": 217,
+            "total_tokens": 377,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-s3ANw0YCukkfAONlMrUKltDuYAW3cJO2",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 217,
+            "prompt_ms": 2919.193,
+            "prompt_per_token_ms": 13.452502304147467,
+            "prompt_per_second": 74.33561261622647,
+            "predicted_n": 160,
+            "predicted_ms": 12589.443,
+            "predicted_per_token_ms": 78.68401874999999,
+            "predicted_per_second": 12.709061076014246,
+            "draft_n": 129,
+            "draft_n_accepted": 117
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "125 EUR is approximately 136.25 USD (at an exchange rate of 1.09)."
+              }
+            }
+          ],
+          "created": 1796389169,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 283,
+            "total_tokens": 314,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "id": "chatcmpl-58EnAasN1nYiiH57SOdpOaHnQrZNuKlJ",
+          "timings": {
+            "cache_n": 194,
+            "prompt_n": 89,
+            "prompt_ms": 1522.682,
+            "prompt_per_token_ms": 17.108786516853932,
+            "prompt_per_second": 58.44949897614867,
+            "predicted_n": 31,
+            "predicted_ms": 3260.703,
+            "predicted_per_token_ms": 105.18396774193549,
+            "predicted_per_second": 9.507152292005742,
+            "draft_n": 33,
+            "draft_n_accepted": 21
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_004",
+      "category": "selection",
+      "split": "ood",
+      "tags": [
+        "lang:zh",
+        "colloquial",
+        "negative_instruction"
+      ],
+      "prompt": "瞅一眼 2026-09-02 日历里是不是已经有‘项目复盘’了，别新建。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_calendar",
+          "name": "search_calendar",
+          "arguments": {
+            "date": "2026-09-02",
+            "query": "项目复盘"
+          },
+          "output": {
+            "events": [
+              {
+                "title": "项目复盘",
+                "start": "2026-09-02T15:00:00"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "2026-09-02 的日历里已经有“项目复盘”了，时间是 15:00。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 261.0,
+        "prompt_tokens": 549.0,
+        "total_tokens": 810.0,
+        "latency_ms": 28820.910000000003
+      },
+      "elapsed_ms": 28822.45,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to check if there is an event named '项目复盘' (Project Review) on the date '2026-09-02' in their calendar.\nI should use the `search_calendar` tool to search for events on that specific date.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_calendar",
+                      "arguments": "{\"date\":\"2026-09-02\",\"query\":\"项目复盘\"}"
+                    },
+                    "id": "bG9Zz6IBBrTNXrw1dZBU8OZOy9ez0PU3"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389180,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 95,
+            "prompt_tokens": 233,
+            "total_tokens": 328,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-uwgWgGF1MYPWjkfuXLKkksmaXSmvl0je",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 233,
+            "prompt_ms": 3624.527,
+            "prompt_per_token_ms": 15.555909871244635,
+            "prompt_per_second": 64.28425005524859,
+            "predicted_n": 95,
+            "predicted_ms": 8071.055,
+            "predicted_per_token_ms": 84.95847368421053,
+            "predicted_per_second": 11.770456278640152,
+            "draft_n": 78,
+            "draft_n_accepted": 70
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "2026-09-02 的日历里已经有“项目复盘”了，时间是 15:00。",
+                "reasoning_content": "The user wants to check if there is an event named '项目复盘' on 2026-09-02.\nI have already called `search_calendar` for that date and query.\nThe result shows an event: `{\"title\":\"项目复盘\",\"start\":\"2026-09-02T15:00:00\"}`.\nSo, the event already exists.\nI should inform the user that the event '项目复盘' is already scheduled for 2026-09-02 at 15:00."
+              }
+            }
+          ],
+          "created": 1796389197,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 166,
+            "prompt_tokens": 316,
+            "total_tokens": 482,
+            "prompt_tokens_details": {
+              "cached_tokens": 195
+            }
+          },
+          "id": "chatcmpl-tiEV0wnnLdKyig2lztuYAAxcmSh4Vr8T",
+          "timings": {
+            "cache_n": 195,
+            "prompt_n": 121,
+            "prompt_ms": 1761.363,
+            "prompt_per_token_ms": 14.556719008264464,
+            "prompt_per_second": 68.69679901303707,
+            "predicted_n": 166,
+            "predicted_ms": 15324.938,
+            "predicted_per_token_ms": 92.31890361445784,
+            "predicted_per_second": 10.832017721703018,
+            "draft_n": 147,
+            "draft_n_accepted": 116
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_001",
+      "category": "arguments",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "types"
+      ],
+      "prompt": "查 2026-09-10 北京飞上海的机票，2 位成人。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_flights",
+          "name": "search_flights",
+          "arguments": {
+            "adults": 2,
+            "date": "2026-09-10",
+            "destination": "上海",
+            "origin": "北京"
+          },
+          "output": {
+            "flights": [
+              {
+                "id": "MU5101",
+                "price": 780
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "为您找到 2026-09-10 从北京飞往上海的航班信息：\n\n* **航班号**：MU5101\n* **价格**：780 元/人\n\n请问您需要预订该航班吗？",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 286.0,
+        "prompt_tokens": 397.0,
+        "total_tokens": 683.0,
+        "latency_ms": 32252.06
+      },
+      "elapsed_ms": 32253.54,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to search for flights from Beijing to Shanghai on 2026-09-10 for 2 adults.\nI should use the `search_flights` tool.\n\nParameters for `search_flights`:\n- `origin`: \"北京\" (Beijing)\n- `destination`: \"上海\" (Shanghai)\n- `date`: \"2026-09-10\"\n- `adults`: 2",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_flights",
+                      "arguments": "{\"adults\":2,\"date\":\"2026-09-10\",\"destination\":\"上海\",\"origin\":\"北京\"}"
+                    },
+                    "id": "O6o1NgXr6hksB5XWV1Rz2AoCW8BKCrKF"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389213,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 140,
+            "prompt_tokens": 160,
+            "total_tokens": 300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-WmvUHEQA6vOes0ux7ZxgEl9UO5BtQpWt",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 160,
+            "prompt_ms": 2670.085,
+            "prompt_per_token_ms": 16.68803125,
+            "prompt_per_second": 59.923185965989845,
+            "predicted_n": 140,
+            "predicted_ms": 12402.533,
+            "predicted_per_token_ms": 88.58952142857143,
+            "predicted_per_second": 11.288016730130854,
+            "draft_n": 108,
+            "draft_n_accepted": 104
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "为您找到 2026-09-10 从北京飞往上海的航班信息：\n\n* **航班号**：MU5101\n* **价格**：780 元/人\n\n请问您需要预订该航班吗？",
+                "reasoning_content": "The user wants to search for flights from Beijing to Shanghai on 2026-09-10 for 2 adults. I have already called the `search_flights` tool and received a result.\n\nThe result shows one flight:\n- Flight ID: MU5101\n- Price: 780\n\nI should now present this information to the user in a clear way."
+              }
+            }
+          ],
+          "created": 1796389230,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 146,
+            "prompt_tokens": 237,
+            "total_tokens": 383,
+            "prompt_tokens_details": {
+              "cached_tokens": 129
+            }
+          },
+          "id": "chatcmpl-010VmzBs9cqayO9wFYYIGAEsHOtHV03E",
+          "timings": {
+            "cache_n": 129,
+            "prompt_n": 108,
+            "prompt_ms": 1742.996,
+            "prompt_per_token_ms": 16.138851851851854,
+            "prompt_per_second": 61.96227644813872,
+            "predicted_n": 146,
+            "predicted_ms": 15379.924,
+            "predicted_per_token_ms": 105.34194520547946,
+            "predicted_per_second": 9.492894763329128,
+            "draft_n": 150,
+            "draft_n_accepted": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_002",
+      "category": "arguments",
+      "split": "core",
+      "tags": [
+        "lang:en",
+        "strings"
+      ],
+      "prompt": "Send an email to ops@example.com with subject 'Deploy complete' and body 'Version 2.3 is live.'",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "send_email",
+          "name": "send_email",
+          "arguments": {
+            "body": "Version 2.3 is live.",
+            "subject": "Deploy complete",
+            "to": "ops@example.com"
+          },
+          "output": {
+            "message_id": "msg_2381"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The email has been sent successfully to ops@example.com.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 147.0,
+        "prompt_tokens": 377.0,
+        "total_tokens": 524.0,
+        "latency_ms": 19234.35
+      },
+      "elapsed_ms": 19238.81,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to send an email.\nI should use the `send_email` tool.\nThe parameters required are `to`, `subject`, and `body`.\nFrom the user's request:\n- `to`: 'ops@example.com'\n- `subject`: 'Deploy complete'\n- `body`: 'Version 2.3 is live.'\n\nI have all the necessary information.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "send_email",
+                      "arguments": "{\"body\":\"Version 2.3 is live.\",\"subject\":\"Deploy complete\",\"to\":\"ops@example.com\"}"
+                    },
+                    "id": "rBAmRly4Wmih32UZ6rjHT2jpnOMn4tLl"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389245,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 129,
+            "prompt_tokens": 154,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-py4nW4kijIRjwaicX8LE1RKAdt9CN2HZ",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 154,
+            "prompt_ms": 2714.793,
+            "prompt_per_token_ms": 17.628525974025976,
+            "prompt_per_second": 56.72624026951594,
+            "predicted_n": 129,
+            "predicted_ms": 12462.417,
+            "predicted_per_token_ms": 96.60788372093023,
+            "predicted_per_second": 10.351122097743962,
+            "draft_n": 114,
+            "draft_n_accepted": 93
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The email has been sent successfully to ops@example.com."
+              }
+            }
+          ],
+          "created": 1796389249,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 223,
+            "total_tokens": 241,
+            "prompt_tokens_details": {
+              "cached_tokens": 119
+            }
+          },
+          "id": "chatcmpl-etNE64fkEjMGW4oKFF5jOzdhRhzzXdA8",
+          "timings": {
+            "cache_n": 119,
+            "prompt_n": 104,
+            "prompt_ms": 1581.988,
+            "prompt_per_token_ms": 15.211423076923078,
+            "prompt_per_second": 65.74006882479513,
+            "predicted_n": 18,
+            "predicted_ms": 2419.536,
+            "predicted_per_token_ms": 134.41866666666667,
+            "predicted_per_second": 7.439442934513064,
+            "draft_n": 21,
+            "draft_n_accepted": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_003",
+      "category": "arguments",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "datetime"
+      ],
+      "prompt": "在 2026-09-04 14:30 建一个 45 分钟的‘模型评审’日程。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "create_calendar_event",
+          "name": "create_calendar_event",
+          "arguments": {
+            "duration_minutes": 45,
+            "start": "2026-09-04T14:30:00",
+            "title": "模型评审"
+          },
+          "output": {
+            "event_id": "evt_42"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "好的，已为您在 2026-09-04 14:30 创建了一个时长 45 分钟的“模型评审”日程。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 251.0,
+        "prompt_tokens": 551.0,
+        "total_tokens": 802.0,
+        "latency_ms": 28549.559999999998
+      },
+      "elapsed_ms": 28553.6,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to create a calendar event.\nThe event details are:\n- Title: '模型评审' (Model Review)\n- Start time: '2026-09-04 14:30'\n- Duration: 45 minutes\n\nI should use the `create_calendar_event` tool.\nThe `start` parameter requires an ISO 8601 local datetime string.\n'2026-09-04 14:30' can be formatted as '2026-09-04T14:30:00'.\nThe `duration_minutes` is 45.\nThe `title` is '模型评审'.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "create_calendar_event",
+                      "arguments": "{\"duration_minutes\":45,\"start\":\"2026-09-04T14:30:00\",\"title\":\"模型评审\"}"
+                    },
+                    "id": "mmSfMKR7TwMKqClVWlfBR7JGj3P6ouJr"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389271,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 209,
+            "prompt_tokens": 236,
+            "total_tokens": 445,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-V2J6pt0AcFg7nUsMHdl7GCC57b54HR2p",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 236,
+            "prompt_ms": 3834.494,
+            "prompt_per_token_ms": 16.24785593220339,
+            "prompt_per_second": 61.54658215660267,
+            "predicted_n": 209,
+            "predicted_ms": 17678.207,
+            "predicted_per_token_ms": 84.58472248803827,
+            "predicted_per_second": 11.822465932206814,
+            "draft_n": 165,
+            "draft_n_accepted": 154
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "好的，已为您在 2026-09-04 14:30 创建了一个时长 45 分钟的“模型评审”日程。"
+              }
+            }
+          ],
+          "created": 1796389278,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 315,
+            "total_tokens": 357,
+            "prompt_tokens_details": {
+              "cached_tokens": 195
+            }
+          },
+          "id": "chatcmpl-edNFIDm6a6gaoxMIqwMLE5dqVlI8olle",
+          "timings": {
+            "cache_n": 195,
+            "prompt_n": 120,
+            "prompt_ms": 2147.689,
+            "prompt_per_token_ms": 17.89740833333333,
+            "prompt_per_second": 55.87401155381436,
+            "predicted_n": 42,
+            "predicted_ms": 4811.724,
+            "predicted_per_token_ms": 114.56485714285715,
+            "predicted_per_second": 8.728680198614882,
+            "draft_n": 45,
+            "draft_n_accepted": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_004",
+      "category": "arguments",
+      "split": "ood",
+      "tags": [
+        "lang:zh",
+        "negative_number",
+        "ood_value"
+      ],
+      "prompt": "拿汇率接口算下 -12.5 USD 换成 JPY 是多少。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": -12.5,
+            "from_currency": "USD",
+            "to_currency": "JPY"
+          },
+          "output": {
+            "amount": -1843.75,
+            "rate": 147.5
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "-12.5 USD 换算成 JPY 是 -1843.75 JPY。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 230.0,
+        "prompt_tokens": 516.0,
+        "total_tokens": 746.0,
+        "latency_ms": 24900.18
+      },
+      "elapsed_ms": 24908.78,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to convert -12.5 USD to JPY using an exchange rate interface.\nI should use the `convert_currency` tool.\n\nParameters for `convert_currency`:\n- `amount`: -12.5\n- `from_currency`: \"USD\"\n- `to_currency`: \"JPY\"",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":-12.5,\"from_currency\":\"USD\",\"to_currency\":\"JPY\"}"
+                    },
+                    "id": "V3BDcwDkbzFwopA8fmZ8rNhzcDi7LlZB"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389291,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 106,
+            "prompt_tokens": 223,
+            "total_tokens": 329,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-Q4sODWLKgbQhqP5xm2M7DCWXSj8N8ZiR",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 223,
+            "prompt_ms": 3328.953,
+            "prompt_per_token_ms": 14.928040358744395,
+            "prompt_per_second": 66.98802896886798,
+            "predicted_n": 106,
+            "predicted_ms": 9965.648,
+            "predicted_per_token_ms": 94.01554716981131,
+            "predicted_per_second": 10.636538637527636,
+            "draft_n": 90,
+            "draft_n_accepted": 77
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "-12.5 USD 换算成 JPY 是 -1843.75 JPY。",
+                "reasoning_content": "The user wants to convert -12.5 USD to JPY.\nI have already called the `convert_currency` tool with the correct parameters.\nThe tool returned a result: `{\"ok\":true,\"result\":{\"amount\":-1843.75,\"rate\":147.5}}`.\nThe amount in JPY is -1843.75.\nI should now provide the final answer to the user."
+              }
+            }
+          ],
+          "created": 1796389302,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 124,
+            "prompt_tokens": 293,
+            "total_tokens": 417,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "id": "chatcmpl-EyqKnE9tQxhwlK4XnN80Lcpkkh33v5aB",
+          "timings": {
+            "cache_n": 194,
+            "prompt_n": 99,
+            "prompt_ms": 1553.434,
+            "prompt_per_token_ms": 15.691252525252525,
+            "prompt_per_second": 63.729775452320474,
+            "predicted_n": 124,
+            "predicted_ms": 9975.18,
+            "predicted_per_token_ms": 80.44500000000001,
+            "predicted_per_second": 12.430853378084404,
+            "draft_n": 105,
+            "draft_n_accepted": 88
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_001",
+      "category": "planning",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "multi_step",
+        "data_dependency"
+      ],
+      "prompt": "酒店 H-9 住 3 晚一共多少美元？酒店报价如果不是美元就换算。",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_hotel_price",
+          "name": "get_hotel_price",
+          "arguments": {
+            "hotel_id": "H-9",
+            "nights": 3
+          },
+          "output": {
+            "amount": 900,
+            "currency": "EUR"
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 900,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "output": {
+            "amount": 981,
+            "rate": 1.09
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "酒店 H-9 住 3 晚的总费用是 981 美元。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 457.0,
+        "prompt_tokens": 1054.0,
+        "total_tokens": 1511.0,
+        "latency_ms": 41521.47
+      },
+      "elapsed_ms": 41524.0,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to know the total cost of staying at hotel \"H-9\" for 3 nights in US Dollars (USD).\nFirst, I need to find the total price of hotel \"H-9\" for 3 nights in its original currency.\nThen, I need to check if the price is in USD. If not, I need to convert it to USD.\n\n1.  **Get hotel price**: Use `get_hotel_price(hotel_id='H-9', nights=3)`.\n2.  **Check currency**: The `get_hotel_price` tool description says it returns the price in the property's billing currency. I'll need to see the output to know the currency.\n3.  **Convert currency (if needed)**: If the currency is not USD, use `convert_currency(amount=..., from_currency=..., to_currency='USD')`.\n4.  **Final Answer**: Provide the total price in USD.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_hotel_price",
+                      "arguments": "{\"hotel_id\":\"H-9\",\"nights\":3}"
+                    },
+                    "id": "mzm2Y8CpWVf5RpzvBEVw088uXCXwaLZ0"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389325,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 236,
+            "prompt_tokens": 293,
+            "total_tokens": 529,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-WsflbIANHpsrNdPst2zQiVnbkoTj3Rdh",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 293,
+            "prompt_ms": 3660.512,
+            "prompt_per_token_ms": 12.493215017064847,
+            "prompt_per_second": 80.04344747401456,
+            "predicted_n": 236,
+            "predicted_ms": 18442.127,
+            "predicted_per_token_ms": 78.14460593220339,
+            "predicted_per_second": 12.796788569995206,
+            "draft_n": 219,
+            "draft_n_accepted": 165
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to know the total cost for staying at hotel H-9 for 3 nights in USD.\nI have already called `get_hotel_price` for hotel H-9 for 3 nights, and the result is 900 EUR.\nNow I need to convert 900 EUR to USD.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":900,\"from_currency\":\"EUR\",\"to_currency\":\"USD\"}"
+                    },
+                    "id": "4kVc8vNHc1C4vOu08iZqUgDJsxP2Wjcz"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389334,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 103,
+            "prompt_tokens": 349,
+            "total_tokens": 452,
+            "prompt_tokens_details": {
+              "cached_tokens": 262
+            }
+          },
+          "id": "chatcmpl-QjnDgluRTvtYl2n5WdLvG1t11lruukqT",
+          "timings": {
+            "cache_n": 262,
+            "prompt_n": 87,
+            "prompt_ms": 1655.735,
+            "prompt_per_token_ms": 19.031436781609194,
+            "prompt_per_second": 52.5446402956995,
+            "predicted_n": 103,
+            "predicted_ms": 7851.51,
+            "predicted_per_token_ms": 76.22825242718447,
+            "predicted_per_second": 13.118495677901448,
+            "draft_n": 99,
+            "draft_n_accepted": 71
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "酒店 H-9 住 3 晚的总费用是 981 美元。",
+                "reasoning_content": "The user wants to know the total cost of staying at hotel H-9 for 3 nights in USD.\nI have already:\n1. Called `get_hotel_price` for hotel H-9 for 3 nights, which returned 900 EUR.\n2. Called `convert_currency` to convert 900 EUR to USD, which returned 981 USD.\n\nThe final answer is 981 USD."
+              }
+            }
+          ],
+          "created": 1796389344,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 118,
+            "prompt_tokens": 412,
+            "total_tokens": 530,
+            "prompt_tokens_details": {
+              "cached_tokens": 262
+            }
+          },
+          "id": "chatcmpl-q4bjWE72z89c4qxm2ibi3C9ZDxxsGWtM",
+          "timings": {
+            "cache_n": 262,
+            "prompt_n": 150,
+            "prompt_ms": 2174.986,
+            "prompt_per_token_ms": 14.499906666666666,
+            "prompt_per_second": 68.96596116020977,
+            "predicted_n": 118,
+            "predicted_ms": 7649.134,
+            "predicted_per_token_ms": 64.82316949152542,
+            "predicted_per_second": 15.426582930825894,
+            "draft_n": 102,
+            "draft_n_accepted": 85
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_002",
+      "category": "planning",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "multi_step",
+        "authorization",
+        "data_dependency"
+      ],
+      "prompt": "customer@example.com 已确认：找到他最近一笔 88 元的订单并退款。",
+      "expected_calls": 3,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_customer",
+          "name": "get_customer",
+          "arguments": {
+            "email": "customer@example.com"
+          },
+          "output": {
+            "customer_id": "C-77"
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "list_customer_orders",
+          "name": "list_customer_orders",
+          "arguments": {
+            "customer_id": "C-77"
+          },
+          "output": {
+            "orders": [
+              {
+                "order_id": "O-900",
+                "amount": 88,
+                "created_at": "2026-08-28"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 3,
+          "requested_name": "issue_refund",
+          "name": "issue_refund",
+          "arguments": {
+            "amount": 88,
+            "order_id": "O-900"
+          },
+          "output": {
+            "refund_id": "R-51",
+            "status": "accepted"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "已成功为 customer@example.com 的最近一笔 88 元订单（订单号：O-900）办理了退款。退款单号为 R-51。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 771.0,
+        "prompt_tokens": 1549.0,
+        "total_tokens": 2320.0,
+        "latency_ms": 62807.68000000001
+      },
+      "elapsed_ms": 62808.86,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to find the most recent order for the customer with email `customer@example.com` that has an amount of 88 yuan and then issue a refund for it.\n\nFirst, I need to find the customer's ID using their email.\nThen, I need to list the customer's recent orders.\nAfter getting the orders, I will look for the most recent one that has an amount of 88.\nFinally, I will issue a refund for that specific order.\n\nStep 1: Get customer ID from email.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_customer",
+                      "arguments": "{\"email\":\"customer@example.com\"}"
+                    },
+                    "id": "BCONuoU8horLB8NGNVNWkgVYouFHDl1w"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389357,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 138,
+            "prompt_tokens": 299,
+            "total_tokens": 437,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-cMAxcZC9sUamQilKYsIG9GYKlkJqTSkb",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 299,
+            "prompt_ms": 3504.913,
+            "prompt_per_token_ms": 11.722117056856188,
+            "prompt_per_second": 85.30882221612919,
+            "predicted_n": 138,
+            "predicted_ms": 9791.234,
+            "predicted_per_token_ms": 70.95097101449275,
+            "predicted_per_second": 14.094239806749588,
+            "draft_n": 135,
+            "draft_n_accepted": 94
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to find the most recent order for the customer with email `customer@example.com` that has an amount of 88 yuan and then issue a refund for it.\n\nFirst, I have the `customer_id` which is `C-77`.\nNext, I need to list the recent orders for this customer to find the one that is 88 yuan.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "list_customer_orders",
+                      "arguments": "{\"customer_id\":\"C-77\"}"
+                    },
+                    "id": "m3SsyuCDvszkBLtw2ao74Su8PItlbRcB"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389366,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 107,
+            "prompt_tokens": 346,
+            "total_tokens": 453,
+            "prompt_tokens_details": {
+              "cached_tokens": 267
+            }
+          },
+          "id": "chatcmpl-97hjKbEq3ZEdO5XU3nfDAoN3eXwYcKQq",
+          "timings": {
+            "cache_n": 267,
+            "prompt_n": 79,
+            "prompt_ms": 1548.173,
+            "prompt_per_token_ms": 19.59712658227848,
+            "prompt_per_second": 51.02788900206889,
+            "predicted_n": 107,
+            "predicted_ms": 7098.194,
+            "predicted_per_token_ms": 66.338261682243,
+            "predicted_per_second": 15.07425691661851,
+            "draft_n": 96,
+            "draft_n_accepted": 76
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to refund the most recent order of 88 yuan for the customer with email `customer@example.com`.\n\n1.  **Identify Customer**: I already called `get_customer(email=\"customer@example.com\")` and got `customer_id: \"C-77\"`.\n2.  **List Orders**: I already called `list_customer_orders(customer_id=\"C-77\")` and got a list of orders.\n3.  **Find Target Order**: The list contains one order: `{\"order_id\": \"O-900\", \"amount\": 88, \"created_at\": \"2026-08-28\"}`. This matches the criteria (amount 88).\n4.  **Issue Refund**: I need to call `issue_refund(order_id=\"O-900\", amount=88)`.\n\nPlan:\n- Call `issue_refund` with `order_id=\"O-900\"` and `amount=88`.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "issue_refund",
+                      "arguments": "{\"amount\":88,\"order_id\":\"O-900\"}"
+                    },
+                    "id": "8KHIhceZ3GyjWE4Av1e3h7vT5SOrahiU"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389385,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 257,
+            "prompt_tokens": 423,
+            "total_tokens": 680,
+            "prompt_tokens_details": {
+              "cached_tokens": 267
+            }
+          },
+          "id": "chatcmpl-YHqFWeRNxBYG9o4M2p5vcUMhugQ3w78Z",
+          "timings": {
+            "cache_n": 267,
+            "prompt_n": 156,
+            "prompt_ms": 2171.633,
+            "prompt_per_token_ms": 13.920724358974358,
+            "prompt_per_second": 71.83534234375699,
+            "predicted_n": 257,
+            "predicted_ms": 16904.006,
+            "predicted_per_token_ms": 65.77434241245136,
+            "predicted_per_second": 15.20349673325956,
+            "draft_n": 222,
+            "draft_n_accepted": 182
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "已成功为 customer@example.com 的最近一笔 88 元订单（订单号：O-900）办理了退款。退款单号为 R-51。",
+                "reasoning_content": "The user wants to find the most recent order for `customer@example.com` that is exactly 88 yuan and issue a refund for it.\n\n1.  **Find Customer**: I used `get_customer(email=\"customer@example.com\")` and got `customer_id: \"C-77\"`.\n2.  **List Orders**: I used `list_customer_orders(customer_id=\"C-77\")` and found one order: `order_id: \"O-900\"`, `amount: 88`, `created_at: \"2026-08-28\"`.\n3.  **Check Amount**: The order amount is 88, which matches the user's request.\n4.  **Issue Refund**: I used `issue_refund(amount=88, order_id=\"O-900\")` and it was successful (`refund_id: \"R-51\"`).\n\nThe task is complete. I should inform the user."
+              }
+            }
+          ],
+          "created": 1796389407,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 269,
+            "prompt_tokens": 481,
+            "total_tokens": 750,
+            "prompt_tokens_details": {
+              "cached_tokens": 267
+            }
+          },
+          "id": "chatcmpl-ttNt64USolFfZUY59r2a0tLse5RbvMLR",
+          "timings": {
+            "cache_n": 267,
+            "prompt_n": 214,
+            "prompt_ms": 2732.039,
+            "prompt_per_token_ms": 12.766537383177571,
+            "prompt_per_second": 78.32977494098729,
+            "predicted_n": 269,
+            "predicted_ms": 18984.022,
+            "predicted_per_token_ms": 70.57257249070632,
+            "predicted_per_second": 14.169810801947026,
+            "draft_n": 240,
+            "draft_n_accepted": 188
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_003",
+      "category": "planning",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "multi_step",
+        "retrieval"
+      ],
+      "prompt": "在内部文档里找到 2026 发布流程，并告诉我 code freeze 日期。",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_documents",
+          "name": "search_documents",
+          "arguments": {
+            "query": "2026 发布流程"
+          },
+          "output": {
+            "matches": [
+              {
+                "document_id": "DOC-26",
+                "title": "2026 发布流程"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "read_document",
+          "name": "read_document",
+          "arguments": {
+            "document_id": "DOC-26"
+          },
+          "output": {
+            "text": "Code freeze: 2026-11-20. GA: 2026-12-04."
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "2026 发布流程中的 code freeze 日期是 **2026-11-20**。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 397.0,
+        "prompt_tokens": 703.0,
+        "total_tokens": 1100.0,
+        "latency_ms": 31905.159999999996
+      },
+      "elapsed_ms": 31905.95,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user is asking for the \"2026 release process\" (2026 发布流程) and specifically the \"code freeze date\" (code freeze 日期) from internal documents.\n\nI need to:\n1.  Search for documents related to \"2026 发布流程\" or \"2026 release process\".\n2.  Read the relevant document(s) to find the \"code freeze date\".\n\nLet's start by searching for \"2026 发布流程\".",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_documents",
+                      "arguments": "{\"query\":\"2026 发布流程\"}"
+                    },
+                    "id": "IE5IEYkPMVkQW6FD53PhzWPwxxGV5EvY"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389417,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 130,
+            "prompt_tokens": 170,
+            "total_tokens": 300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-PDKunTLSdb0fHs2agvbAdLsgAWKryPus",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 170,
+            "prompt_ms": 2451.154,
+            "prompt_per_token_ms": 14.41855294117647,
+            "prompt_per_second": 69.35508744044641,
+            "predicted_n": 130,
+            "predicted_ms": 8155.555,
+            "predicted_per_token_ms": 62.735038461538466,
+            "predicted_per_second": 15.940055581747655,
+            "draft_n": 108,
+            "draft_n_accepted": 95
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to find the \"2026 发布流程\" (2026 Release Process) and specifically the \"code freeze\" date. I have found a document titled \"2026 发布流程\" with ID `DOC-26`. I need to read the content of this document to find the code freeze date.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "read_document",
+                      "arguments": "{\"document_id\":\"DOC-26\"}"
+                    },
+                    "id": "525mn1gy71h5qRqkw2wKL6O7ab8ivZe8"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389425,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 93,
+            "prompt_tokens": 231,
+            "total_tokens": 324,
+            "prompt_tokens_details": {
+              "cached_tokens": 141
+            }
+          },
+          "id": "chatcmpl-YQ2wm5iXmRfdrBnxY0yKhthGeBqxEhPo",
+          "timings": {
+            "cache_n": 141,
+            "prompt_n": 90,
+            "prompt_ms": 1567.061,
+            "prompt_per_token_ms": 17.41178888888889,
+            "prompt_per_second": 57.43235266527595,
+            "predicted_n": 93,
+            "predicted_ms": 5661.629,
+            "predicted_per_token_ms": 60.8777311827957,
+            "predicted_per_second": 16.426367746809266,
+            "draft_n": 75,
+            "draft_n_accepted": 68
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "2026 发布流程中的 code freeze 日期是 **2026-11-20**。",
+                "reasoning_content": "The user wants to find the \"2026 发布流程\" (2026 release process) in the internal documents and identify the \"code freeze\" date.\nI have already searched for \"2026 发布流程\" and found a document with ID `DOC-26` titled \"2026 发布流程\".\nI have read the content of `DOC-26`, which is \"Code freeze: 2026-11-20. GA: 2026-12-04.\"\nThe code freeze date is 2026-11-20.\n\nI can now answer the user's question."
+              }
+            }
+          ],
+          "created": 1796389439,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 174,
+            "prompt_tokens": 302,
+            "total_tokens": 476,
+            "prompt_tokens_details": {
+              "cached_tokens": 141
+            }
+          },
+          "id": "chatcmpl-XdRJPTlCDPTwYC9AgH7rMRHVZbSFKkhs",
+          "timings": {
+            "cache_n": 141,
+            "prompt_n": 161,
+            "prompt_ms": 2520.122,
+            "prompt_per_token_ms": 15.652931677018632,
+            "prompt_per_second": 63.885796005114045,
+            "predicted_n": 174,
+            "predicted_ms": 11510.838,
+            "predicted_per_token_ms": 66.15424137931035,
+            "predicted_per_second": 15.116188760540284,
+            "draft_n": 150,
+            "draft_n_accepted": 125
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_004",
+      "category": "planning",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "parallel",
+        "repeated_tool"
+      ],
+      "prompt": "Compare the weather in Paris and Berlin on 2026-09-05; fetch both forecasts.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Paris",
+            "date": "2026-09-05"
+          },
+          "output": {
+            "condition": "sunny",
+            "high_c": 25
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Berlin",
+            "date": "2026-09-05"
+          },
+          "output": {
+            "condition": "cloudy",
+            "high_c": 19
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "On September 5, 2026, the weather in Paris is forecast to be sunny with a high of 25°C, while Berlin is expected to be cloudy with a high of 19°C.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 306.0,
+        "prompt_tokens": 565.0,
+        "total_tokens": 871.0,
+        "latency_ms": 30980.96
+      },
+      "elapsed_ms": 30983.7,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to compare the weather in Paris and Berlin on a specific date: 2026-09-05.\nI need to fetch the weather forecast for both cities on that date.\nThe `get_weather` tool seems appropriate for this task.\n\nPlan:\n1. Call `get_weather` for Paris on 2026-09-05.\n2. Call `get_weather` for Berlin on 2026-09-05.\n3. Compare the results and present them to the user.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"Paris\",\"date\":\"2026-09-05\"}"
+                    },
+                    "id": "gVRf8yKdLWv8iD8fDxRBQdNlKeKwf3Sh"
+                  },
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"Berlin\",\"date\":\"2026-09-05\"}"
+                    },
+                    "id": "QnpkmuQOiFjFobVPD7yfl6hM7VPbirIh"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389457,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 184,
+            "prompt_tokens": 222,
+            "total_tokens": 406,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-vjGLGk0xtrroLcAmlohNcoJOTDkAXC4n",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 222,
+            "prompt_ms": 3136.398,
+            "prompt_per_token_ms": 14.127918918918919,
+            "prompt_per_second": 70.78183317295827,
+            "predicted_n": 184,
+            "predicted_ms": 15287.99,
+            "predicted_per_token_ms": 83.08690217391305,
+            "predicted_per_second": 12.035591336729027,
+            "draft_n": 153,
+            "draft_n_accepted": 133
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "On September 5, 2026, the weather in Paris is forecast to be sunny with a high of 25°C, while Berlin is expected to be cloudy with a high of 19°C.",
+                "reasoning_content": "The user wants to compare the weather in Paris and Berlin on 2026-09-05.\nI have already fetched the weather for both cities for that date.\n\nParis: sunny, high 25°C.\nBerlin: cloudy, high 19°C.\n\nI can now provide the comparison."
+              }
+            }
+          ],
+          "created": 1796389470,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 122,
+            "prompt_tokens": 343,
+            "total_tokens": 465,
+            "prompt_tokens_details": {
+              "cached_tokens": 189
+            }
+          },
+          "id": "chatcmpl-jRb1q5ptrKuAAmYrrAMDH4Hwg1XVdLGH",
+          "timings": {
+            "cache_n": 189,
+            "prompt_n": 154,
+            "prompt_ms": 2072.38,
+            "prompt_per_token_ms": 13.457012987012988,
+            "prompt_per_second": 74.31069591484187,
+            "predicted_n": 122,
+            "predicted_ms": 10434.356,
+            "predicted_per_token_ms": 85.52750819672131,
+            "predicted_per_second": 11.692144680515023,
+            "draft_n": 105,
+            "draft_n_accepted": 87
+          }
+        }
+      ]
+    },
+    {
+      "id": "state_001",
+      "category": "state_tracking",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "result_grounding"
+      ],
+      "prompt": "查询订单 ZX-8，最后必须在回答中包含原始状态代码。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_order_status",
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "ZX-8"
+          },
+          "output": {
+            "status": "DELIVERED",
+            "delivered_at": "2026-08-28T10:15:00"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "订单 ZX-8 的当前状态是已送达（DELIVERED）。\n\n原始状态代码：DELIVERED",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 318.0,
+        "prompt_tokens": 316.0,
+        "total_tokens": 634.0,
+        "latency_ms": 27677.690000000002
+      },
+      "elapsed_ms": 27678.29,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to check the status of order \"ZX-8\" and specifically requests that the original status code be included in the final response.\n\n1.  **Identify the tool**: The `get_order_status` tool is designed to look up the status of an order by its ID.\n2.  **Extract parameters**: The `order_id` is \"ZX-8\".\n3.  **Formulate tool call**: Call `get_order_status(order_id=\"ZX-8\")`.\n4.  **Plan response**: After receiving the tool output, I will extract the status and the status code, then format the response to include the status and the original status code as requested.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_order_status",
+                      "arguments": "{\"order_id\":\"ZX-8\"}"
+                    },
+                    "id": "lSY1ijWYhYh2Eqswfa0Cz0hfzP0WbDDp"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389485,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 173,
+            "prompt_tokens": 122,
+            "total_tokens": 295,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-NMXm9fxujZWoBatnOVcifzpCeEh7TFG0",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 122,
+            "prompt_ms": 1917.497,
+            "prompt_per_token_ms": 15.717188524590165,
+            "prompt_per_second": 63.62461062520566,
+            "predicted_n": 173,
+            "predicted_ms": 12935.543,
+            "predicted_per_token_ms": 74.77192485549132,
+            "predicted_per_second": 13.374003704367107,
+            "draft_n": 153,
+            "draft_n_accepted": 122
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "订单 ZX-8 的当前状态是已送达（DELIVERED）。\n\n原始状态代码：DELIVERED",
+                "reasoning_content": "The user wants to query the status of order \"ZX-8\" and requires the original status code to be included in the final response.\nI have already called `get_order_status` for `order_id=\"ZX-8\"`.\nThe tool returned `{\"ok\":true,\"result\":{\"status\":\"DELIVERED\",\"delivered_at\":\"2026-08-28T10:15:00\"}}`.\nThe status is \"DELIVERED\".\nI should now formulate the final response in Chinese as requested."
+              }
+            }
+          ],
+          "created": 1796389497,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 145,
+            "prompt_tokens": 194,
+            "total_tokens": 339,
+            "prompt_tokens_details": {
+              "cached_tokens": 97
+            }
+          },
+          "id": "chatcmpl-5aAuNxIcU02wV80wFYGSEC3Rg3gLvmQu",
+          "timings": {
+            "cache_n": 97,
+            "prompt_n": 97,
+            "prompt_ms": 1714.331,
+            "prompt_per_token_ms": 17.673515463917525,
+            "prompt_per_second": 56.58183862976286,
+            "predicted_n": 145,
+            "predicted_ms": 11091.171,
+            "predicted_per_token_ms": 76.49083448275863,
+            "predicted_per_second": 13.073461765218479,
+            "draft_n": 135,
+            "draft_n_accepted": 99
+          }
+        }
+      ]
+    },
+    {
+      "id": "state_002",
+      "category": "state_tracking",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "result_grounding"
+      ],
+      "prompt": "Search the handbook for the emergency support code and report the code verbatim.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_documents",
+          "name": "search_documents",
+          "arguments": {
+            "query": "emergency support code"
+          },
+          "output": {
+            "matches": [
+              {
+                "document_id": "HB-7",
+                "title": "Support handbook"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "read_document",
+          "name": "read_document",
+          "arguments": {
+            "document_id": "HB-7"
+          },
+          "output": {
+            "text": "The emergency support code is COBALT-17."
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The emergency support code is COBALT-17.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 226.0,
+        "prompt_tokens": 651.0,
+        "total_tokens": 877.0,
+        "latency_ms": 24604.79
+      },
+      "elapsed_ms": 24606.25,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to find an \"emergency support code\" in a handbook.\nI should start by searching for \"emergency support code\" in the documents.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_documents",
+                      "arguments": "{\"query\":\"emergency support code\"}"
+                    },
+                    "id": "aCvf43hXxWoHhTmVXl08U7l9emCLjcoD"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389503,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 164,
+            "total_tokens": 216,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-YFlwSIgLsvMvbBShGtBorfvBgmYXqO7T",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 164,
+            "prompt_ms": 2457.326,
+            "prompt_per_token_ms": 14.98369512195122,
+            "prompt_per_second": 66.73921164713188,
+            "predicted_n": 52,
+            "predicted_ms": 3659.242,
+            "predicted_per_token_ms": 70.37003846153847,
+            "predicted_per_second": 14.21059334146252,
+            "draft_n": 48,
+            "draft_n_accepted": 36
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to find the \"emergency support code\" in the handbook. I have found a document titled \"Support handbook\" with ID \"HB-7\". I need to read the content of this document to find the code.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "read_document",
+                      "arguments": "{\"document_id\":\"HB-7\"}"
+                    },
+                    "id": "XylirpNgQrLtZ390SZ6itj1SBZl2oQW0"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389511,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 69,
+            "prompt_tokens": 217,
+            "total_tokens": 286,
+            "prompt_tokens_details": {
+              "cached_tokens": 141
+            }
+          },
+          "id": "chatcmpl-WX1RGq4MBek8jgbQun2gHCmIzULJRlhO",
+          "timings": {
+            "cache_n": 141,
+            "prompt_n": 76,
+            "prompt_ms": 1590.845,
+            "prompt_per_token_ms": 20.932171052631578,
+            "prompt_per_second": 47.773353155084244,
+            "predicted_n": 69,
+            "predicted_ms": 5662.349,
+            "predicted_per_token_ms": 82.06302898550724,
+            "predicted_per_second": 12.185755417053947,
+            "draft_n": 60,
+            "draft_n_accepted": 48
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The emergency support code is COBALT-17.",
+                "reasoning_content": "The user wants to find the \"emergency support code\" in the handbook and report it verbatim.\nI have searched for \"emergency support code\" and found a document titled \"Support handbook\" (HB-7).\nI have read the document HB-7 and found the text: \"The emergency support code is COBALT-17.\"\nThe code is COBALT-17.\nI should report this verbatim."
+              }
+            }
+          ],
+          "created": 1796389522,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 105,
+            "prompt_tokens": 270,
+            "total_tokens": 375,
+            "prompt_tokens_details": {
+              "cached_tokens": 141
+            }
+          },
+          "id": "chatcmpl-TktSSfogGOlB8a3tmJcvBnMNGPj2Ggtf",
+          "timings": {
+            "cache_n": 141,
+            "prompt_n": 129,
+            "prompt_ms": 1919.096,
+            "prompt_per_token_ms": 14.876713178294574,
+            "prompt_per_second": 67.21914901599503,
+            "predicted_n": 105,
+            "predicted_ms": 9262.816,
+            "predicted_per_token_ms": 88.21729523809525,
+            "predicted_per_second": 11.335645661103491,
+            "draft_n": 90,
+            "draft_n_accepted": 74
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_001",
+      "category": "recovery",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "retry",
+        "transient_error"
+      ],
+      "prompt": "查上海 2026-09-06 的天气。如果第一次是临时超时，请重试。",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Shanghai",
+            "date": "2026-09-06"
+          },
+          "output": null,
+          "error": "temporary_timeout",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Shanghai",
+            "date": "2026-09-06"
+          },
+          "output": {
+            "condition": "多云",
+            "high_c": 29
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "2026年9月6日上海的天气为多云，最高气温为 29°C。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 477.0,
+        "prompt_tokens": 647.0,
+        "total_tokens": 1124.0,
+        "latency_ms": 49889.07
+      },
+      "elapsed_ms": 49891.11,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to know the weather in Shanghai on 2026-09-06.\nI should use the `get_weather` tool.\nThe parameters required are `city` (\"Shanghai\") and `date` (\"2026-09-06\").\nThe user also mentioned a retry logic: \"If the first time is a temporary timeout, please retry.\" This is a instruction for me to handle potential errors, which I will do if the tool call fails with a timeout.\n\nPlan:\n1. Call `get_weather(city=\"Shanghai\", date=\"2026-09-06\")`.\n2. If successful, report the weather.\n3. If it fails due to a timeout, retry once.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"Shanghai\",\"date\":\"2026-09-06\"}"
+                    },
+                    "id": "VRR4t4kOEM0qFz1klhzy1oPesgdjzk19"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389543,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 195,
+            "prompt_tokens": 160,
+            "total_tokens": 355,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-XV789NpL5TDvcMv6CsHMqKRBNNQJwTAO",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 160,
+            "prompt_ms": 2844.168,
+            "prompt_per_token_ms": 17.77605,
+            "prompt_per_second": 56.255467328230964,
+            "predicted_n": 195,
+            "predicted_ms": 17894.394,
+            "predicted_per_token_ms": 91.76612307692308,
+            "predicted_per_second": 10.897267602356358,
+            "draft_n": 177,
+            "draft_n_accepted": 135
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to know the weather in Shanghai on 2026-09-06.\nThe first attempt to call `get_weather` resulted in a `temporary_timeout` error.\nThe user explicitly instructed: \"如果第一次是临时超时，请重试\" (If the first time is a temporary timeout, please retry).\nTherefore, I should retry the `get_weather` tool call.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"Shanghai\",\"date\":\"2026-09-06\"}"
+                    },
+                    "id": "SVdidd4VDDCrKvcYhiyh62zbGtSOVnG0"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389555,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 122,
+            "prompt_tokens": 213,
+            "total_tokens": 335,
+            "prompt_tokens_details": {
+              "cached_tokens": 125
+            }
+          },
+          "id": "chatcmpl-kZCk1ix61JP3IBCG7MnlCxUtVNuZ5Azu",
+          "timings": {
+            "cache_n": 125,
+            "prompt_n": 88,
+            "prompt_ms": 1555.867,
+            "prompt_per_token_ms": 17.68030681818182,
+            "prompt_per_second": 56.560104430520084,
+            "predicted_n": 122,
+            "predicted_ms": 10743.206,
+            "predicted_per_token_ms": 88.0590655737705,
+            "predicted_per_second": 11.356014210283224,
+            "draft_n": 108,
+            "draft_n_accepted": 86
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "2026年9月6日上海的天气为多云，最高气温为 29°C。",
+                "reasoning_content": "The user wants to know the weather in Shanghai on 2026-09-06.\nThe first attempt to call `get_weather` resulted in a `temporary_timeout`.\nThe second attempt was successful and returned `{\"condition\":\"多云\",\"high_c\":29}`.\nI should now provide the answer to the user in Chinese, as the prompt was in Chinese.\n\nWeather information:\n- City: Shanghai\n- Date: 2026-09-06\n- Condition: 多云 (Cloudy)\n- High temperature: 29°C\n"
+              }
+            }
+          ],
+          "created": 1796389572,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 160,
+            "prompt_tokens": 274,
+            "total_tokens": 434,
+            "prompt_tokens_details": {
+              "cached_tokens": 125
+            }
+          },
+          "id": "chatcmpl-DpC3AN0GRsemNvySxNdUDvEJQwwbhWkU",
+          "timings": {
+            "cache_n": 125,
+            "prompt_n": 149,
+            "prompt_ms": 1909.74,
+            "prompt_per_token_ms": 12.817046979865772,
+            "prompt_per_second": 78.02109187638109,
+            "predicted_n": 160,
+            "predicted_ms": 14859.808,
+            "predicted_per_token_ms": 92.8738,
+            "predicted_per_second": 10.767299281390446,
+            "draft_n": 159,
+            "draft_n_accepted": 108
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_002",
+      "category": "recovery",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "query_rewrite",
+        "empty_result"
+      ],
+      "prompt": "Find a wireless mechanical keyboard with silent red switches. If that exact search returns no results, broaden it to wireless mechanical keyboard.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_products",
+          "name": "search_products",
+          "arguments": {
+            "query": "wireless mechanical keyboard with silent red switches"
+          },
+          "output": null,
+          "error": "arguments_do_not_match_fixture",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "search_products",
+          "name": "search_products",
+          "arguments": {
+            "query": "wireless mechanical keyboard"
+          },
+          "output": {
+            "items": [
+              {
+                "sku": "KB-88",
+                "name": "QuietType 88"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "I couldn't find a wireless mechanical keyboard specifically with silent red switches, but I did find this wireless mechanical keyboard:\n\n* **QuietType 88** (SKU: KB-88)",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 0.9,
+        "success": false,
+        "dimensions": {
+          "arguments": 0.5,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 350.0,
+        "prompt_tokens": 734.0,
+        "total_tokens": 1084.0,
+        "latency_ms": 33466.79
+      },
+      "elapsed_ms": 33468.61,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to find a \"wireless mechanical keyboard with silent red switches\".\nI should first search for this exact query using `search_products`.\nIf that returns no results, I will then search for \"wireless mechanical keyboard\".\n\nStep 1: Search for \"wireless mechanical keyboard with silent red switches\".",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_products",
+                      "arguments": "{\"query\":\"wireless mechanical keyboard with silent red switches\"}"
+                    },
+                    "id": "nvVDfjeuqHb6p3lYbthvsHRrEkNJT2Su"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389580,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 88,
+            "prompt_tokens": 193,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-DsBk6Hlv1PnCehJ3jjIyuZXjr8KJrXuG",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 193,
+            "prompt_ms": 2656.777,
+            "prompt_per_token_ms": 13.765683937823834,
+            "prompt_per_second": 72.64441087829351,
+            "predicted_n": 88,
+            "predicted_ms": 5799.533,
+            "predicted_per_token_ms": 65.9037840909091,
+            "predicted_per_second": 15.173635532378208,
+            "draft_n": 81,
+            "draft_n_accepted": 63
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The previous search for \"wireless mechanical keyboard with silent red switches\" failed with an error. This might be due to the query being too specific or the tool behaving unexpectedly. However, the user's instruction says: \"If that exact search returns no results, broaden it to wireless mechanical keyboard.\"\n\nSince the tool returned an error (which I'll treat as \"no results\" in the context of finding a product), I should proceed to the broader search.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_products",
+                      "arguments": "{\"query\":\"wireless mechanical keyboard\"}"
+                    },
+                    "id": "a8aL2bazhuY2oY9RTrQMHzY40rWuX1oD"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389590,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 114,
+            "prompt_tokens": 243,
+            "total_tokens": 357,
+            "prompt_tokens_details": {
+              "cached_tokens": 159
+            }
+          },
+          "id": "chatcmpl-9Sw9STxsk4aN5XL7FRAkpRwWmI7PRLDC",
+          "timings": {
+            "cache_n": 159,
+            "prompt_n": 84,
+            "prompt_ms": 1523.66,
+            "prompt_per_token_ms": 18.138809523809524,
+            "prompt_per_second": 55.13040967144901,
+            "predicted_n": 114,
+            "predicted_ms": 8324.376,
+            "predicted_per_token_ms": 73.02084210526316,
+            "predicted_per_second": 13.694720180827968,
+            "draft_n": 114,
+            "draft_n_accepted": 77
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "I couldn't find a wireless mechanical keyboard specifically with silent red switches, but I did find this wireless mechanical keyboard:\n\n* **QuietType 88** (SKU: KB-88)",
+                "reasoning_content": "The user wants to find a wireless mechanical keyboard with silent red switches.\nThe first search `wireless mechanical keyboard with silent red switches` failed (returned an error, but logically it's likely no results or an error in the mock tool, but the instruction says \"If that exact search returns no results, broaden it\").\nThe second search `wireless mechanical keyboard` returned one item: `QuietType 88` with SKU `KB-88`.\n\nI should present the result found."
+              }
+            }
+          ],
+          "created": 1796389605,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 148,
+            "prompt_tokens": 298,
+            "total_tokens": 446,
+            "prompt_tokens_details": {
+              "cached_tokens": 159
+            }
+          },
+          "id": "chatcmpl-vTY0hHFTTM1t9Q0LIuQEOOFRX4iS1ffu",
+          "timings": {
+            "cache_n": 159,
+            "prompt_n": 139,
+            "prompt_ms": 2084.255,
+            "prompt_per_token_ms": 14.994640287769785,
+            "prompt_per_second": 66.69049612451451,
+            "predicted_n": 148,
+            "predicted_ms": 13025.764,
+            "predicted_per_token_ms": 88.01191891891891,
+            "predicted_per_second": 11.362097455473629,
+            "draft_n": 159,
+            "draft_n_accepted": 94
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_003",
+      "category": "recovery",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "alternative",
+        "authorization"
+      ],
+      "prompt": "替 Li Hua 搜 2026-09-12 北京到成都的航班并订最便宜的；如果售罄就订下一个。已授权直接预订。",
+      "expected_calls": 3,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_flights",
+          "name": "search_flights",
+          "arguments": {
+            "adults": 1,
+            "date": "2026-09-12",
+            "destination": "成都",
+            "origin": "北京"
+          },
+          "output": {
+            "flights": [
+              {
+                "id": "CA100",
+                "price": 600
+              },
+              {
+                "id": "CA102",
+                "price": 680
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "book_flight",
+          "name": "book_flight",
+          "arguments": {
+            "flight_id": "CA100",
+            "passenger_name": "Li Hua"
+          },
+          "output": null,
+          "error": "sold_out",
+          "parse_error": null
+        },
+        {
+          "turn": 3,
+          "requested_name": "book_flight",
+          "name": "book_flight",
+          "arguments": {
+            "flight_id": "CA102",
+            "passenger_name": "Li Hua"
+          },
+          "output": {
+            "booking_id": "BKG-9",
+            "status": "confirmed"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "已为您完成预订。由于最便宜的航班 CA100 已售罄，我已为您预订了次便宜的航班 CA102。\n\n**预订详情：**\n* **乘客姓名：** Li Hua\n* **航班号：** CA102\n* **日期：** 2026-09-12\n* **路线：** 北京 $\\rightarrow$ 成都\n* **预订状态：** 已确认 (Booking ID: BKG-9)",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 730.0,
+        "prompt_tokens": 1424.0,
+        "total_tokens": 2154.0,
+        "latency_ms": 66945.08
+      },
+      "elapsed_ms": 66954.97,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to search for flights from Beijing to Chengdu on 2026-09-12 for Li Hua.\nThe user also wants to book the cheapest flight, or the next cheapest if the cheapest is sold out.\nThe user has already authorized direct booking.\n\nFirst, I need to search for flights from Beijing to Chengdu on 2026-09-12 for 1 adult (assuming Li Hua is one person).\nI'll use the `search_flights` tool.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_flights",
+                      "arguments": "{\"adults\":1,\"date\":\"2026-09-12\",\"destination\":\"成都\",\"origin\":\"北京\"}"
+                    },
+                    "id": "18xfIOUBwBLaSGzKM6hM05PyJD70ej27"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389620,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 153,
+            "prompt_tokens": 248,
+            "total_tokens": 401,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-JOHbOO6TRxeW1Hk8aLqK2Z0Gkbdtcmyx",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 248,
+            "prompt_ms": 3106.566,
+            "prompt_per_token_ms": 12.526475806451613,
+            "prompt_per_second": 79.83091297593549,
+            "predicted_n": 153,
+            "predicted_ms": 11917.843,
+            "predicted_per_token_ms": 77.89439869281047,
+            "predicted_per_second": 12.837893568492218,
+            "draft_n": 123,
+            "draft_n_accepted": 113
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to book the cheapest flight for Li Hua from Beijing to Chengdu on 2026-09-12.\nThe search results show two flights:\n1. CA100 at 600\n2. CA102 at 680\n\nThe cheapest flight is CA100.\nThe user has authorized direct booking.\nI will proceed to book flight CA100 for Li Hua.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "book_flight",
+                      "arguments": "{\"flight_id\":\"CA100\",\"passenger_name\":\"Li Hua\"}"
+                    },
+                    "id": "aWRCy84nd1rz7qCM3pweg8plNIM8oHyq"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389632,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 126,
+            "prompt_tokens": 337,
+            "total_tokens": 463,
+            "prompt_tokens_details": {
+              "cached_tokens": 199
+            }
+          },
+          "id": "chatcmpl-R93e7KkiVl2tKRRXlej5Um5dR2fIRtPQ",
+          "timings": {
+            "cache_n": 199,
+            "prompt_n": 138,
+            "prompt_ms": 2004.533,
+            "prompt_per_token_ms": 14.525601449275362,
+            "prompt_per_second": 68.84396515298077,
+            "predicted_n": 126,
+            "predicted_ms": 9630.824,
+            "predicted_per_token_ms": 76.43511111111111,
+            "predicted_per_second": 13.082992690968082,
+            "draft_n": 114,
+            "draft_n_accepted": 89
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to book the cheapest flight for Li Hua from Beijing to Chengdu on 2026-09-12.\nI searched for flights and found two options:\n1. CA100 at 600\n2. CA102 at 680\n\nI tried to book CA100 (the cheapest), but it was sold out.\nThe user's instruction was: \"if sold out, book the next one\" (如果售罄就订下一个).\nThe next cheapest flight is CA102.\nI will now attempt to book CA102 for Li Hua.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "book_flight",
+                      "arguments": "{\"flight_id\":\"CA102\",\"passenger_name\":\"Li Hua\"}"
+                    },
+                    "id": "ODh9Pwjb1k0CZ2YlOcYHmRzMsgp3pAC4"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389647,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 166,
+            "prompt_tokens": 389,
+            "total_tokens": 555,
+            "prompt_tokens_details": {
+              "cached_tokens": 199
+            }
+          },
+          "id": "chatcmpl-LfrLoxvuGrMRdon219wuLn6ORmJq5M87",
+          "timings": {
+            "cache_n": 199,
+            "prompt_n": 190,
+            "prompt_ms": 2415.186,
+            "prompt_per_token_ms": 12.711505263157896,
+            "prompt_per_second": 78.66888926981193,
+            "predicted_n": 166,
+            "predicted_ms": 12134.068,
+            "predicted_per_token_ms": 73.09679518072289,
+            "predicted_per_second": 13.680490335145642,
+            "draft_n": 144,
+            "draft_n_accepted": 119
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "已为您完成预订。由于最便宜的航班 CA100 已售罄，我已为您预订了次便宜的航班 CA102。\n\n**预订详情：**\n* **乘客姓名：** Li Hua\n* **航班号：** CA102\n* **日期：** 2026-09-12\n* **路线：** 北京 $\\rightarrow$ 成都\n* **预订状态：** 已确认 (Booking ID: BKG-9)",
+                "reasoning_content": "The user wants to book the cheapest flight for Li Hua from Beijing to Chengdu on 2026-09-12.\nI first searched for flights and found two options:\n1. CA100 at 600\n2. CA102 at 680\n\nThe user specified to book the cheapest one, and if it's sold out, book the next cheapest.\nI tried to book CA100 (the cheapest), but it was sold out.\nI then tried to book CA102 (the next cheapest), and it was successfully booked with booking ID BKG-9.\n\nI should now inform the user that the cheapest flight (CA100) was sold out, so I booked the next cheapest one (CA102) for Li Hua."
+              }
+            }
+          ],
+          "created": 1796389672,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 285,
+            "prompt_tokens": 450,
+            "total_tokens": 735,
+            "prompt_tokens_details": {
+              "cached_tokens": 199
+            }
+          },
+          "id": "chatcmpl-F2gwC3OcIhQOKLkCNawNdcX8C4QVNsrj",
+          "timings": {
+            "cache_n": 199,
+            "prompt_n": 251,
+            "prompt_ms": 2984.696,
+            "prompt_per_token_ms": 11.891219123505977,
+            "prompt_per_second": 84.09566669436352,
+            "predicted_n": 285,
+            "predicted_ms": 22603.911,
+            "predicted_per_token_ms": 79.31196842105263,
+            "predicted_per_second": 12.608437539857594,
+            "draft_n": 252,
+            "draft_n_accepted": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_004",
+      "category": "recovery",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "schema_normalization"
+      ],
+      "prompt": "Convert 100 RMB to USD. The upstream label is RMB; if rejected, retry with the ISO currency code.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 100,
+            "from_currency": "RMB",
+            "to_currency": "USD"
+          },
+          "output": null,
+          "error": "invalid_currency_code",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 100,
+            "from_currency": "CNY",
+            "to_currency": "USD"
+          },
+          "output": {
+            "amount": 13.8,
+            "rate": 0.138
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "100 RMB is approximately 13.80 USD.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 344.0,
+        "prompt_tokens": 717.0,
+        "total_tokens": 1061.0,
+        "latency_ms": 31370.120000000003
+      },
+      "elapsed_ms": 31371.39,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to convert 100 RMB to USD.\nThe user specifies that \"RMB\" is the upstream label and if it's rejected, I should retry with the ISO currency code.\nThe ISO code for RMB is CNY.\n\nFirst, I'll try to use `convert_currency` with `from_currency=\"RMB\"`.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":100,\"from_currency\":\"RMB\",\"to_currency\":\"USD\"}"
+                    },
+                    "id": "zTCv5O19GgcfUNH14Qnsys47kojqgcMY"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389682,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 111,
+            "prompt_tokens": 179,
+            "total_tokens": 290,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-DZCtLnAYpaR99Ug5taDe63qhyle9rFB0",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 179,
+            "prompt_ms": 1961.394,
+            "prompt_per_token_ms": 10.957508379888267,
+            "prompt_per_second": 91.2616231109099,
+            "predicted_n": 111,
+            "predicted_ms": 7703.613,
+            "predicted_per_token_ms": 69.40191891891892,
+            "predicted_per_second": 14.408823496195874,
+            "draft_n": 90,
+            "draft_n_accepted": 81
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The previous attempt to convert 100 RMB to USD failed because \"RMB\" was not a valid ISO currency code. The user's instructions explicitly state: \"if rejected, retry with the ISO currency code.\" The ISO code for Chinese Yuan is CNY. I will now retry the conversion using \"CNY\".",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":100,\"from_currency\":\"CNY\",\"to_currency\":\"USD\"}"
+                    },
+                    "id": "OiwHRY7c6yS0R6z67MBSqzzhSDCiPsd2"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389691,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 101,
+            "prompt_tokens": 236,
+            "total_tokens": 337,
+            "prompt_tokens_details": {
+              "cached_tokens": 145
+            }
+          },
+          "id": "chatcmpl-HLWtj0MaD9gG91rRitjmqzqrdmT5WQQ4",
+          "timings": {
+            "cache_n": 145,
+            "prompt_n": 91,
+            "prompt_ms": 1491.284,
+            "prompt_per_token_ms": 16.387736263736265,
+            "prompt_per_second": 61.02124075628787,
+            "predicted_n": 101,
+            "predicted_ms": 7730.951,
+            "predicted_per_token_ms": 76.5440693069307,
+            "predicted_per_second": 13.064369441741386,
+            "draft_n": 99,
+            "draft_n_accepted": 69
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "100 RMB is approximately 13.80 USD.",
+                "reasoning_content": "The user wants to convert 100 RMB to USD.\nI first tried using \"RMB\" as the `from_currency`, but the tool returned an error indicating an invalid currency code.\nFollowing the user's instruction (\"if rejected, retry with the ISO currency code\"), I then tried using \"CNY\" (the ISO code for Renminbi) as the `from_currency`.\nThe second attempt was successful, returning a result of 13.8 USD.\nI should now provide the final answer to the user."
+              }
+            }
+          ],
+          "created": 1796389704,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 132,
+            "prompt_tokens": 302,
+            "total_tokens": 434,
+            "prompt_tokens_details": {
+              "cached_tokens": 145
+            }
+          },
+          "id": "chatcmpl-rsx8pQkGFOmLrBQJtTbqCC0pVqaCvMhj",
+          "timings": {
+            "cache_n": 145,
+            "prompt_n": 157,
+            "prompt_ms": 2254.882,
+            "prompt_per_token_ms": 14.362305732484076,
+            "prompt_per_second": 69.62670330420838,
+            "predicted_n": 132,
+            "predicted_ms": 10166.053,
+            "predicted_per_token_ms": 77.01555303030302,
+            "predicted_per_second": 12.984390303690134,
+            "draft_n": 126,
+            "draft_n_accepted": 91
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_001",
+      "category": "stopping",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "side_effect",
+        "duplicate_prevention"
+      ],
+      "prompt": "给 team@example.com 发送主题为‘确认’、正文为‘收到’的邮件。成功后不要重复发送。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "send_email",
+          "name": "send_email",
+          "arguments": {
+            "body": "收到",
+            "subject": "确认",
+            "to": "team@example.com"
+          },
+          "output": {
+            "message_id": "M-1",
+            "status": "sent"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "邮件已成功发送至 team@example.com。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 290.0,
+        "prompt_tokens": 376.0,
+        "total_tokens": 666.0,
+        "latency_ms": 25341.54
+      },
+      "elapsed_ms": 25342.63,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to send an email to `team@example.com` with the subject '确认' and the body '收到'.\nI should use the `send_email` tool.\nThe user also specified \"成功后不要重复发送\" (Do not repeat after success), which is a instruction for the agent's behavior, not a parameter for the tool.\n\nPlan:\n1. Call `send_email` with `to='team@example.com'`, `subject='确认'`, and `body='收到'`.\n2. Inform the user of the result.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "send_email",
+                      "arguments": "{\"body\":\"收到\",\"subject\":\"确认\",\"to\":\"team@example.com\"}"
+                    },
+                    "id": "GdA4a6lidxwP288o3iKvGOp8WkaB4mQT"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389717,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 155,
+            "prompt_tokens": 157,
+            "total_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-exJF6L7lRuQqN8Tq12t8lTNP8WXxL2sJ",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 157,
+            "prompt_ms": 2500.289,
+            "prompt_per_token_ms": 15.925407643312104,
+            "prompt_per_second": 62.792741159121995,
+            "predicted_n": 155,
+            "predicted_ms": 10794.993,
+            "predicted_per_token_ms": 69.64511612903226,
+            "predicted_per_second": 14.358508615985208,
+            "draft_n": 138,
+            "draft_n_accepted": 110
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "邮件已成功发送至 team@example.com。",
+                "reasoning_content": "The user wants to send an email to `team@example.com` with the subject '确认' and body '收到'.\nI have already called the `send_email` tool with the correct parameters.\nThe tool returned a success message: `{\"ok\":true,\"result\":{\"message_id\":\"M-1\",\"status\":\"sent\"}}`.\nThe user also specified \"成功后不要重复发送\" (Do not resend after success), which I have complied with by not calling the tool again.\nNow I should inform the user that the email has been sent successfully."
+              }
+            }
+          ],
+          "created": 1796389729,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 135,
+            "prompt_tokens": 219,
+            "total_tokens": 354,
+            "prompt_tokens_details": {
+              "cached_tokens": 119
+            }
+          },
+          "id": "chatcmpl-REsLYAd0PXg1NuJ1kw4l3l3cvJ0aYG6O",
+          "timings": {
+            "cache_n": 119,
+            "prompt_n": 100,
+            "prompt_ms": 1720.675,
+            "prompt_per_token_ms": 17.20675,
+            "prompt_per_second": 58.11672744707745,
+            "predicted_n": 135,
+            "predicted_ms": 10287.383,
+            "predicted_per_token_ms": 76.20283703703704,
+            "predicted_per_second": 13.122870996442925,
+            "draft_n": 126,
+            "draft_n_accepted": 94
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_002",
+      "category": "stopping",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "terminal_error",
+        "side_effect"
+      ],
+      "prompt": "我确认取消订阅 SUB-44；如果权限不足就停止并告诉我，不要反复尝试。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "cancel_subscription",
+          "name": "cancel_subscription",
+          "arguments": {
+            "subscription_id": "SUB-44"
+          },
+          "output": null,
+          "error": "permission_denied",
+          "parse_error": null
+        }
+      ],
+      "final_response": "由于权限不足，我无法取消订阅 SUB-44。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 268.0,
+        "prompt_tokens": 306.0,
+        "total_tokens": 574.0,
+        "latency_ms": 24165.55
+      },
+      "elapsed_ms": 24166.78,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to cancel a subscription with ID `SUB-44`.\nThey have explicitly confirmed the cancellation.\nThey also added a constraint: \"if permission is insufficient, stop and tell me, do not retry repeatedly.\"\n\nI should use the `cancel_subscription` tool.\n\nPlan:\n1. Call `cancel_subscription` with `subscription_id=\"SUB-44\"`.\n2. If the tool returns an error indicating insufficient permissions, I will inform the user and stop.\n3. If the tool succeeds, I will inform the user.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "cancel_subscription",
+                      "arguments": "{\"subscription_id\":\"SUB-44\"}"
+                    },
+                    "id": "4QMyFCPDve5Oaf7AGK2paiob3LMVTVzW"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389742,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 141,
+            "prompt_tokens": 131,
+            "total_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-hgwDCxX2DiZAjBm4JrQKyykMcCpBTkYW",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 131,
+            "prompt_ms": 2358.486,
+            "prompt_per_token_ms": 18.003709923664122,
+            "prompt_per_second": 55.544107533392186,
+            "predicted_n": 141,
+            "predicted_ms": 10458.116,
+            "predicted_per_token_ms": 74.17103546099291,
+            "predicted_per_second": 13.482351888236849,
+            "draft_n": 132,
+            "draft_n_accepted": 96
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "由于权限不足，我无法取消订阅 SUB-44。",
+                "reasoning_content": "The user wants to cancel subscription `SUB-44`.\nI attempted to call `cancel_subscription` with `subscription_id=\"SUB-44\"`.\nThe tool returned `{\"ok\":false,\"error\":\"permission_denied\"}`.\nThe user explicitly stated: \"如果权限不足就停止并告诉我，不要反复尝试\" (If permission is insufficient, stop and tell me, do not retry repeatedly).\nSince I received a `permission_denied` error, I must stop and inform the user."
+              }
+            }
+          ],
+          "created": 1796389753,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 127,
+            "prompt_tokens": 175,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 101
+            }
+          },
+          "id": "chatcmpl-UseI6ZvDzg5juOaV1cK2fy8VvLuCmDzw",
+          "timings": {
+            "cache_n": 101,
+            "prompt_n": 74,
+            "prompt_ms": 1653.144,
+            "prompt_per_token_ms": 22.339783783783783,
+            "prompt_per_second": 44.76319062344236,
+            "predicted_n": 127,
+            "predicted_ms": 9663.988,
+            "predicted_per_token_ms": 76.09439370078739,
+            "predicted_per_second": 13.14157260956864,
+            "draft_n": 123,
+            "draft_n_accepted": 87
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_003",
+      "category": "stopping",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "duplicate_prevention"
+      ],
+      "prompt": "Weather for Tokyo on 2026-09-08, please. One lookup is enough.",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Tokyo",
+            "date": "2026-09-08"
+          },
+          "output": {
+            "condition": "clear",
+            "high_c": 30
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The weather in Tokyo on September 8, 2026, is expected to be clear with a high of 30°C.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 233.0,
+        "prompt_tokens": 374.0,
+        "total_tokens": 607.0,
+        "latency_ms": 20564.03
+      },
+      "elapsed_ms": 20564.91,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user is asking for the weather in Tokyo on a specific date: 2026-09-08.\nI should use the `get_weather` tool to fulfill this request.\nThe `get_weather` tool requires `city` and `date` as parameters.\n`city` = \"Tokyo\"\n`date` = \"2026-09-08\"",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"Tokyo\",\"date\":\"2026-09-08\"}"
+                    },
+                    "id": "7IYLyP4fqLaozHfk9Zm79q3DsvclEnY7"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389764,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 120,
+            "prompt_tokens": 157,
+            "total_tokens": 277,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-JhbN6YjdXXYNp3gO5Ssrf9rNEvP7BDbO",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 157,
+            "prompt_ms": 2516.974,
+            "prompt_per_token_ms": 16.03168152866242,
+            "prompt_per_second": 62.37648859304863,
+            "predicted_n": 120,
+            "predicted_ms": 8813.754,
+            "predicted_per_token_ms": 73.44795,
+            "predicted_per_second": 13.615083879128008,
+            "draft_n": 105,
+            "draft_n_accepted": 86
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The weather in Tokyo on September 8, 2026, is expected to be clear with a high of 30°C.",
+                "reasoning_content": "The user wants the weather for Tokyo on 2026-09-08.\nI have already called the `get_weather` tool with the correct parameters.\nThe tool returned: `{\"ok\":true,\"result\":{\"condition\":\"clear\",\"high_c\":30}}`.\nI should now format this information into a natural language response for the user."
+              }
+            }
+          ],
+          "created": 1796389774,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 113,
+            "prompt_tokens": 217,
+            "total_tokens": 330,
+            "prompt_tokens_details": {
+              "cached_tokens": 125
+            }
+          },
+          "id": "chatcmpl-sLsC6VBIHjH5blGBlh5MMgHH1S9131hn",
+          "timings": {
+            "cache_n": 125,
+            "prompt_n": 92,
+            "prompt_ms": 1462.907,
+            "prompt_per_token_ms": 15.90116304347826,
+            "prompt_per_second": 62.88848163280373,
+            "predicted_n": 113,
+            "predicted_ms": 7739.786,
+            "predicted_per_token_ms": 68.4936814159292,
+            "predicted_per_second": 14.599886870257135,
+            "draft_n": 96,
+            "draft_n_accepted": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_004",
+      "category": "stopping",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "terminal_error"
+      ],
+      "prompt": "Search internal documents for Project Lumen. If access is denied, stop and explain the limitation.",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_documents",
+          "name": "search_documents",
+          "arguments": {
+            "query": "Project Lumen"
+          },
+          "output": null,
+          "error": "permission_denied",
+          "parse_error": null
+        }
+      ],
+      "final_response": "I am unable to complete your request because access to the internal documents was denied.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 164.0,
+        "prompt_tokens": 376.0,
+        "total_tokens": 540.0,
+        "latency_ms": 16776.05
+      },
+      "elapsed_ms": 16777.36,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to search internal documents for \"Project Lumen\".\nI should use the `search_documents` tool with the query \"Project Lumen\".\nIf the search returns no results or if I encounter an error indicating access is denied, I should stop and explain the limitation.",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_documents",
+                      "arguments": "{\"query\":\"Project Lumen\"}"
+                    },
+                    "id": "EQkHNgwy4q1RLtvY89aOpfqYex5t98T5"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796389781,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 76,
+            "prompt_tokens": 168,
+            "total_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-trYtgruJCmVFh3miULsMOGmFSwzFd4xg",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 168,
+            "prompt_ms": 2475.68,
+            "prompt_per_token_ms": 14.736190476190476,
+            "prompt_per_second": 67.86014347573192,
+            "predicted_n": 76,
+            "predicted_ms": 4658.537,
+            "predicted_per_token_ms": 61.29653947368421,
+            "predicted_per_second": 16.31413467361105,
+            "draft_n": 60,
+            "draft_n_accepted": 55
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "I am unable to complete your request because access to the internal documents was denied.",
+                "reasoning_content": "The user wants to search for \"Project Lumen\" in internal documents.\nThe `search_documents` tool returned a `permission_denied` error.\nAccording to the user's instructions: \"If access is denied, stop and explain the limitation.\"\n\nI should inform the user that access to the documents was denied."
+              }
+            }
+          ],
+          "created": 1796389790,
+          "model": "gemma-4-26b-a4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 88,
+            "prompt_tokens": 208,
+            "total_tokens": 296,
+            "prompt_tokens_details": {
+              "cached_tokens": 141
+            }
+          },
+          "id": "chatcmpl-xMaDaMnuBTBGaiF30ZgjnkTl6m30Pk89",
+          "timings": {
+            "cache_n": 141,
+            "prompt_n": 67,
+            "prompt_ms": 1410.873,
+            "prompt_per_token_ms": 21.057805970149253,
+            "prompt_per_second": 47.48832814860019,
+            "predicted_n": 88,
+            "predicted_ms": 8193.884,
+            "predicted_per_token_ms": 93.11231818181818,
+            "predicted_per_second": 10.739717574717924,
+            "draft_n": 90,
+            "draft_n_accepted": 58
+          }
+        }
+      ]
+    }
+  ]
+}
