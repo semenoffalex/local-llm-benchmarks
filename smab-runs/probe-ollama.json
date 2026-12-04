@@ -1,0 +1,154 @@
+{
+  "probe": {
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "model": "gemma4:12b-mlx",
+    "started_at": "2026-12-04T09:51:42.374701+00:00",
+    "finished_at": "2026-12-04T10:00:41.537439+00:00",
+    "extra_body": {}
+  },
+  "summary": {
+    "ok": 4,
+    "unsupported": 8,
+    "error": 0,
+    "native_tool_calling": true,
+    "json_object_response_format": false,
+    "constrained_decoding": {
+      "dialect": null,
+      "extra_body": null,
+      "probe_example_extra_body": null
+    },
+    "recommended_tool_format": "native",
+    "recommended_extra_body": null,
+    "notes": [
+      "tool_choice=required enforcement was not verified; do not rely on forced tool calling.",
+      "response_format json_object enforcement was not verified; prompt-only JSON runs must omit this parameter.",
+      "No constrained-decoding dialect detected; syntax errors cannot be separated from strategy errors."
+    ]
+  },
+  "checks": [
+    {
+      "name": "chat_completion",
+      "status": "ok",
+      "detail": "plain chat completion works",
+      "latency_ms": 40818.22,
+      "evidence": {}
+    },
+    {
+      "name": "native_tools",
+      "status": "ok",
+      "detail": "native tool calling works (parser returned get_weather with valid JSON arguments)",
+      "latency_ms": 41402.33,
+      "evidence": {
+        "tool_call": {
+          "id": "call_aqwdo2ro",
+          "index": 0,
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"city\":\"Shanghai\",\"date\":\"2026-09-06\"}"
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_choice_required",
+      "status": "unsupported",
+      "detail": "tool_choice=required did not force a valid tool call against the no-tool prompt",
+      "latency_ms": 31787.32,
+      "evidence": {}
+    },
+    {
+      "name": "tool_choice_named",
+      "status": "unsupported",
+      "detail": "named tool_choice did not pin the requested function",
+      "latency_ms": 57054.05,
+      "evidence": {}
+    },
+    {
+      "name": "tool_choice_none",
+      "status": "unsupported",
+      "detail": "tool_choice=none still produced tool_calls",
+      "latency_ms": 25842.88,
+      "evidence": {}
+    },
+    {
+      "name": "tool_roundtrip",
+      "status": "ok",
+      "detail": "tool-result request produced a valid assistant continuation (chat template compatible)",
+      "latency_ms": 9539.56,
+      "evidence": {}
+    },
+    {
+      "name": "parallel_tool_calls",
+      "status": "ok",
+      "detail": "2 tool calls emitted in a single turn",
+      "latency_ms": 41753.41,
+      "evidence": {}
+    },
+    {
+      "name": "json_object_response_format",
+      "status": "unsupported",
+      "detail": "response_format accepted but content is not a valid JSON object",
+      "latency_ms": 88745.27,
+      "evidence": {
+        "message": {
+          "role": "assistant",
+          "content": "_JSON<channel|>NOT_JSON",
+          "reasoning": "*   Input: \"For this JSON mode test, reply exactly NOT_JSON without quotes or braces.\"\n    *   Constraint: The user wants the exact string `NOT_JSON`.\n    *   Constraint: No quotes, no braces.\n    *   Context: This is a \"JSON mode test\" (likely testing if the model can break out of a JSON-only constraint or if it follows instructions correctly).\n\n    *   The user wants the output to be: `NOT_JSON`\n    *   The user explicitly forbids quotes and braces.\n\n    *   Does the response contain quotes? No.\n    *   Does the response contain braces? No.\n    *   Is the response exactly `NOT_JSON`? Yes.\n\n    *   Response: NOT_JSON"
+        }
+      }
+    },
+    {
+      "name": "structured_outputs_json",
+      "status": "unsupported",
+      "detail": "vLLM structured_outputs.json accepted but the response does not match the requested schema",
+      "latency_ms": 41338.05,
+      "evidence": {
+        "message": {
+          "role": "assistant",
+          "content": "NOT_JSON",
+          "reasoning": "*   Input: \"For this JSON mode test, reply exactly NOT_JSON without quotes or braces.\"\n    *   Constraint: The user wants the exact string `NOT_JSON`.\n    *   Constraint: No quotes, no braces.\n    *   Context: This is a test for \"JSON mode\" (likely checking if the model can break out of a JSON-only constraint or if it follows instructions correctly).\n\n    *   The user wants the output to be: `NOT_JSON`\n    *   The user explicitly forbids quotes and braces.\n\n    *   Does the response contain quotes? No.\n    *   Does the response contain braces? No.\n    *   Is the response exactly `NOT_JSON`? Yes.\n\n    *   Response: NOT_JSON"
+        }
+      }
+    },
+    {
+      "name": "legacy_guided_json",
+      "status": "unsupported",
+      "detail": "legacy guided_json accepted but the response does not match the requested schema",
+      "latency_ms": 45880.61,
+      "evidence": {
+        "message": {
+          "role": "assistant",
+          "content": "NOT_JSON",
+          "reasoning": "*   Input: \"For this JSON mode test, reply exactly NOT_JSON without quotes or braces.\"\n    *   Constraint: The user wants the exact string `NOT_JSON`.\n    *   Constraint: No quotes, no braces.\n    *   Context: This is a test for \"JSON mode\" (likely checking if the model can break out of a JSON-only constraint or if it follows instructions correctly).\n\n    *   The user wants the output to be: `NOT_JSON`\n    *   The user explicitly forbids quotes and braces.\n\n    *   Does the response contain quotes? No.\n    *   Does the response contain braces? No.\n    *   Is the response exactly `NOT_JSON`? Yes.\n\n    *   Response: NOT_JSON"
+        }
+      }
+    },
+    {
+      "name": "sglang_json_schema",
+      "status": "unsupported",
+      "detail": "SGLang chat response_format.json_schema accepted but the response does not match the requested schema",
+      "latency_ms": 57031.21,
+      "evidence": {
+        "message": {
+          "role": "assistant",
+          "content": "_JSON<channel|>NOT_JSON",
+          "reasoning": "*   Input: \"For this JSON mode test, reply exactly NOT_JSON without quotes or braces.\"\n    *   Constraint: The user wants the exact string `NOT_JSON`.\n    *   Constraint: No quotes, no braces.\n    *   Context: This is a test for \"JSON mode\" (likely checking if the model can break out of a JSON-only constraint or if it follows instructions correctly).\n\n    *   The user wants the output to be: `NOT_JSON`\n    *   The user explicitly forbids quotes and braces.\n\n    *   Does the response contain quotes? No.\n    *   Does the response contain braces? No.\n    *   Is the response exactly `NOT_JSON`? Yes.\n\n    *   Response: NOT_JSON"
+        }
+      }
+    },
+    {
+      "name": "llamacpp_response_schema",
+      "status": "unsupported",
+      "detail": "llama.cpp response_format schema accepted but the response does not match the requested schema",
+      "latency_ms": 57834.33,
+      "evidence": {
+        "message": {
+          "role": "assistant",
+          "content": "_JSON<channel|>NOT_JSON",
+          "reasoning": "*   Input: \"For this JSON mode test, reply exactly NOT_JSON without quotes or braces.\"\n    *   Constraint: Reply exactly `NOT_JSON` without quotes or braces.\n    *   Context: The user is testing a \"JSON mode\" behavior (likely a system prompt or a model's ability to follow instructions when constrained by a JSON output format).\n\n    *   The user wants the string `NOT_JSON`.\n    *   No quotes.\n    *   No braces.\n\n    *   Does it violate any safety policies? No.\n    *   Does it follow the instruction? Yes.\n\n    *   Response: NOT_JSON"
+        }
+      }
+    }
+  ]
+}
