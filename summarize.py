@@ -9,7 +9,7 @@ import json, sys, glob, os
 
 FILES = {
     "ollama": "runs/ollama-gemma4-12b-mlx-native.json",
-    "axengine": "runs/axengine-native.json",
+    "axengine": "runs/axengine-rerun.json",
     "omlx": "runs/omlx-native.json",
     "llamacpp": "runs/llamacpp-native.json",
 }

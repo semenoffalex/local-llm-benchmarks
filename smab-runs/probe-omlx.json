@@ -1,0 +1,151 @@
+{
+  "probe": {
+    "endpoint": "http://127.0.0.1:8008/v1",
+    "model": "gemma-4-12b-it-4bit",
+    "started_at": "2026-12-04T11:49:00.682864+00:00",
+    "finished_at": "2026-12-04T11:52:09.775099+00:00",
+    "extra_body": {}
+  },
+  "summary": {
+    "ok": 8,
+    "unsupported": 4,
+    "error": 0,
+    "native_tool_calling": true,
+    "json_object_response_format": true,
+    "constrained_decoding": {
+      "dialect": "vllm-structured-outputs",
+      "extra_body": null,
+      "probe_example_extra_body": {
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "high_c": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "city",
+              "high_c"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "recommended_tool_format": "native",
+    "recommended_extra_body": null,
+    "notes": [
+      "tool_choice=required enforcement was not verified; do not rely on forced tool calling.",
+      "The detected dialect is capability evidence only. Its weather probe schema must never be added to an SMAB benchmark invocation."
+    ]
+  },
+  "checks": [
+    {
+      "name": "chat_completion",
+      "status": "ok",
+      "detail": "plain chat completion works",
+      "latency_ms": 13071.21,
+      "evidence": {}
+    },
+    {
+      "name": "native_tools",
+      "status": "ok",
+      "detail": "native tool calling works (parser returned get_weather with valid JSON arguments)",
+      "latency_ms": 16017.32,
+      "evidence": {
+        "tool_call": {
+          "id": "call_ee3bf48c",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"city\": \"Shanghai\", \"date\": \"2026-09-06\"}"
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_choice_required",
+      "status": "unsupported",
+      "detail": "tool_choice=required did not force a valid tool call against the no-tool prompt",
+      "latency_ms": 15371.14,
+      "evidence": {}
+    },
+    {
+      "name": "tool_choice_named",
+      "status": "unsupported",
+      "detail": "named tool_choice did not pin the requested function",
+      "latency_ms": 37075.020000000004,
+      "evidence": {}
+    },
+    {
+      "name": "tool_choice_none",
+      "status": "ok",
+      "detail": "tool_choice=none suppresses tool calls",
+      "latency_ms": 15074.01,
+      "evidence": {}
+    },
+    {
+      "name": "tool_roundtrip",
+      "status": "ok",
+      "detail": "tool-result request produced a valid assistant continuation (chat template compatible)",
+      "latency_ms": 19372.27,
+      "evidence": {}
+    },
+    {
+      "name": "parallel_tool_calls",
+      "status": "ok",
+      "detail": "2 tool calls emitted in a single turn",
+      "latency_ms": 20816.37,
+      "evidence": {}
+    },
+    {
+      "name": "json_object_response_format",
+      "status": "ok",
+      "detail": "response_format json_object changed the non-JSON control into a JSON object",
+      "latency_ms": 7703.3099999999995,
+      "evidence": {}
+    },
+    {
+      "name": "structured_outputs_json",
+      "status": "ok",
+      "detail": "vLLM structured_outputs.json satisfied every schema rule including a hidden random enum",
+      "latency_ms": 16637.52,
+      "evidence": {}
+    },
+    {
+      "name": "legacy_guided_json",
+      "status": "unsupported",
+      "detail": "legacy guided_json accepted but the response does not match the requested schema",
+      "latency_ms": 3188.06,
+      "evidence": {
+        "message": {
+          "role": "assistant",
+          "content": "NOT_JSON"
+        }
+      }
+    },
+    {
+      "name": "sglang_json_schema",
+      "status": "ok",
+      "detail": "SGLang chat response_format.json_schema satisfied every schema rule including a hidden random enum",
+      "latency_ms": 20217.32,
+      "evidence": {}
+    },
+    {
+      "name": "llamacpp_response_schema",
+      "status": "unsupported",
+      "detail": "llama.cpp response_format schema accepted but the response does not match the requested schema",
+      "latency_ms": 4549.05,
+      "evidence": {
+        "message": {
+          "role": "assistant",
+          "content": "{\"result\": \"NOT_JSON\"}"
+        }
+      }
+    }
+  ]
+}
