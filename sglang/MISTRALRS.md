@@ -39,3 +39,19 @@ mistralrs serve -p 8090 \
 
 Отдельно: llama.cpp на том же сьюте дал 2.1 мин в 14:20 и 1.3 мин в 15:12 — **стенное время гуляет от состояния
 машины сильнее, чем движки друг от друга**; сравнивать только по Overall при равном времени.
+
+## MiniCPM5-2B в mistral.rs — вызовы не парсятся (39.3%)
+```bash
+mistralrs serve -p 8090 -f <snap>/MiniCPM5-2B-Q8_0.gguf \
+  -t <snap>/tokenizer.json --max-model-len 4096 --max-seqs 1 --max-prefill-chunk-tokens 512
+```
+- Без `-t` падает: «GGUF BPE pre-tokenizer `minicpm5` is not supported for standalone conversion;
+  use the original tokenizer.json» — подставляем `tokenizer.json` из `openbmb/MiniCPM5-2B`.
+- С ним модель грузится и отвечает, но родной формат `<function name="X"><param name="Y">v</param>` остаётся
+  сырым текстом (`finish=stop`, `tool_calls` нет): **SMAB 39.3%** (arguments/planning/recovery/selection = 0),
+  то есть ровно как llama.cpp 9690. Переключателя `--tool-call-parser` в mistral.rs нет — парсер выбирается по семейству модели,
+  а MiniCPM5 для него просто `llama`.
+- Декод: ~40 t/s (замер в составе того же прогона), 33 ток/кейс, 0.9 мин.
+
+**Итог по Rust:** для Gemma 4 — рабочая альтернатива llama.cpp (96.6% против 97.6% при равном времени);
+для MiniCPM5 — не спасает, единственный движок с рабочими вызовами остаётся SGLang/MLX.
