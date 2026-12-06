@@ -85,6 +85,6 @@ llama-server -m gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf --alias gemma-4-26b-a4b \
 
 **oMLX** — единственный с реальным prefix reuse (×13.2) и хорошим constrained decoding; ниша — сессионный бэкенд. **Ollama** — самый болтливый и медленный по стенным часам, constrained decoding нет.
 
-Артефакты и полный разбор: репозиторий `github.com/semenoffalex/benchmarks`, каталог `smab-runs/` (README, трейсы прогонов, `probe-*`, `measure_gen.py`, `run_llamacpp_26b.sh`).
+Артефакты и полный разбор: этот же репозиторий — `smab/m2-24gb/` (README, `summary.csv`, трейсы прогонов, `probe-*`), `engines/`, `recipes/`, `harness/` (`measure_gen.py`, `run_llamacpp_26b.sh`).
 
 Related: [[Gemma 4 Llama-Server Settings Memo 2026-08-29]] · [[Gemma M2 Speed Memo 2026-08-23]]
