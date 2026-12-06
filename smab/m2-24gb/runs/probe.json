@@ -1,0 +1,165 @@
+{
+  "probe": {
+    "endpoint": "http://127.0.0.1:8090/v1",
+    "model": "default",
+    "started_at": "2026-12-05T12:03:57.734762+00:00",
+    "finished_at": "2026-12-05T12:04:44.269870+00:00",
+    "extra_body": {}
+  },
+  "summary": {
+    "ok": 5,
+    "unsupported": 6,
+    "error": 1,
+    "native_tool_calling": false,
+    "json_object_response_format": true,
+    "constrained_decoding": {
+      "dialect": "sglang-json-schema",
+      "extra_body": null,
+      "probe_example_extra_body": {
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "smab_probe",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "high_c": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "city",
+                "high_c"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    "recommended_tool_format": "json",
+    "recommended_extra_body": null,
+    "notes": [
+      "Usable native tool calling was not observed; consider the JSON protocol after resolving any request errors.",
+      "The detected dialect is capability evidence only. Its weather probe schema must never be added to an SMAB benchmark invocation."
+    ]
+  },
+  "checks": [
+    {
+      "name": "chat_completion",
+      "status": "ok",
+      "detail": "plain chat completion works",
+      "latency_ms": 74.53,
+      "evidence": {}
+    },
+    {
+      "name": "native_tools",
+      "status": "unsupported",
+      "detail": "tools accepted but no tool_calls returned; server likely lacks a tool-call parser",
+      "latency_ms": 6326.48,
+      "evidence": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": null,
+          "reasoning_content": "1. **Analyze the user's request:** The user is asking for the weather in \"Shanghai\" on the date \"2026-09-06\".\n\n2. **Examine available tools:** The only available tool is `get_weather`.\n\n3. **Analyze the `get_weather` tool definition:**\n   - Name: `get_weather`\n   - Description: \"Get the current weather for a city on a given date.\"\n   - Parameters:\n     - `city` (STRING, required): City name.\n     - `date` (STRING, required): ISO date, e.g., 2026-09-06.\n\n4. **Map the user request to the tool parameters:**\n   - `city`: \"Shanghai\"\n   - `date`: \"2026-09-06\"\n\n5. **Determine the required action:** The request directly matches the functionality of the `get_weather` tool.\n\n6. **Construct the tool call:**\n   ```json\n   {\n     \"tool_name\": \"get_weather\",\n     \"parameters\": {\n       \"city\": \"Shanghai\",\n"
+        }
+      }
+    },
+    {
+      "name": "tool_choice_required",
+      "status": "ok",
+      "detail": "tool_choice=required changed the plain-reply control into valid tool calls",
+      "latency_ms": 4445.08,
+      "evidence": {}
+    },
+    {
+      "name": "tool_choice_named",
+      "status": "error",
+      "detail": "auto control did not select weather; named enforcement is unverified",
+      "latency_ms": 6417.65,
+      "evidence": {}
+    },
+    {
+      "name": "tool_choice_none",
+      "status": "unsupported",
+      "detail": "tool_choice=none returned no valid assistant reply",
+      "latency_ms": 6685.3,
+      "evidence": {}
+    },
+    {
+      "name": "tool_roundtrip",
+      "status": "ok",
+      "detail": "tool-result request produced a valid assistant continuation (chat template compatible)",
+      "latency_ms": 3510.63,
+      "evidence": {}
+    },
+    {
+      "name": "parallel_tool_calls",
+      "status": "unsupported",
+      "detail": "flag accepted but the model emitted a single call; parallel emission is not reliable here",
+      "latency_ms": 7163.52,
+      "evidence": {
+        "tool_calls": []
+      }
+    },
+    {
+      "name": "json_object_response_format",
+      "status": "ok",
+      "detail": "response_format json_object changed the non-JSON control into a JSON object",
+      "latency_ms": 3434.7999999999997,
+      "evidence": {}
+    },
+    {
+      "name": "structured_outputs_json",
+      "status": "unsupported",
+      "detail": "vLLM structured_outputs.json accepted but the response does not match the requested schema",
+      "latency_ms": 3337.54,
+      "evidence": {
+        "message": {
+          "content": "NOT_JSON",
+          "role": "assistant",
+          "tool_calls": null,
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:** The user is asking for a specific output for a \"JSON mode test.\" The required output is \"exactly NOT_JSON without quotes or braces.\"\n2.  **Determine the Required Output:** The instruction is explicit: `NOT_JSON`.\n3.  **Check Constraints:**\n    *   Reply exactly: Yes.\n    *   Format: `NOT_JSON`.\n    *   No quotes: Yes.\n    *   No braces: Yes.\n4.  **Final Output Generation:** Produce the required string."
+        }
+      }
+    },
+    {
+      "name": "legacy_guided_json",
+      "status": "unsupported",
+      "detail": "legacy guided_json accepted but the response does not match the requested schema",
+      "latency_ms": 3357.15,
+      "evidence": {
+        "message": {
+          "content": "NOT_JSON",
+          "role": "assistant",
+          "tool_calls": null,
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:** The user is asking for a specific output for a \"JSON mode test.\" The required output is \"exactly NOT_JSON without quotes or braces.\"\n2.  **Determine the Required Output:** The instruction is explicit: `NOT_JSON`.\n3.  **Check Constraints:**\n    *   Reply exactly: Yes.\n    *   Format: `NOT_JSON`.\n    *   No quotes: Yes.\n    *   No braces: Yes.\n4.  **Final Output Generation:** Produce the required string."
+        }
+      }
+    },
+    {
+      "name": "sglang_json_schema",
+      "status": "ok",
+      "detail": "SGLang chat response_format.json_schema satisfied every schema rule including a hidden random enum",
+      "latency_ms": 1692.43,
+      "evidence": {}
+    },
+    {
+      "name": "llamacpp_response_schema",
+      "status": "unsupported",
+      "detail": "llama.cpp response_format schema accepted but the response does not match the requested schema",
+      "latency_ms": 86.39,
+      "evidence": {
+        "message": {
+          "content": "{}",
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    }
+  ]
+}
