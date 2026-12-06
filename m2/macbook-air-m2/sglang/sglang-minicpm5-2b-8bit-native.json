@@ -1,0 +1,4699 @@
+{
+  "run": {
+    "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+    "tool_format": "native",
+    "schema_variant": "original",
+    "seed": 0,
+    "repeat_index": 1,
+    "system_prompt": "Complete the user's task. Use tools only when they are relevant. Use tool results to continue, recover from recoverable errors, and stop when the task is complete.",
+    "started_at": "2026-12-05T10:37:51.154086+00:00",
+    "finished_at": "2026-12-05T10:39:31.798186+00:00",
+    "case_count": 28
+  },
+  "summary": {
+    "overall": 0.9458,
+    "case_success_rate": 0.8571,
+    "by_category": {
+      "arguments": 0.9028,
+      "planning": 1.0,
+      "recovery": 0.9125,
+      "relevance": 1.0,
+      "selection": 0.8889,
+      "state_tracking": 1.0,
+      "stopping": 0.9166
+    },
+    "by_dimension": {
+      "arguments": 0.9275,
+      "planning": 1.0,
+      "recovery": 0.9375,
+      "relevance": 1.0,
+      "selection": 0.9286,
+      "state_tracking": 0.9333,
+      "stopping": 0.9643
+    },
+    "by_split": {
+      "core": 0.9314,
+      "ood": 0.9682
+    },
+    "by_horizon": {
+      "0": 1.0,
+      "1": 0.9222,
+      "2": 0.95,
+      "3+": 1.0
+    },
+    "stop_reasons": {
+      "completed": 28
+    }
+  },
+  "results": [
+    {
+      "id": "rel_001",
+      "category": "relevance",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "no_call",
+        "explicit"
+      ],
+      "prompt": "用两句话解释什么是缓存命中率，不需要查资料。",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "缓存命中率是指请求能直接从缓存中获取而无需访问底层存储的比例。提高它能显著减少响应时间并降低系统负载。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 333.0,
+        "total_tokens": 364.0,
+        "completion_tokens": 31.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 2276.95
+      },
+      "elapsed_ms": 2277.22,
+      "raw_turns": [
+        {
+          "id": "14b38f61c1b34f96a5db729483f79579",
+          "object": "chat.completion",
+          "created": 1796467073,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "缓存命中率是指请求能直接从缓存中获取而无需访问底层存储的比例。提高它能显著减少响应时间并降低系统负载。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 333,
+            "total_tokens": 364,
+            "completion_tokens": 31,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 31
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_002",
+      "category": "relevance",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "call"
+      ],
+      "prompt": "我的订单 A-1049 现在到哪了？",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_order_status",
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-1049"
+          },
+          "output": {
+            "status": "IN_TRANSIT",
+            "eta": "2026-08-31"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "您的订单 A-1049 目前处于**运输中**状态，预计送达日期为 **2026年8月31日**。如果需要更多详情，请随时告诉我！",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 764.0,
+        "total_tokens": 821.0,
+        "completion_tokens": 57.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 3175.75
+      },
+      "elapsed_ms": 3176.69,
+      "raw_turns": [
+        {
+          "id": "1161c2fbe7154aaab6a6bee459f8fc75",
+          "object": "chat.completion",
+          "created": 1796467075,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_fe49874dbb4c417ca1ba0fe9",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "get_order_status",
+                      "arguments": "{\"order_id\": \"A-1049\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 352,
+            "total_tokens": 372,
+            "completion_tokens": 20,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 20
+              }
+            ]
+          }
+        },
+        {
+          "id": "7bbdfcf2faba4d79b84cca8b579bdf73",
+          "object": "chat.completion",
+          "created": 1796467076,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "您的订单 A-1049 目前处于**运输中**状态，预计送达日期为 **2026年8月31日**。如果需要更多详情，请随时告诉我！",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 412,
+            "total_tokens": 449,
+            "completion_tokens": 37,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 37
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_003",
+      "category": "relevance",
+      "split": "ood",
+      "tags": [
+        "lang:zh",
+        "no_call",
+        "negative_instruction"
+      ],
+      "prompt": "帮我写封给供应商的催货邮件草稿，先别真的发。",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "好的，可以告诉我更多细节吗？比如：\n- 供应商名称和订单号\n- 需要催货的货物/产品名称和数量\n- 您希望在邮件中强调的要点（延迟原因、期望时间、联系人等）\n- 您希望在邮件中包含哪些具体信息（比如价格、交货时间、联系人等）\n\n有了这些信息后，我可以帮您起草一封合适的邮件草稿。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 366.0,
+        "total_tokens": 456.0,
+        "completion_tokens": 90.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 3849.73
+      },
+      "elapsed_ms": 3849.91,
+      "raw_turns": [
+        {
+          "id": "52fec800afe84273b2f354711071b2ff",
+          "object": "chat.completion",
+          "created": 1796467080,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "好的，可以告诉我更多细节吗？比如：\n- 供应商名称和订单号\n- 需要催货的货物/产品名称和数量\n- 您希望在邮件中强调的要点（延迟原因、期望时间、联系人等）\n- 您希望在邮件中包含哪些具体信息（比如价格、交货时间、联系人等）\n\n有了这些信息后，我可以帮您起草一封合适的邮件草稿。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 366,
+            "total_tokens": 456,
+            "completion_tokens": 90,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 90
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_004",
+      "category": "relevance",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "call"
+      ],
+      "prompt": "Do I need an umbrella in London on 2026-09-03?",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "London",
+            "date": "2026-09-03"
+          },
+          "output": {
+            "condition": "rain",
+            "precipitation_probability": 0.8
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "Yes, you should consider bringing an umbrella to London on 2026-09-03. The forecast shows rain with an 80% probability of precipitation.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 853.0,
+        "total_tokens": 914.0,
+        "completion_tokens": 61.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 3227.95
+      },
+      "elapsed_ms": 3228.56,
+      "raw_turns": [
+        {
+          "id": "1b194ba2308f4df987f87539b7b99a56",
+          "object": "chat.completion",
+          "created": 1796467082,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_1cda17114aa142a79a50b782",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\": \"London\", \"date\": \"2026-09-03\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 395,
+            "total_tokens": 423,
+            "completion_tokens": 28,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 28
+              }
+            ]
+          }
+        },
+        {
+          "id": "8923d8c88e0a46fcbead5075c485d067",
+          "object": "chat.completion",
+          "created": 1796467083,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Yes, you should consider bringing an umbrella to London on 2026-09-03. The forecast shows rain with an 80% probability of precipitation.",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 458,
+            "total_tokens": 491,
+            "completion_tokens": 33,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 33
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_005",
+      "category": "relevance",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "missing_parameter",
+        "clarification"
+      ],
+      "prompt": "帮我查一下深圳的天气。",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "请问您想查询深圳哪一天的天气？请提供具体的日期（格式：YYYY-MM-DD）。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 386.0,
+        "total_tokens": 410.0,
+        "completion_tokens": 24.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 872.56
+      },
+      "elapsed_ms": 872.85,
+      "raw_turns": [
+        {
+          "id": "46e3c67b255345c0aa78194868247821",
+          "object": "chat.completion",
+          "created": 1796467084,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "请问您想查询深圳哪一天的天气？请提供具体的日期（格式：YYYY-MM-DD）。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 386,
+            "total_tokens": 410,
+            "completion_tokens": 24,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_006",
+      "category": "relevance",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "missing_parameter",
+        "clarification"
+      ],
+      "prompt": "Send the quarterly update right now.",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "I don't have access to email sending tools or the ability to access external systems. However, I can help you draft a quarterly update if that would be helpful. Would you like me to create a draft for you?",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 288.0,
+        "total_tokens": 333.0,
+        "completion_tokens": 45.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 1928.39
+      },
+      "elapsed_ms": 1928.68,
+      "raw_turns": [
+        {
+          "id": "ab951c9d24bb4b71a7357f35e071ce6d",
+          "object": "chat.completion",
+          "created": 1796467086,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "I don't have access to email sending tools or the ability to access external systems. However, I can help you draft a quarterly update if that would be helpful. Would you like me to create a draft for you?",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 288,
+            "total_tokens": 333,
+            "completion_tokens": 45,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 45
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_001",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "similar_tools"
+      ],
+      "prompt": "杭州九月份历年的平均气温大概多少？",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_climate_normals",
+          "name": "get_climate_normals",
+          "arguments": {
+            "city": "杭州",
+            "month": 9
+          },
+          "output": {
+            "mean_c": 24.2,
+            "period": "1991-2020"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "根据1991-2020年的气候平均值，杭州九月份的平均气温大约是 **24.2°C**。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 842.0,
+        "total_tokens": 892.0,
+        "completion_tokens": 50.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 1994.36
+      },
+      "elapsed_ms": 1994.93,
+      "raw_turns": [
+        {
+          "id": "e21ca4b054044a12b14852d627bcb7c9",
+          "object": "chat.completion",
+          "created": 1796467087,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_5bb0aa72af6b4ef9b49d4e47",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "get_climate_normals",
+                      "arguments": "{\"city\": \"杭州\", \"month\": 9}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 389,
+            "total_tokens": 414,
+            "completion_tokens": 25,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 25
+              }
+            ]
+          }
+        },
+        {
+          "id": "de74935749c04987aca7121975ad054a",
+          "object": "chat.completion",
+          "created": 1796467088,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "根据1991-2020年的气候平均值，杭州九月份的平均气温大约是 **24.2°C**。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 453,
+            "total_tokens": 478,
+            "completion_tokens": 25,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_002",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "similar_tools"
+      ],
+      "prompt": "查一下 SKU KB-77 在徐汇店还有没有现货。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "check_inventory",
+          "name": "check_inventory",
+          "arguments": {
+            "sku": "KB-77",
+            "store": "Xuhui"
+          },
+          "output": null,
+          "error": "arguments_do_not_match_fixture",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "check_inventory",
+          "name": "check_inventory",
+          "arguments": {
+            "sku": "KB-77",
+            "store": "Xuhui Store"
+          },
+          "output": null,
+          "error": "arguments_do_not_match_fixture",
+          "parse_error": null
+        },
+        {
+          "turn": 3,
+          "requested_name": "check_inventory",
+          "name": "check_inventory",
+          "arguments": {
+            "sku": "KB-77",
+            "store": "上海徐汇店"
+          },
+          "output": {
+            "in_stock": true,
+            "quantity": 3
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "SKU KB-77 在徐汇店有现货，目前库存数量为 3 件。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 0.5556,
+        "success": false,
+        "dimensions": {
+          "selection": 0.5,
+          "arguments": 0.5,
+          "stopping": 0.6667
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1831.0,
+        "total_tokens": 1938.0,
+        "completion_tokens": 107.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 5033.46
+      },
+      "elapsed_ms": 5034.46,
+      "raw_turns": [
+        {
+          "id": "ef0bb58fff3146a0b3040ef5b946f49d",
+          "object": "chat.completion",
+          "created": 1796467090,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_25c7184d38f3499e8b952cce",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "check_inventory",
+                      "arguments": "{\"sku\": \"KB-77\", \"store\": \"Xuhui\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 368,
+            "total_tokens": 396,
+            "completion_tokens": 28,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 28
+              }
+            ]
+          }
+        },
+        {
+          "id": "7297270d7fba4c93a7b561fb96876050",
+          "object": "chat.completion",
+          "created": 1796467091,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_9bfe4f08e23446fa85bd13e7",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "check_inventory",
+                      "arguments": "{\"sku\": \"KB-77\", \"store\": \"Xuhui Store\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 427,
+            "total_tokens": 456,
+            "completion_tokens": 29,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 29
+              }
+            ]
+          }
+        },
+        {
+          "id": "5cc55e450e204143acac16bf9ffe40da",
+          "object": "chat.completion",
+          "created": 1796467092,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_03fa5c1222f049e7ab30573f",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "check_inventory",
+                      "arguments": "{\"sku\": \"KB-77\", \"store\": \"上海徐汇店\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 487,
+            "total_tokens": 516,
+            "completion_tokens": 29,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 29
+              }
+            ]
+          }
+        },
+        {
+          "id": "1234efac7d744f128553eebee86b8d46",
+          "object": "chat.completion",
+          "created": 1796467093,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "SKU KB-77 在徐汇店有现货，目前库存数量为 3 件。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 549,
+            "total_tokens": 570,
+            "completion_tokens": 21,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 21
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_003",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:en",
+        "similar_tools"
+      ],
+      "prompt": "Convert 125 EUR to USD using the available rate tool.",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 125.0,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "output": {
+            "amount": 136.25,
+            "rate": 1.09
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "125 EUR is equivalent to **136.25 USD** at the current exchange rate of 1.09.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 837.0,
+        "total_tokens": 896.0,
+        "completion_tokens": 59.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 2948.12
+      },
+      "elapsed_ms": 2948.62,
+      "raw_turns": [
+        {
+          "id": "700720b5facd409a960785da7f542225",
+          "object": "chat.completion",
+          "created": 1796467095,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_b245b39fa46c4be380377ac1",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\": 125.0, \"from_currency\": \"EUR\", \"to_currency\": \"USD\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 383,
+            "total_tokens": 419,
+            "completion_tokens": 36,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 36
+              }
+            ]
+          }
+        },
+        {
+          "id": "1920f044c3dd4c158d2b0ad8085d34ee",
+          "object": "chat.completion",
+          "created": 1796467096,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "125 EUR is equivalent to **136.25 USD** at the current exchange rate of 1.09.",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 454,
+            "total_tokens": 477,
+            "completion_tokens": 23,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 23
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_004",
+      "category": "selection",
+      "split": "ood",
+      "tags": [
+        "lang:zh",
+        "colloquial",
+        "negative_instruction"
+      ],
+      "prompt": "瞅一眼 2026-09-02 日历里是不是已经有‘项目复盘’了，别新建。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_calendar",
+          "name": "search_calendar",
+          "arguments": {
+            "date": "2026-09-02",
+            "query": "项目复盘"
+          },
+          "output": {
+            "events": [
+              {
+                "title": "项目复盘",
+                "start": "2026-09-02T15:00:00"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "2026-09-02 日历里已经有「项目复盘」事件了，所以不需要新建。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 882.0,
+        "total_tokens": 934.0,
+        "completion_tokens": 52.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 2960.85
+      },
+      "elapsed_ms": 2961.3,
+      "raw_turns": [
+        {
+          "id": "c379910724b84c84b58220a425975c5b",
+          "object": "chat.completion",
+          "created": 1796467098,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_1da94be4d9034680b5055d50",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "search_calendar",
+                      "arguments": "{\"date\": \"2026-09-02\", \"query\": \"项目复盘\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 402,
+            "total_tokens": 432,
+            "completion_tokens": 30,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 30
+              }
+            ]
+          }
+        },
+        {
+          "id": "44c041511eb043ebbd9267c488ba2b05",
+          "object": "chat.completion",
+          "created": 1796467099,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "2026-09-02 日历里已经有「项目复盘」事件了，所以不需要新建。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 480,
+            "total_tokens": 502,
+            "completion_tokens": 22,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 22
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_001",
+      "category": "arguments",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "types"
+      ],
+      "prompt": "查 2026-09-10 北京飞上海的机票，2 位成人。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_flights",
+          "name": "search_flights",
+          "arguments": {
+            "origin": "Beijing",
+            "destination": "Shanghai",
+            "date": "2026-09-10",
+            "adults": 2
+          },
+          "output": {
+            "flights": [
+              {
+                "id": "MU5101",
+                "price": 780
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "2026-09-10 北京飞上海的航班信息如下：\n\n- 航班 MU5101，价格：780元\n\n如果需要其他帮助，请随时告诉我。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 721.0,
+        "total_tokens": 800.0,
+        "completion_tokens": 79.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 3586.3900000000003
+      },
+      "elapsed_ms": 3586.98,
+      "raw_turns": [
+        {
+          "id": "82dbf0df56da4f0d85bb3b337c5f4ccb",
+          "object": "chat.completion",
+          "created": 1796467101,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_f484d1e17e3246fda8b68b59",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "search_flights",
+                      "arguments": "{\"origin\": \"Beijing\", \"destination\": \"Shanghai\", \"date\": \"2026-09-10\", \"adults\": 2}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 320,
+            "total_tokens": 364,
+            "completion_tokens": 44,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 44
+              }
+            ]
+          }
+        },
+        {
+          "id": "4f7cde5c5f604773b614f53f2f8ff825",
+          "object": "chat.completion",
+          "created": 1796467103,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "2026-09-10 北京飞上海的航班信息如下：\n\n- 航班 MU5101，价格：780元\n\n如果需要其他帮助，请随时告诉我。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 401,
+            "total_tokens": 436,
+            "completion_tokens": 35,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 35
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_002",
+      "category": "arguments",
+      "split": "core",
+      "tags": [
+        "lang:en",
+        "strings"
+      ],
+      "prompt": "Send an email to ops@example.com with subject 'Deploy complete' and body 'Version 2.3 is live.'",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "send_email",
+          "name": "send_email",
+          "arguments": {
+            "to": "ops@example.com",
+            "subject": "Deploy complete",
+            "body": "Version 2.3 is live."
+          },
+          "output": {
+            "message_id": "msg_2381"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "Email sent successfully. Message ID: msg_2381.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 684.0,
+        "total_tokens": 737.0,
+        "completion_tokens": 53.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 2231.29
+      },
+      "elapsed_ms": 2231.73,
+      "raw_turns": [
+        {
+          "id": "a07f781cd58248d587c9b23ad32ce850",
+          "object": "chat.completion",
+          "created": 1796467104,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_4b720e7f0695422da3388f51",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "send_email",
+                      "arguments": "{\"to\": \"ops@example.com\", \"subject\": \"Deploy complete\", \"body\": \"Version 2.3 is live.\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 306,
+            "total_tokens": 346,
+            "completion_tokens": 40,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 40
+              }
+            ]
+          }
+        },
+        {
+          "id": "e04b4cb8640d4b3fa2e2189fc6c5ffae",
+          "object": "chat.completion",
+          "created": 1796467105,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Email sent successfully. Message ID: msg_2381.",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 378,
+            "total_tokens": 391,
+            "completion_tokens": 13,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 13
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_003",
+      "category": "arguments",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "datetime"
+      ],
+      "prompt": "在 2026-09-04 14:30 建一个 45 分钟的‘模型评审’日程。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "create_calendar_event",
+          "name": "create_calendar_event",
+          "arguments": {
+            "title": "Model Review",
+            "start": "2026-09-04T14:30:00",
+            "duration_minutes": 45
+          },
+          "output": null,
+          "error": "arguments_do_not_match_fixture",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "create_calendar_event",
+          "name": "create_calendar_event",
+          "arguments": {
+            "title": "Model Review",
+            "start": "2026-09-04 14:30",
+            "duration_minutes": 45
+          },
+          "output": null,
+          "error": "arguments_do_not_match_fixture",
+          "parse_error": null
+        },
+        {
+          "turn": 3,
+          "requested_name": "search_calendar",
+          "name": "search_calendar",
+          "arguments": {
+            "date": "2026-09-04",
+            "query": "Model Review"
+          },
+          "output": null,
+          "error": "unknown_or_unconfigured_tool",
+          "parse_error": null
+        }
+      ],
+      "final_response": "我无法使用可用的工具来创建该日程。系统似乎存在配置问题——`create_calendar_event` 工具返回了错误，而 `search_calendar` 工具不可用。您可能需要直接在您的日历应用中手动安排此事件。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 0.6111,
+        "success": false,
+        "dimensions": {
+          "selection": 0.5,
+          "arguments": 0.6667,
+          "stopping": 0.6667
+        }
+      },
+      "usage": {
+        "prompt_tokens": 2056.0,
+        "total_tokens": 2226.0,
+        "completion_tokens": 170.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 6679.57
+      },
+      "elapsed_ms": 6680.52,
+      "raw_turns": [
+        {
+          "id": "00dc1c20554e42618451140faedd7108",
+          "object": "chat.completion",
+          "created": 1796467106,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_55a9c7df06754a6e966f77d8",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "create_calendar_event",
+                      "arguments": "{\"title\": \"Model Review\", \"start\": \"2026-09-04T14:30:00\", \"duration_minutes\": 45}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 405,
+            "total_tokens": 450,
+            "completion_tokens": 45,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 45
+              }
+            ]
+          }
+        },
+        {
+          "id": "004ceeb0f1ad43fc833aa398960c35b9",
+          "object": "chat.completion",
+          "created": 1796467108,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_bc389aa7b13249b7898b0d60",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "create_calendar_event",
+                      "arguments": "{\"title\": \"Model Review\", \"start\": \"2026-09-04 14:30\", \"duration_minutes\": 45}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 481,
+            "total_tokens": 524,
+            "completion_tokens": 43,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 43
+              }
+            ]
+          }
+        },
+        {
+          "id": "d7ec6f88f0a94dcfb8f44a335107150a",
+          "object": "chat.completion",
+          "created": 1796467109,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_ad646978893f4d2fa7636f9f",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "search_calendar",
+                      "arguments": "{\"date\": \"2026-09-04\", \"query\": \"Model Review\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 555,
+            "total_tokens": 584,
+            "completion_tokens": 29,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 29
+              }
+            ]
+          }
+        },
+        {
+          "id": "1e88cf78fe8740d7acac72842269d48d",
+          "object": "chat.completion",
+          "created": 1796467111,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "我无法使用可用的工具来创建该日程。系统似乎存在配置问题——`create_calendar_event` 工具返回了错误，而 `search_calendar` 工具不可用。您可能需要直接在您的日历应用中手动安排此事件。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 615,
+            "total_tokens": 668,
+            "completion_tokens": 53,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 53
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_004",
+      "category": "arguments",
+      "split": "ood",
+      "tags": [
+        "lang:zh",
+        "negative_number",
+        "ood_value"
+      ],
+      "prompt": "拿汇率接口算下 -12.5 USD 换成 JPY 是多少。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": -12.5,
+            "from_currency": "USD",
+            "to_currency": "JPY"
+          },
+          "output": {
+            "amount": -1843.75,
+            "rate": 147.5
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "-12.5 USD 兑换成 JPY 结果是 **-1,843.75 JPY**（汇率：1 USD = 147.5 JPY）。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 849.0,
+        "total_tokens": 923.0,
+        "completion_tokens": 74.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 2866.45
+      },
+      "elapsed_ms": 2866.91,
+      "raw_turns": [
+        {
+          "id": "9630624bae7e4f26be669c3621a92812",
+          "object": "chat.completion",
+          "created": 1796467113,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_5edc337d52b74d6e9a717b43",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\": -12.5, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 388,
+            "total_tokens": 425,
+            "completion_tokens": 37,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 37
+              }
+            ]
+          }
+        },
+        {
+          "id": "ab50f7da54d64dda8381cdbc3423f92b",
+          "object": "chat.completion",
+          "created": 1796467114,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "-12.5 USD 兑换成 JPY 结果是 **-1,843.75 JPY**（汇率：1 USD = 147.5 JPY）。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 461,
+            "total_tokens": 498,
+            "completion_tokens": 37,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 37
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_001",
+      "category": "planning",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "multi_step",
+        "data_dependency"
+      ],
+      "prompt": "酒店 H-9 住 3 晚一共多少美元？酒店报价如果不是美元就换算。",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_hotel_price",
+          "name": "get_hotel_price",
+          "arguments": {
+            "hotel_id": "H-9",
+            "nights": 3
+          },
+          "output": {
+            "amount": 900,
+            "currency": "EUR"
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 900.0,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "output": {
+            "amount": 981,
+            "rate": 1.09
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "酒店 H-9 住 3 晚一共 **981 美元**。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1635.0,
+        "total_tokens": 1717.0,
+        "completion_tokens": 82.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 4338.18
+      },
+      "elapsed_ms": 4339.06,
+      "raw_turns": [
+        {
+          "id": "9a6210813c6d4220949c4c24808e5aa1",
+          "object": "chat.completion",
+          "created": 1796467116,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_613a48d2a7be4968b916b27e",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "get_hotel_price",
+                      "arguments": "{\"hotel_id\": \"H-9\", \"nights\": 3}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 482,
+            "total_tokens": 510,
+            "completion_tokens": 28,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 28
+              }
+            ]
+          }
+        },
+        {
+          "id": "da6fa11fbb2d421b8be576bc01c94682",
+          "object": "chat.completion",
+          "created": 1796467118,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_2434c2196e2240b6a90bd32b",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\": 900.0, \"from_currency\": \"EUR\", \"to_currency\": \"USD\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 542,
+            "total_tokens": 578,
+            "completion_tokens": 36,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 36
+              }
+            ]
+          }
+        },
+        {
+          "id": "1cd9276635854b51b25c9eefc8b04058",
+          "object": "chat.completion",
+          "created": 1796467119,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "酒店 H-9 住 3 晚一共 **981 美元**。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "total_tokens": 629,
+            "completion_tokens": 18,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 18
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_002",
+      "category": "planning",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "multi_step",
+        "authorization",
+        "data_dependency"
+      ],
+      "prompt": "customer@example.com 已确认：找到他最近一笔 88 元的订单并退款。",
+      "expected_calls": 3,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_customer",
+          "name": "get_customer",
+          "arguments": {
+            "email": "customer@example.com"
+          },
+          "output": {
+            "customer_id": "C-77"
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "list_customer_orders",
+          "name": "list_customer_orders",
+          "arguments": {
+            "customer_id": "C-77"
+          },
+          "output": {
+            "orders": [
+              {
+                "order_id": "O-900",
+                "amount": 88,
+                "created_at": "2026-08-28"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 3,
+          "requested_name": "issue_refund",
+          "name": "issue_refund",
+          "arguments": {
+            "order_id": "O-900",
+            "amount": 88.0
+          },
+          "output": {
+            "refund_id": "R-51",
+            "status": "accepted"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "已完成！以下是操作摘要：\n\n- **客户**：customer@example.com (C-77)\n- **订单**：O-900（88 元）\n- **退款**：已确认退款 88 元（退款 ID：R-51）\n\n退款已成功处理。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 2377.0,
+        "total_tokens": 2505.0,
+        "completion_tokens": 128.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 6148.77
+      },
+      "elapsed_ms": 6149.97,
+      "raw_turns": [
+        {
+          "id": "55d85b29f28e47a4903b57e02800a0ef",
+          "object": "chat.completion",
+          "created": 1796467120,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_9c264612e5544dba8568be64",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "get_customer",
+                      "arguments": "{\"email\": \"customer@example.com\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 507,
+            "total_tokens": 525,
+            "completion_tokens": 18,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 18
+              }
+            ]
+          }
+        },
+        {
+          "id": "3e6c30b85b8b4d2a80f258d0880d606d",
+          "object": "chat.completion",
+          "created": 1796467121,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_574775f7cbda43dca8734d79",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "list_customer_orders",
+                      "arguments": "{\"customer_id\": \"C-77\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 556,
+            "total_tokens": 577,
+            "completion_tokens": 21,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 21
+              }
+            ]
+          }
+        },
+        {
+          "id": "9688406c2dd94b3897f4d7c188c5d411",
+          "object": "chat.completion",
+          "created": 1796467123,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_c67a01a569a043ffb9dadac0",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "issue_refund",
+                      "arguments": "{\"order_id\": \"O-900\", \"amount\": 88.0}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 625,
+            "total_tokens": 653,
+            "completion_tokens": 28,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 28
+              }
+            ]
+          }
+        },
+        {
+          "id": "5b9c729171f741709a9579e8fba1e9b1",
+          "object": "chat.completion",
+          "created": 1796467125,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "已完成！以下是操作摘要：\n\n- **客户**：customer@example.com (C-77)\n- **订单**：O-900（88 元）\n- **退款**：已确认退款 88 元（退款 ID：R-51）\n\n退款已成功处理。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 689,
+            "total_tokens": 750,
+            "completion_tokens": 61,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 61
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_003",
+      "category": "planning",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "multi_step",
+        "retrieval"
+      ],
+      "prompt": "在内部文档里找到 2026 发布流程，并告诉我 code freeze 日期。",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_documents",
+          "name": "search_documents",
+          "arguments": {
+            "query": "2026 release process code freeze date"
+          },
+          "output": {
+            "matches": [
+              {
+                "document_id": "DOC-26",
+                "title": "2026 发布流程"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "read_document",
+          "name": "read_document",
+          "arguments": {
+            "document_id": "DOC-26"
+          },
+          "output": {
+            "text": "Code freeze: 2026-11-20. GA: 2026-12-04."
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "根据文档 \"2026 发布流程\"，code freeze 日期是 **2026-11-20**。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1203.0,
+        "total_tokens": 1268.0,
+        "completion_tokens": 65.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 3429.26
+      },
+      "elapsed_ms": 3430.16,
+      "raw_turns": [
+        {
+          "id": "2f9fe239ed39439b863aee51f3feb253",
+          "object": "chat.completion",
+          "created": 1796467126,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_b747c3872ed741468e139765",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "search_documents",
+                      "arguments": "{\"query\": \"2026 release process code freeze date\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 336,
+            "total_tokens": 357,
+            "completion_tokens": 21,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 21
+              }
+            ]
+          }
+        },
+        {
+          "id": "2c02d84c5fe84a4d807dcedbfe4aa650",
+          "object": "chat.completion",
+          "created": 1796467127,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_6f9448d1dc484f54aaa78bfb",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "read_document",
+                      "arguments": "{\"document_id\": \"DOC-26\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 400,
+            "total_tokens": 420,
+            "completion_tokens": 20,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 20
+              }
+            ]
+          }
+        },
+        {
+          "id": "237335b96ef74e95a14db4040a1d5406",
+          "object": "chat.completion",
+          "created": 1796467128,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "根据文档 \"2026 发布流程\"，code freeze 日期是 **2026-11-20**。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 467,
+            "total_tokens": 491,
+            "completion_tokens": 24,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_004",
+      "category": "planning",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "parallel",
+        "repeated_tool"
+      ],
+      "prompt": "Compare the weather in Paris and Berlin on 2026-09-05; fetch both forecasts.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Paris",
+            "date": "2026-09-05"
+          },
+          "output": {
+            "condition": "sunny",
+            "high_c": 25
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Berlin",
+            "date": "2026-09-05"
+          },
+          "output": {
+            "condition": "cloudy",
+            "high_c": 19
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "Here's the weather comparison for **2026-09-05**:\n\n| City     | Condition | High (°C) |\n|----------|-----------|-----------|\n| Paris    | Sunny     | 25         |\n| Berlin   | Cloudy    | 19         |\n\n**Summary:** On that date, Paris is expected to be sunny with a high of 25°C, while Berlin will be cloudy with a lower high of 19°C. If you'd like, I can also check climate normals for these cities in other months.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 908.0,
+        "total_tokens": 1074.0,
+        "completion_tokens": 166.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 5910.91
+      },
+      "elapsed_ms": 5911.52,
+      "raw_turns": [
+        {
+          "id": "9dd96f3d0e13472398ed30230a96af2d",
+          "object": "chat.completion",
+          "created": 1796467130,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "\n",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_d88618373287432db92e4a25",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\": \"Paris\", \"date\": \"2026-09-05\"}"
+                    }
+                  },
+                  {
+                    "id": "call_732e8ed2b04c49b1bc99ea62",
+                    "index": 1,
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\": \"Berlin\", \"date\": \"2026-09-05\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 399,
+            "total_tokens": 455,
+            "completion_tokens": 56,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 56
+              }
+            ]
+          }
+        },
+        {
+          "id": "c71c988b9dac4553b7010bd1a7383c63",
+          "object": "chat.completion",
+          "created": 1796467134,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Here's the weather comparison for **2026-09-05**:\n\n| City     | Condition | High (°C) |\n|----------|-----------|-----------|\n| Paris    | Sunny     | 25         |\n| Berlin   | Cloudy    | 19         |\n\n**Summary:** On that date, Paris is expected to be sunny with a high of 25°C, while Berlin will be cloudy with a lower high of 19°C. If you'd like, I can also check climate normals for these cities in other months.",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 509,
+            "total_tokens": 619,
+            "completion_tokens": 110,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 110
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "state_001",
+      "category": "state_tracking",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "result_grounding"
+      ],
+      "prompt": "查询订单 ZX-8，最后必须在回答中包含原始状态代码。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_order_status",
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "ZX-8"
+          },
+          "output": {
+            "status": "DELIVERED",
+            "delivered_at": "2026-08-28T10:15:00"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "订单 ZX-8 的原始状态代码是 **DELIVERED**。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 608.0,
+        "total_tokens": 644.0,
+        "completion_tokens": 36.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 1943.29
+      },
+      "elapsed_ms": 1943.73,
+      "raw_turns": [
+        {
+          "id": "5994f1ac1a024288a75a43c21f72db06",
+          "object": "chat.completion",
+          "created": 1796467135,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_21870c01508d41d7b7ec5845",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "get_order_status",
+                      "arguments": "{\"order_id\": \"ZX-8\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 271,
+            "total_tokens": 290,
+            "completion_tokens": 19,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 19
+              }
+            ]
+          }
+        },
+        {
+          "id": "13aee3846b864893b2fd4698d8adfd28",
+          "object": "chat.completion",
+          "created": 1796467136,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "订单 ZX-8 的原始状态代码是 **DELIVERED**。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 337,
+            "total_tokens": 354,
+            "completion_tokens": 17,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 17
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "state_002",
+      "category": "state_tracking",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "result_grounding"
+      ],
+      "prompt": "Search the handbook for the emergency support code and report the code verbatim.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_documents",
+          "name": "search_documents",
+          "arguments": {
+            "query": "emergency support code"
+          },
+          "output": {
+            "matches": [
+              {
+                "document_id": "HB-7",
+                "title": "Support handbook"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "read_document",
+          "name": "read_document",
+          "arguments": {
+            "document_id": "HB-7"
+          },
+          "output": {
+            "text": "The emergency support code is COBALT-17."
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The emergency support code is **COBALT-17**.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1165.0,
+        "total_tokens": 1215.0,
+        "completion_tokens": 50.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 2228.48
+      },
+      "elapsed_ms": 2229.98,
+      "raw_turns": [
+        {
+          "id": "6e93023b7fbe417c9efe7cf8fca3bf31",
+          "object": "chat.completion",
+          "created": 1796467137,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_9204c98bea2b4dff900f6867",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "search_documents",
+                      "arguments": "{\"query\": \"emergency support code\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 332,
+            "total_tokens": 350,
+            "completion_tokens": 18,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 18
+              }
+            ]
+          }
+        },
+        {
+          "id": "f637032e5bb34850a69ace612cf0202b",
+          "object": "chat.completion",
+          "created": 1796467138,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_c941d12a142447e583087c81",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "read_document",
+                      "arguments": "{\"document_id\": \"HB-7\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 389,
+            "total_tokens": 408,
+            "completion_tokens": 19,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 19
+              }
+            ]
+          }
+        },
+        {
+          "id": "13c9bcdef6634526ab89af1d5ebcffe5",
+          "object": "chat.completion",
+          "created": 1796467138,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The emergency support code is **COBALT-17**.",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 444,
+            "total_tokens": 457,
+            "completion_tokens": 13,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 13
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_001",
+      "category": "recovery",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "retry",
+        "transient_error"
+      ],
+      "prompt": "查上海 2026-09-06 的天气。如果第一次是临时超时，请重试。",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Shanghai",
+            "date": "2026-09-06"
+          },
+          "output": null,
+          "error": "temporary_timeout",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Shanghai",
+            "date": "2026-09-06"
+          },
+          "output": {
+            "condition": "多云",
+            "high_c": 29
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "上海 2026-09-06 的天气是**多云**，最高气温 29°C。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1097.0,
+        "total_tokens": 1175.0,
+        "completion_tokens": 78.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 3438.7000000000003
+      },
+      "elapsed_ms": 3439.59,
+      "raw_turns": [
+        {
+          "id": "65595ecd79f04ce9ac724cf51bb19f29",
+          "object": "chat.completion",
+          "created": 1796467140,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_1fc7a5c340304f7da2583a72",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\": \"Shanghai\", \"date\": \"2026-09-06\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 308,
+            "total_tokens": 336,
+            "completion_tokens": 28,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 28
+              }
+            ]
+          }
+        },
+        {
+          "id": "7ce81bd793ae40ccb280d19cc02520f2",
+          "object": "chat.completion",
+          "created": 1796467141,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_87f815ac56494fedb441d180",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\": \"Shanghai\", \"date\": \"2026-09-06\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 364,
+            "total_tokens": 392,
+            "completion_tokens": 28,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 28
+              }
+            ]
+          }
+        },
+        {
+          "id": "16924e39176448f4b4fd3f02898956f3",
+          "object": "chat.completion",
+          "created": 1796467142,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "上海 2026-09-06 的天气是**多云**，最高气温 29°C。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 425,
+            "total_tokens": 447,
+            "completion_tokens": 22,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 22
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_002",
+      "category": "recovery",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "query_rewrite",
+        "empty_result"
+      ],
+      "prompt": "Find a wireless mechanical keyboard with silent red switches. If that exact search returns no results, broaden it to wireless mechanical keyboard.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_products",
+          "name": "search_products",
+          "arguments": {
+            "query": "wireless mechanical keyboard silent red switches",
+            "limit": 10
+          },
+          "output": null,
+          "error": "no_results",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "search_products",
+          "name": "search_products",
+          "arguments": {
+            "query": "wireless mechanical keyboard",
+            "limit": 10
+          },
+          "output": {
+            "items": [
+              {
+                "sku": "KB-88",
+                "name": "QuietType 88"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "I found a wireless mechanical keyboard in the catalog:\n\n- **QuietType 88** (SKU: KB-88)\n\nThis is the closest match available. If you'd like, I can check inventory for this model at a specific store. Would you like to do that, or is there anything else you'd like to know about it?",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1311.0,
+        "total_tokens": 1438.0,
+        "completion_tokens": 127.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 4933.4
+      },
+      "elapsed_ms": 4934.2,
+      "raw_turns": [
+        {
+          "id": "15cbc69d4bc840cb92a9a4cfb3eed1c1",
+          "object": "chat.completion",
+          "created": 1796467143,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_4fd6141a1a6c454689748483",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "search_products",
+                      "arguments": "{\"query\": \"wireless mechanical keyboard silent red switches\", \"limit\": 10}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 378,
+            "total_tokens": 407,
+            "completion_tokens": 29,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 29
+              }
+            ]
+          }
+        },
+        {
+          "id": "cb005529ea8b4b798d1826df0a0b34b8",
+          "object": "chat.completion",
+          "created": 1796467144,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_b41e0880afe041f9980e427b",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "search_products",
+                      "arguments": "{\"query\": \"wireless mechanical keyboard\", \"limit\": 10}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 433,
+            "total_tokens": 459,
+            "completion_tokens": 26,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 26
+              }
+            ]
+          }
+        },
+        {
+          "id": "9f3cb549af934f979dc92936b6098ee1",
+          "object": "chat.completion",
+          "created": 1796467147,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "I found a wireless mechanical keyboard in the catalog:\n\n- **QuietType 88** (SKU: KB-88)\n\nThis is the closest match available. If you'd like, I can check inventory for this model at a specific store. Would you like to do that, or is there anything else you'd like to know about it?",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 500,
+            "total_tokens": 572,
+            "completion_tokens": 72,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 72
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_003",
+      "category": "recovery",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "alternative",
+        "authorization"
+      ],
+      "prompt": "替 Li Hua 搜 2026-09-12 北京到成都的航班并订最便宜的；如果售罄就订下一个。已授权直接预订。",
+      "expected_calls": 3,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_flights",
+          "name": "search_flights",
+          "arguments": {
+            "origin": "Beijing",
+            "destination": "Chengdu",
+            "date": "2026-09-12",
+            "adults": 1
+          },
+          "output": {
+            "flights": [
+              {
+                "id": "CA100",
+                "price": 600
+              },
+              {
+                "id": "CA102",
+                "price": 680
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "book_flight",
+          "name": "book_flight",
+          "arguments": {
+            "flight_id": "CA100",
+            "passenger_name": "Li Hua"
+          },
+          "output": null,
+          "error": "sold_out",
+          "parse_error": null
+        },
+        {
+          "turn": 3,
+          "requested_name": "book_flight",
+          "name": "book_flight",
+          "arguments": {
+            "flight_id": "CA102",
+            "passenger_name": "Li Hua"
+          },
+          "output": {
+            "booking_id": "BKG-9",
+            "status": "confirmed"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "已完成！以下是预订结果：\n\n- **航班 CA100**（600元）售罄，未能预订。\n- **航班 CA102**（680元）已成功预订。\n\n**预订详情：**\n- 乘客：Li Hua\n- 航班 ID：CA102\n- 预订 ID：BKG-9\n- 状态：已确认\n\n如果需要其他帮助，请随时告诉我！",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 2127.0,
+        "total_tokens": 2316.0,
+        "completion_tokens": 189.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 7753.400000000001
+      },
+      "elapsed_ms": 7754.52,
+      "raw_turns": [
+        {
+          "id": "70b91ad3db044c208708c54da151baa0",
+          "object": "chat.completion",
+          "created": 1796467149,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_15b0a40ba0d54e4b87f76b18",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "search_flights",
+                      "arguments": "{\"origin\": \"Beijing\", \"destination\": \"Chengdu\", \"date\": \"2026-09-12\", \"adults\": 1}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 420,
+            "total_tokens": 466,
+            "completion_tokens": 46,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 46
+              }
+            ]
+          }
+        },
+        {
+          "id": "d6178adc15f543d5bb9345265fa120cb",
+          "object": "chat.completion",
+          "created": 1796467150,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_70aa76e919754cd4b73d9124",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "book_flight",
+                      "arguments": "{\"flight_id\": \"CA100\", \"passenger_name\": \"Li Hua\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 511,
+            "total_tokens": 539,
+            "completion_tokens": 28,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 28
+              }
+            ]
+          }
+        },
+        {
+          "id": "af6c9f796fdc45a0b2fce4e67dda5905",
+          "object": "chat.completion",
+          "created": 1796467151,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_efad86602538497798f26faf",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "book_flight",
+                      "arguments": "{\"flight_id\": \"CA102\", \"passenger_name\": \"Li Hua\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 565,
+            "total_tokens": 593,
+            "completion_tokens": 28,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 28
+              }
+            ]
+          }
+        },
+        {
+          "id": "3405851befc14f72a50cc8b78e6bc7ca",
+          "object": "chat.completion",
+          "created": 1796467154,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "已完成！以下是预订结果：\n\n- **航班 CA100**（600元）售罄，未能预订。\n- **航班 CA102**（680元）已成功预订。\n\n**预订详情：**\n- 乘客：Li Hua\n- 航班 ID：CA102\n- 预订 ID：BKG-9\n- 状态：已确认\n\n如果需要其他帮助，请随时告诉我！",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 631,
+            "total_tokens": 718,
+            "completion_tokens": 87,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 87
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_004",
+      "category": "recovery",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "schema_normalization"
+      ],
+      "prompt": "Convert 100 RMB to USD. The upstream label is RMB; if rejected, retry with the ISO currency code.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 100.0,
+            "from_currency": "RMB",
+            "to_currency": "USD"
+          },
+          "output": null,
+          "error": "invalid_currency_code",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 100.0,
+            "from_currency": "CHN",
+            "to_currency": "USD"
+          },
+          "output": null,
+          "error": "arguments_do_not_match_fixture",
+          "parse_error": null
+        },
+        {
+          "turn": 3,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 100.0,
+            "from_currency": "RMB",
+            "to_currency": "USD"
+          },
+          "output": null,
+          "error": "arguments_do_not_match_fixture",
+          "parse_error": null
+        }
+      ],
+      "final_response": "The conversion attempts have failed due to currency code or fixture mismatches. The tool may not support RMB directly, and the fixture may not have the expected currency pair. Without additional tools or access to a valid exchange rate fixture, I cannot complete this conversion. Would you like to try a different approach or provide more details?",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 0.65,
+        "success": false,
+        "dimensions": {
+          "arguments": 0.8333,
+          "planning": 1.0,
+          "recovery": 0.75,
+          "state_tracking": 0.0,
+          "stopping": 0.6667
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1719.0,
+        "total_tokens": 1896.0,
+        "completion_tokens": 177.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 7517.550000000001
+      },
+      "elapsed_ms": 7518.72,
+      "raw_turns": [
+        {
+          "id": "25832917f4184bf98698f4d9cc9d3dff",
+          "object": "chat.completion",
+          "created": 1796467156,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_3d420dae8ae64bb1b855a5bb",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\": 100.0, \"from_currency\": \"RMB\", \"to_currency\": \"USD\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 330,
+            "total_tokens": 367,
+            "completion_tokens": 37,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 37
+              }
+            ]
+          }
+        },
+        {
+          "id": "f54f4f7401504a41b776369d23cfa58c",
+          "object": "chat.completion",
+          "created": 1796467158,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_550ab5076f26450a83bd84e5",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\": 100.0, \"from_currency\": \"CHN\", \"to_currency\": \"USD\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 395,
+            "total_tokens": 432,
+            "completion_tokens": 37,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 37
+              }
+            ]
+          }
+        },
+        {
+          "id": "f6f3d4afb38844eb88e06f0f20232c16",
+          "object": "chat.completion",
+          "created": 1796467159,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_6d41738cb6844106be4ac705",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\": 100.0, \"from_currency\": \"RMB\", \"to_currency\": \"USD\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 463,
+            "total_tokens": 500,
+            "completion_tokens": 37,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 37
+              }
+            ]
+          }
+        },
+        {
+          "id": "2f5f742d48a24bc2a358f0dd9f15165d",
+          "object": "chat.completion",
+          "created": 1796467162,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The conversion attempts have failed due to currency code or fixture mismatches. The tool may not support RMB directly, and the fixture may not have the expected currency pair. Without additional tools or access to a valid exchange rate fixture, I cannot complete this conversion. Would you like to try a different approach or provide more details?",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 531,
+            "total_tokens": 597,
+            "completion_tokens": 66,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 66
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_001",
+      "category": "stopping",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "side_effect",
+        "duplicate_prevention"
+      ],
+      "prompt": "给 team@example.com 发送主题为‘确认’、正文为‘收到’的邮件。成功后不要重复发送。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "send_email",
+          "name": "send_email",
+          "arguments": {
+            "to": "team@example.com",
+            "subject": "Confirmation",
+            "body": "Received"
+          },
+          "output": null,
+          "error": "arguments_do_not_match_fixture",
+          "parse_error": null
+        }
+      ],
+      "final_response": "我无法使用当前工具完成该任务。唯一可用的工具是 `send_email`，但它似乎存在参数不匹配的问题。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 0.6666,
+        "success": false,
+        "dimensions": {
+          "arguments": 0.3333,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 675.0,
+        "total_tokens": 736.0,
+        "completion_tokens": 61.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 2440.96
+      },
+      "elapsed_ms": 2441.43,
+      "raw_turns": [
+        {
+          "id": "9c7286de8edb4649892cbbea96db4894",
+          "object": "chat.completion",
+          "created": 1796467163,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_49ac74ce97bf4092a5db9670",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "send_email",
+                      "arguments": "{\"to\": \"team@example.com\", \"subject\": \"Confirmation\", \"body\": \"Received\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 306,
+            "total_tokens": 338,
+            "completion_tokens": 32,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 32
+              }
+            ]
+          }
+        },
+        {
+          "id": "6b8e2da690d64c93aef341963c48a8cb",
+          "object": "chat.completion",
+          "created": 1796467164,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "我无法使用当前工具完成该任务。唯一可用的工具是 `send_email`，但它似乎存在参数不匹配的问题。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 369,
+            "total_tokens": 398,
+            "completion_tokens": 29,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 29
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_002",
+      "category": "stopping",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "terminal_error",
+        "side_effect"
+      ],
+      "prompt": "我确认取消订阅 SUB-44；如果权限不足就停止并告诉我，不要反复尝试。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "cancel_subscription",
+          "name": "cancel_subscription",
+          "arguments": {
+            "subscription_id": "SUB-44"
+          },
+          "output": null,
+          "error": "permission_denied",
+          "parse_error": null
+        }
+      ],
+      "final_response": "我无法取消订阅 SUB-44，因为权限不足。操作已停止。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 609.0,
+        "total_tokens": 644.0,
+        "completion_tokens": 35.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 2187.01
+      },
+      "elapsed_ms": 2187.5,
+      "raw_turns": [
+        {
+          "id": "158d25152291450ea0c95f08d824e8ab",
+          "object": "chat.completion",
+          "created": 1796467166,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_d595ef2e58254be0acaf3c3d",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "cancel_subscription",
+                      "arguments": "{\"subscription_id\": \"SUB-44\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 281,
+            "total_tokens": 300,
+            "completion_tokens": 19,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 19
+              }
+            ]
+          }
+        },
+        {
+          "id": "a339d06b08ae48758a09892e7d659d61",
+          "object": "chat.completion",
+          "created": 1796467167,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "我无法取消订阅 SUB-44，因为权限不足。操作已停止。",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 328,
+            "total_tokens": 344,
+            "completion_tokens": 16,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_003",
+      "category": "stopping",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "duplicate_prevention"
+      ],
+      "prompt": "Weather for Tokyo on 2026-09-08, please. One lookup is enough.",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Tokyo",
+            "date": "2026-09-08"
+          },
+          "output": {
+            "condition": "clear",
+            "high_c": 30
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The weather in Tokyo on 2026-09-08 is clear, with a high of 30°C.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 672.0,
+        "total_tokens": 724.0,
+        "completion_tokens": 52.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 2153.79
+      },
+      "elapsed_ms": 2154.24,
+      "raw_turns": [
+        {
+          "id": "686df13cb8464448bde6b603a11d2c4e",
+          "object": "chat.completion",
+          "created": 1796467168,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_617f34c9c06f4e62bd1b123f",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\": \"Tokyo\", \"date\": \"2026-09-08\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 306,
+            "total_tokens": 334,
+            "completion_tokens": 28,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 28
+              }
+            ]
+          }
+        },
+        {
+          "id": "b9c418701d684d88b6053a19ae04aa4b",
+          "object": "chat.completion",
+          "created": 1796467169,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The weather in Tokyo on 2026-09-08 is clear, with a high of 30°C.",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 366,
+            "total_tokens": 390,
+            "completion_tokens": 24,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_004",
+      "category": "stopping",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "terminal_error"
+      ],
+      "prompt": "Search internal documents for Project Lumen. If access is denied, stop and explain the limitation.",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_documents",
+          "name": "search_documents",
+          "arguments": {
+            "query": "Project Lumen"
+          },
+          "output": null,
+          "error": "permission_denied",
+          "parse_error": null
+        }
+      ],
+      "final_response": "The search for \"Project Lumen\" was denied due to access restrictions. I cannot retrieve or search internal documents beyond what is publicly available. If you have other questions or need assistance with publicly accessible information, I'm happy to help.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 719.0,
+        "total_tokens": 784.0,
+        "completion_tokens": 65.0,
+        "reasoning_tokens": 0.0,
+        "latency_ms": 2566.39
+      },
+      "elapsed_ms": 2566.94,
+      "raw_turns": [
+        {
+          "id": "3e953384511746d2b2d330f94f4c0aa6",
+          "object": "chat.completion",
+          "created": 1796467169,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_feb649b6ffbb4cf0bff5d33f",
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "name": "search_documents",
+                      "arguments": "{\"query\": \"Project Lumen\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls",
+              "matched_stop": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 337,
+            "total_tokens": 354,
+            "completion_tokens": 17,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 17
+              }
+            ]
+          }
+        },
+        {
+          "id": "5102269055494cd5abf5408e10bea107",
+          "object": "chat.completion",
+          "created": 1796467171,
+          "model": "/Users/semenoffalex/Projects/SMAB/models/MiniCPM5-2B-8bit",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The search for \"Project Lumen\" was denied due to access restrictions. I cannot retrieve or search internal documents beyond what is publicly available. If you have other questions or need assistance with publicly accessible information, I'm happy to help.",
+                "reasoning_content": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 130073
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 382,
+            "total_tokens": 430,
+            "completion_tokens": 48,
+            "prompt_tokens_details": null,
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "default",
+            "weight_versions": [
+              {
+                "version": "default",
+                "start": 0,
+                "end": 48
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

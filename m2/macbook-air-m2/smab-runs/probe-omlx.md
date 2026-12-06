@@ -1,0 +1,63 @@
+# SMAB Framework Adaptation Probe
+
+- Endpoint: `http://127.0.0.1:8008/v1`
+- Model: `gemma-4-12b-it-4bit`
+- Checks: 8 ok / 4 unsupported / 0 error
+
+## Capability matrix
+
+| Check | Status | Latency | Detail |
+|---|---|---:|---|
+| `chat_completion` | ✅ ok | 13071 ms | plain chat completion works |
+| `native_tools` | ✅ ok | 16017 ms | native tool calling works (parser returned get_weather with valid JSON arguments) |
+| `tool_choice_required` | 🚫 unsupported | 15371 ms | tool_choice=required did not force a valid tool call against the no-tool prompt |
+| `tool_choice_named` | 🚫 unsupported | 37075 ms | named tool_choice did not pin the requested function |
+| `tool_choice_none` | ✅ ok | 15074 ms | tool_choice=none suppresses tool calls |
+| `tool_roundtrip` | ✅ ok | 19372 ms | tool-result request produced a valid assistant continuation (chat template compatible) |
+| `parallel_tool_calls` | ✅ ok | 20816 ms | 2 tool calls emitted in a single turn |
+| `json_object_response_format` | ✅ ok | 7703 ms | response_format json_object changed the non-JSON control into a JSON object |
+| `structured_outputs_json` | ✅ ok | 16638 ms | vLLM structured_outputs.json satisfied every schema rule including a hidden random enum |
+| `legacy_guided_json` | 🚫 unsupported | 3188 ms | legacy guided_json accepted but the response does not match the requested schema |
+| `sglang_json_schema` | ✅ ok | 20217 ms | SGLang chat response_format.json_schema satisfied every schema rule including a hidden random enum |
+| `llamacpp_response_schema` | 🚫 unsupported | 4549 ms | llama.cpp response_format schema accepted but the response does not match the requested schema |
+
+## Recommended SMAB invocation
+
+```bash
+smab run --model gemma-4-12b-it-4bit \
+  --base-url http://127.0.0.1:8008/v1 \
+  --tool-format native
+```
+
+## Observed constrained-decoding dialect
+
+Detected `vllm-structured-outputs`. The following is a probe example only; do not add its schema to `smab run`.
+
+```json
+{
+  "structured_outputs": {
+    "json": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "high_c": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "city",
+        "high_c"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+```
+
+## Notes
+
+- tool_choice=required enforcement was not verified; do not rely on forced tool calling.
+- The detected dialect is capability evidence only. Its weather probe schema must never be added to an SMAB benchmark invocation.
+

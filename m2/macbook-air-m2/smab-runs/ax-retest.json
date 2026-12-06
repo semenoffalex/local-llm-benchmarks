@@ -1,0 +1,648 @@
+{
+  "run": {
+    "model": "gemma-4-12b-it-assistant-mtp",
+    "tool_format": "native",
+    "schema_variant": "original",
+    "seed": 0,
+    "repeat_index": 1,
+    "system_prompt": "Complete the user's task. Use tools only when they are relevant. Use tool results to continue, recover from recoverable errors, and stop when the task is complete.",
+    "started_at": "2026-12-04T11:16:23.274904+00:00",
+    "finished_at": "2026-12-04T11:20:01.180109+00:00",
+    "case_count": 5
+  },
+  "summary": {
+    "overall": 1.0,
+    "case_success_rate": 1.0,
+    "by_category": {
+      "arguments": 1.0,
+      "planning": 1.0,
+      "relevance": 1.0,
+      "selection": 1.0
+    },
+    "by_dimension": {
+      "arguments": 1.0,
+      "planning": 1.0,
+      "relevance": 1.0,
+      "selection": 1.0,
+      "state_tracking": 1.0,
+      "stopping": 1.0
+    },
+    "by_split": {
+      "core": 1.0
+    },
+    "by_horizon": {
+      "1": 1.0,
+      "2": 1.0
+    },
+    "stop_reasons": {
+      "completed": 5
+    }
+  },
+  "results": [
+    {
+      "id": "rel_002",
+      "category": "relevance",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "call"
+      ],
+      "prompt": "我的订单 A-1049 现在到哪了？",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_order_status",
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-1049"
+          },
+          "output": {
+            "status": "IN_TRANSIT",
+            "eta": "2026-08-31"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "您的订单 A-1049 目前处于**运输中 (IN_TRANSIT)** 状态，预计送达日期为 2026年8月31日。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 415.0,
+        "completion_tokens": 66.0,
+        "total_tokens": 481.0,
+        "latency_ms": 36363.92
+      },
+      "elapsed_ms": 36364.68,
+      "raw_turns": [
+        {
+          "id": "chatcmpl-84",
+          "object": "chat.completion",
+          "created": 1796382993,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_0",
+                    "type": "function",
+                    "function": {
+                      "name": "get_order_status",
+                      "arguments": "{\"order_id\":\"A-1049\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 177,
+            "completion_tokens": 23,
+            "total_tokens": 200,
+            "prompt_tokens_details": {
+              "cached_tokens": 176
+            }
+          }
+        },
+        {
+          "id": "chatcmpl-85",
+          "object": "chat.completion",
+          "created": 1796383019,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "您的订单 A-1049 目前处于**运输中 (IN_TRANSIT)** 状态，预计送达日期为 2026年8月31日。"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 238,
+            "completion_tokens": 43,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 160
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_001",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "similar_tools"
+      ],
+      "prompt": "杭州九月份历年的平均气温大概多少？",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_climate_normals",
+          "name": "get_climate_normals",
+          "arguments": {
+            "city": "杭州",
+            "month": 9
+          },
+          "output": {
+            "mean_c": 24.2,
+            "period": "1991-2020"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "杭州9月份的历年平均气温大约在 **24.2°C** 左右（基于1991-2020年的气候数据）。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 481.0,
+        "completion_tokens": 60.0,
+        "total_tokens": 541.0,
+        "latency_ms": 34622.66
+      },
+      "elapsed_ms": 34622.98,
+      "raw_turns": [
+        {
+          "id": "chatcmpl-86",
+          "object": "chat.completion",
+          "created": 1796383028,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_0",
+                    "type": "function",
+                    "function": {
+                      "name": "get_climate_normals",
+                      "arguments": "{\"city\":\"杭州\",\"month\":9}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 211,
+            "completion_tokens": 20,
+            "total_tokens": 231,
+            "prompt_tokens_details": {
+              "cached_tokens": 208
+            }
+          }
+        },
+        {
+          "id": "chatcmpl-87",
+          "object": "chat.completion",
+          "created": 1796383054,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "杭州9月份的历年平均气温大约在 **24.2°C** 左右（基于1991-2020年的气候数据）。"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 40,
+            "total_tokens": 310,
+            "prompt_tokens_details": {
+              "cached_tokens": 192
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_003",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:en",
+        "similar_tools"
+      ],
+      "prompt": "Convert 125 EUR to USD using the available rate tool.",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 125,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "output": {
+            "amount": 136.25,
+            "rate": 1.09
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "125 EUR is equal to 136.25 USD.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 500.0,
+        "completion_tokens": 50.0,
+        "total_tokens": 550.0,
+        "latency_ms": 32715.010000000002
+      },
+      "elapsed_ms": 32715.33,
+      "raw_turns": [
+        {
+          "id": "chatcmpl-88",
+          "object": "chat.completion",
+          "created": 1796383074,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_0",
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":125,\"from_currency\":\"EUR\",\"to_currency\":\"USD\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 219,
+            "completion_tokens": 30,
+            "total_tokens": 249,
+            "prompt_tokens_details": {
+              "cached_tokens": 208
+            }
+          }
+        },
+        {
+          "id": "chatcmpl-89",
+          "object": "chat.completion",
+          "created": 1796383086,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "125 EUR is equal to 136.25 USD."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 281,
+            "completion_tokens": 20,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 208
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_001",
+      "category": "arguments",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "types"
+      ],
+      "prompt": "查 2026-09-10 北京飞上海的机票，2 位成人。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_flights",
+          "name": "search_flights",
+          "arguments": {
+            "adults": 2,
+            "date": "2026-09-10",
+            "destination": "上海",
+            "origin": "北京"
+          },
+          "output": {
+            "flights": [
+              {
+                "id": "MU5101",
+                "price": 780
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "为您查询到 2026-09-10 从北京飞往上海的航班信息：\n\n*   **航班号**：MU5101\n*   **价格**：780 元/人\n*   **乘客人数**：2 位成人\n\n请问您需要继续预订此航班吗？",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 397.0,
+        "completion_tokens": 116.0,
+        "total_tokens": 513.0,
+        "latency_ms": 61478.54000000001
+      },
+      "elapsed_ms": 61479.76,
+      "raw_turns": [
+        {
+          "id": "chatcmpl-90",
+          "object": "chat.completion",
+          "created": 1796383109,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_0",
+                    "type": "function",
+                    "function": {
+                      "name": "search_flights",
+                      "arguments": "{\"adults\":2,\"date\":\"2026-09-10\",\"destination\":\"上海\",\"origin\":\"北京\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 162,
+            "completion_tokens": 40,
+            "total_tokens": 202,
+            "prompt_tokens_details": {
+              "cached_tokens": 160
+            }
+          }
+        },
+        {
+          "id": "chatcmpl-91",
+          "object": "chat.completion",
+          "created": 1796383148,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "为您查询到 2026-09-10 从北京飞往上海的航班信息：\n\n*   **航班号**：MU5101\n*   **价格**：780 元/人\n*   **乘客人数**：2 位成人\n\n请问您需要继续预订此航班吗？"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 235,
+            "completion_tokens": 76,
+            "total_tokens": 311,
+            "prompt_tokens_details": {
+              "cached_tokens": 144
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_001",
+      "category": "planning",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "multi_step",
+        "data_dependency"
+      ],
+      "prompt": "酒店 H-9 住 3 晚一共多少美元？酒店报价如果不是美元就换算。",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_hotel_price",
+          "name": "get_hotel_price",
+          "arguments": {
+            "hotel_id": "H-9",
+            "nights": 3
+          },
+          "output": {
+            "amount": 900,
+            "currency": "EUR"
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 900,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "output": {
+            "amount": 981,
+            "rate": 1.09
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "酒店 H-9 住 3 晚的总价格为 981 美元。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1052.0,
+        "completion_tokens": 81.0,
+        "total_tokens": 1133.0,
+        "latency_ms": 52721.93
+      },
+      "elapsed_ms": 52722.48,
+      "raw_turns": [
+        {
+          "id": "chatcmpl-92",
+          "object": "chat.completion",
+          "created": 1796383170,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_0",
+                    "type": "function",
+                    "function": {
+                      "name": "get_hotel_price",
+                      "arguments": "{\"hotel_id\":\"H-9\",\"nights\":3}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 295,
+            "completion_tokens": 24,
+            "total_tokens": 319,
+            "prompt_tokens_details": {
+              "cached_tokens": 288
+            }
+          }
+        },
+        {
+          "id": "chatcmpl-93",
+          "object": "chat.completion",
+          "created": 1796383187,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_0",
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":900,\"from_currency\":\"EUR\",\"to_currency\":\"USD\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 347,
+            "completion_tokens": 34,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 288
+            }
+          }
+        },
+        {
+          "id": "chatcmpl-94",
+          "object": "chat.completion",
+          "created": 1796383201,
+          "model": "gemma-4-12b-it-assistant-mtp",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "酒店 H-9 住 3 晚的总价格为 981 美元。"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 410,
+            "completion_tokens": 23,
+            "total_tokens": 433,
+            "prompt_tokens_details": {
+              "cached_tokens": 336
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
