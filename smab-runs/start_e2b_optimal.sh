@@ -7,6 +7,14 @@ GGUF=~/Projects/SMAB/models/e2b-text/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf   # 2.62
 DRAFT=~/Projects/SMAB/models/e2b-mtp-draft/mtp-gemma-4-E2B-it.gguf       # 59 МБ, MTP-драфт
 LS=${LS:-/opt/homebrew/bin/llama-server}
 
+# Бюджет мышления (максимум качества: 99.2% при 256) есть ТОЛЬКО в b13004 — brew 9690 флаг не знает,
+# поэтому при REASONING_BUDGET заданном бинарник подменяется. По умолчанию мышление выключено (быстро).
+REASON=""
+if [ -n "${REASONING_BUDGET:-}" ]; then
+  LS=~/Projects/SMAB/bin/llama-b13004/llama-server   # brew 9690 флаг --reasoning не знает
+  REASON="--reasoning on --reasoning-budget ${REASONING_BUDGET}"
+fi
+
 # MTP отключается через NOMTP=1; n_max=2 быстрее n_max=3 (+8%) — третья позиция драфта принимается плохо
 SPEC=""
 if [ "${NOMTP:-0}" != "1" ] && [ -f "$DRAFT" ]; then
@@ -33,6 +41,7 @@ done
   -np 1 \
   --cache-ram 0 \
   ${=SPEC} \
+  ${=REASON} \
   --host 127.0.0.1 \
   --port "$PORT" \
   > /tmp/llama-e2b.log 2>&1 &
