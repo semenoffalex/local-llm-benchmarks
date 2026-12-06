@@ -266,7 +266,7 @@ relevance стоит 2 пункта.
 
 ## 6. Скрипт запуска оптимальной конфигурации
 
-Боевой режим (максимум скорости при 97.6%): `~/Projects/SMAB/start_e2b_optimal.sh`
+Боевой режим (максимум скорости при 97.6%): `harness/start_e2b_optimal.sh`
 
 ```bash
 #!/bin/zsh
@@ -334,16 +334,13 @@ python3 -m smab run --model gemma-4-e2b --base-url http://127.0.0.1:8080/v1 \
 
 ## Приложение: артефакты
 
-| Что | Путь |
+| Что | Где в репозитории |
 |---|---|
-| Все прогоны SMAB | `~/Projects/SMAB/runs/*.json` + `.md` |
-| Сводная таблица | `~/Projects/benchmarks/smab-runs/STANDINGS.md` |
-| Рецепт SGLang/MLX | `~/Projects/benchmarks/sglang/RESULTS.md` |
-| Блокеры Gemma 4 на SGLang | `~/Projects/benchmarks/sglang/E2B-vs-sglang.md` |
-| Рецепт mistral.rs | `~/Projects/benchmarks/sglang/MISTRALRS.md` |
-| MoE 15B | `~/Projects/benchmarks/smab-runs/minicpm5-15b-a2.5b.md` |
-| MTP-драфт | `~/Projects/benchmarks/smab-runs/MTT-MTP.md` |
-| Бюджет мышления | `~/Projects/benchmarks/smab-runs/REASONING-BUDGET.md` |
-| Проверка рецептов из vault | `~/Projects/benchmarks/smab-runs/notes-from-vault.md` |
-| Скрипт запуска | `~/Projects/SMAB/start_e2b_optimal.sh` |
-| Замер скорости | `~/Projects/SMAB/measure_decode_long.py` |
+| 44 прогона SMAB (json + md) | [`runs/`](runs/) |
+| Сводка 38 полных прогонов | [`summary.csv`](summary.csv) |
+| Лестница результатов | [`STANDINGS.md`](STANDINGS.md) |
+| Разборы движков (SGLang, mistral.rs, Olama, AX) | [`../../engines/`](../../engines/) |
+| Рецепты (MTP, бюджет мышления, проверка советов) | [`../../recipes/`](../../recipes/) |
+| Скрипты запуска и замеров | [`../../harness/`](../../harness/) |
+| Статья и внешние memo | [`../../habr-post/`](../../habr-post/), [`../../info/`](../../info/) |
+
