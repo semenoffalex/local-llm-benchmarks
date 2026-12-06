@@ -1,10 +1,18 @@
 #!/bin/zsh
-# Оптимальная конфигурация Gemma 4 E2B на llama.cpp — та, что дала 97.6% SMAB за 1.3 мин.
-# Проверено 2026-12-05 на M2 24 ГБ. Требует: brew llama.cpp (9690+) или b13004+.
+# Оптимальная конфигурация Gemma 4 E2B на llama.cpp — 97.6% SMAB, ~61 t/s (MTP), 62 с на прогон.
+# Проверено 2026-12-06 на M2 24 ГБ. Требует: brew llama.cpp (9690+) или b13004+.
 set -u
 PORT=${PORT:-8080}
-GGUF=~/Projects/SMAB/models/e2b-text/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf   # 2.62 ГБ, UD-Q4_K_XL
+GGUF=~/Projects/SMAB/models/e2b-text/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf   # 2.62 ГБ, UD-Q4_K_XL, QAT
+DRAFT=~/Projects/SMAB/models/e2b-mtp-draft/mtp-gemma-4-E2B-it.gguf       # 59 МБ, MTP-драфт
 LS=${LS:-/opt/homebrew/bin/llama-server}
+
+# MTP отключается через NOMTP=1; n_max=2 быстрее n_max=3 (+8%) — третья позиция драфта принимается плохо
+SPEC=""
+if [ "${NOMTP:-0}" != "1" ] && [ -f "$DRAFT" ]; then
+  SPEC="-md $DRAFT --spec-type draft-mtp --spec-draft-n-max ${NMAX:-2}"
+fi
+
 
 echo "=== останавливаем прочие llama-server (один оркестратор на машине) ==="
 pkill -f "[l]lama-server" 2>/dev/null
@@ -24,6 +32,7 @@ done
   --jinja \
   -np 1 \
   --cache-ram 0 \
+  ${=SPEC} \
   --host 127.0.0.1 \
   --port "$PORT" \
   > /tmp/llama-e2b.log 2>&1 &
