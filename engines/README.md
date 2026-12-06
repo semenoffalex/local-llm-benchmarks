@@ -11,6 +11,7 @@
 | [`engine-research-2026-12-04.md`](engine-research-2026-12-04.md) | обзор кандидатов (AX Engine, oMLX, gmlx, Pie, BaseRT) и почему большинство отпало |
 | [`minicpm-stacks.md`](minicpm-stacks.md) | сравнение стеков под MiniCPM5: llama.cpp, SGLang/MLX, mlx-lm, mistral.rs, Ollama |
 | [`minicpm5-15b-a2.5b.md`](minicpm5-15b-a2.5b.md) | MoE 15B/2.5B active на Metal: почему выжимает только 24% шины и как это проверялось (`-cmoe`, флаги, GGUF-заголовок) |
+| [`gemma-4-e2b-text-mixed-4-6bit.md`](gemma-4-e2b-text-mixed-4-6bit.md) | сборка из претрейна (MLX, 4/6 бит, 3.21 ГБ): 39–40% и **0 вызовов инструментов** даже с привитым instruct-шаблоном — точка отсчёта «претрейн против QAT-инструкта» |
 
 ## Сводка по пригодности на M2 24 ГБ
 
