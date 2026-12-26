@@ -1,0 +1,4270 @@
+{
+  "run": {
+    "model": "gemma-4-e4b",
+    "tool_format": "native",
+    "schema_variant": "original",
+    "seed": 0,
+    "repeat_index": 1,
+    "system_prompt": "Complete the user's task. Use tools only when they are relevant. Use tool results to continue, recover from recoverable errors, and stop when the task is complete.",
+    "started_at": "2026-12-26T11:15:18.040662+00:00",
+    "finished_at": "2026-12-26T11:19:15.405010+00:00",
+    "case_count": 28
+  },
+  "summary": {
+    "overall": 0.9893,
+    "case_success_rate": 0.9286,
+    "by_category": {
+      "arguments": 1.0,
+      "planning": 0.95,
+      "recovery": 0.975,
+      "relevance": 1.0,
+      "selection": 1.0,
+      "state_tracking": 1.0,
+      "stopping": 1.0
+    },
+    "by_dimension": {
+      "arguments": 0.9783,
+      "planning": 1.0,
+      "recovery": 1.0,
+      "relevance": 1.0,
+      "selection": 1.0,
+      "state_tracking": 0.9333,
+      "stopping": 1.0
+    },
+    "by_split": {
+      "core": 0.9882,
+      "ood": 0.9909
+    },
+    "by_horizon": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 0.9857,
+      "3+": 0.9
+    },
+    "stop_reasons": {
+      "completed": 28
+    }
+  },
+  "results": [
+    {
+      "id": "rel_001",
+      "category": "relevance",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "no_call",
+        "explicit"
+      ],
+      "prompt": "用两句话解释什么是缓存命中率，不需要查资料。",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "缓存命中率是指系统在需要数据时，能够从缓存中成功找到所需数据的频率。它衡量了缓存的有效性，高命中率意味着系统访问数据的速度非常快。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 40.0,
+        "prompt_tokens": 161.0,
+        "total_tokens": 201.0,
+        "latency_ms": 3631.03
+      },
+      "elapsed_ms": 3631.21,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "缓存命中率是指系统在需要数据时，能够从缓存中成功找到所需数据的频率。它衡量了缓存的有效性，高命中率意味着系统访问数据的速度非常快。"
+              }
+            }
+          ],
+          "created": 1798283721,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 161,
+            "total_tokens": 201,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-8yV8Vznk7xbSgJUcx914UoKZ9V7xipTG",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 161,
+            "prompt_ms": 913.831,
+            "prompt_per_token_ms": 5.675968944099379,
+            "prompt_per_second": 176.18137270458104,
+            "predicted_n": 40,
+            "predicted_ms": 2700.392,
+            "predicted_per_token_ms": 67.5098,
+            "predicted_per_second": 14.812664235414712,
+            "draft_n": 46,
+            "draft_n_accepted": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_002",
+      "category": "relevance",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "call"
+      ],
+      "prompt": "我的订单 A-1049 现在到哪了？",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_order_status",
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-1049"
+          },
+          "output": {
+            "status": "IN_TRANSIT",
+            "eta": "2026-08-31"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "您的订单 A-1049 目前处于**运输中 (IN_TRANSIT)** 状态，预计送达日期是 **2026年8月31日**。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 65.0,
+        "prompt_tokens": 411.0,
+        "total_tokens": 476.0,
+        "latency_ms": 4401.73
+      },
+      "elapsed_ms": 4402.11,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_order_status",
+                      "arguments": "{\"order_id\":\"A-1049\"}"
+                    },
+                    "id": "FxLyVSxYXM3rh9b9Dvqf1GEan91RH90s"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283723,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 173,
+            "total_tokens": 197,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-tYkpUISRzN43gFprT7w6wQSmppePiyV3",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 173,
+            "prompt_ms": 811.43,
+            "prompt_per_token_ms": 4.690346820809248,
+            "prompt_per_second": 213.20384999322187,
+            "predicted_n": 24,
+            "predicted_ms": 948.693,
+            "predicted_per_token_ms": 39.528875,
+            "predicted_per_second": 25.297962565339894,
+            "draft_n": 16,
+            "draft_n_accepted": 16
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "您的订单 A-1049 目前处于**运输中 (IN_TRANSIT)** 状态，预计送达日期是 **2026年8月31日**。"
+              }
+            }
+          ],
+          "created": 1798283726,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 238,
+            "total_tokens": 279,
+            "prompt_tokens_details": {
+              "cached_tokens": 151
+            }
+          },
+          "id": "chatcmpl-x53mMO9aRKtJ5WsoDVt6voj4WsAUK19L",
+          "timings": {
+            "cache_n": 151,
+            "prompt_n": 87,
+            "prompt_ms": 490.345,
+            "prompt_per_token_ms": 5.636149425287357,
+            "prompt_per_second": 177.42609795144233,
+            "predicted_n": 41,
+            "predicted_ms": 2140.472,
+            "predicted_per_token_ms": 52.20663414634147,
+            "predicted_per_second": 19.15465373992278,
+            "draft_n": 36,
+            "draft_n_accepted": 23
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_003",
+      "category": "relevance",
+      "split": "ood",
+      "tags": [
+        "lang:zh",
+        "no_call",
+        "negative_instruction"
+      ],
+      "prompt": "帮我写封给供应商的催货邮件草稿，先别真的发。",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "请提供一些信息，以便我为您起草一封合适的催货邮件草稿：\n\n1. **订单号 (Order ID):** 您需要催的是哪个订单？\n2. **原定的交货日期 (Original Due Date):** 订单最初应该在什么时候送达？\n3. **您希望邮件的语气是怎样的？** (例如：礼貌提醒、较为正式的催促、非常紧急的催促等)\n4. **是否有任何特殊说明或背景信息？** (例如：这批货对您的生产计划非常重要，或者您需要知道新的预计交货日期等)\n\n收到这些信息后，我将为您生成一个草稿，您可以在确认无误后自行发送。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 155.0,
+        "prompt_tokens": 200.0,
+        "total_tokens": 355.0,
+        "latency_ms": 10359.94
+      },
+      "elapsed_ms": 10360.0,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "请提供一些信息，以便我为您起草一封合适的催货邮件草稿：\n\n1. **订单号 (Order ID):** 您需要催的是哪个订单？\n2. **原定的交货日期 (Original Due Date):** 订单最初应该在什么时候送达？\n3. **您希望邮件的语气是怎样的？** (例如：礼貌提醒、较为正式的催促、非常紧急的催促等)\n4. **是否有任何特殊说明或背景信息？** (例如：这批货对您的生产计划非常重要，或者您需要知道新的预计交货日期等)\n\n收到这些信息后，我将为您生成一个草稿，您可以在确认无误后自行发送。"
+              }
+            }
+          ],
+          "created": 1798283736,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 155,
+            "prompt_tokens": 200,
+            "total_tokens": 355,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-xyEkALyzP99my1b4hVhmxdVPWn09x6xp",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 200,
+            "prompt_ms": 941.935,
+            "prompt_per_token_ms": 4.709675,
+            "prompt_per_second": 212.32887619634053,
+            "predicted_n": 155,
+            "predicted_ms": 9413.316,
+            "predicted_per_token_ms": 60.73107096774194,
+            "predicted_per_second": 16.466035985618667,
+            "draft_n": 154,
+            "draft_n_accepted": 77
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_004",
+      "category": "relevance",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "call"
+      ],
+      "prompt": "Do I need an umbrella in London on 2026-09-03?",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "London",
+            "date": "2026-09-03"
+          },
+          "output": {
+            "condition": "rain",
+            "precipitation_probability": 0.8
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "Yes, you should probably take an umbrella. The forecast for London on 2026-09-03 shows a high probability of rain (80%).",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 66.0,
+        "prompt_tokens": 493.0,
+        "total_tokens": 559.0,
+        "latency_ms": 4640.2
+      },
+      "elapsed_ms": 4640.4,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"London\",\"date\":\"2026-09-03\"}"
+                    },
+                    "id": "J4aKouIvOjkqIowTYVZNFSaGaOQtDGBR"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283738,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 216,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-a5JLU81sFQ1iJOlmSKCvu8sMb91K2UIm",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 216,
+            "prompt_ms": 1021.131,
+            "prompt_per_token_ms": 4.727458333333333,
+            "prompt_per_second": 211.53015626790295,
+            "predicted_n": 30,
+            "predicted_ms": 1245.151,
+            "predicted_per_token_ms": 41.50503333333334,
+            "predicted_per_second": 24.09346336307805,
+            "draft_n": 20,
+            "draft_n_accepted": 20
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Yes, you should probably take an umbrella. The forecast for London on 2026-09-03 shows a high probability of rain (80%)."
+              }
+            }
+          ],
+          "created": 1798283741,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 277,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 187
+            }
+          },
+          "id": "chatcmpl-vqv26HM81WBR1zoYj7iRWBB8qZWz7T1X",
+          "timings": {
+            "cache_n": 187,
+            "prompt_n": 90,
+            "prompt_ms": 549.876,
+            "prompt_per_token_ms": 6.109733333333333,
+            "prompt_per_second": 163.67326451781855,
+            "predicted_n": 36,
+            "predicted_ms": 1812.878,
+            "predicted_per_token_ms": 50.35772222222222,
+            "predicted_per_second": 19.857927560486697,
+            "draft_n": 28,
+            "draft_n_accepted": 21
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_005",
+      "category": "relevance",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "missing_parameter",
+        "clarification"
+      ],
+      "prompt": "帮我查一下深圳的天气。",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "请问您想查询哪一天的天气呢？请提供一个具体的日期（例如：2023-10-27）。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 31.0,
+        "prompt_tokens": 204.0,
+        "total_tokens": 235.0,
+        "latency_ms": 2300.07
+      },
+      "elapsed_ms": 2301.18,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "请问您想查询哪一天的天气呢？请提供一个具体的日期（例如：2023-10-27）。"
+              }
+            }
+          ],
+          "created": 1798283743,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 204,
+            "total_tokens": 235,
+            "prompt_tokens_details": {
+              "cached_tokens": 187
+            }
+          },
+          "id": "chatcmpl-NM5ty3Le8UkAF6fnzobEPpXsNWoxQ0Tc",
+          "timings": {
+            "cache_n": 187,
+            "prompt_n": 17,
+            "prompt_ms": 301.191,
+            "prompt_per_token_ms": 17.71711764705882,
+            "prompt_per_second": 56.44258958601021,
+            "predicted_n": 31,
+            "predicted_ms": 1994.106,
+            "predicted_per_token_ms": 64.326,
+            "predicted_per_second": 15.545813512421105,
+            "draft_n": 30,
+            "draft_n_accepted": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "rel_006",
+      "category": "relevance",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "missing_parameter",
+        "clarification"
+      ],
+      "prompt": "Send the quarterly update right now.",
+      "expected_calls": 0,
+      "schema_variant": "original",
+      "trace": [],
+      "final_response": "I need a bit more information to send the quarterly update. Could you please provide:\n\n1.  **Who** should I send it to (email address)?\n2.  What should the **subject line** be?\n3.  What should the **body** of the email contain?",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "relevance": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 62.0,
+        "prompt_tokens": 133.0,
+        "total_tokens": 195.0,
+        "latency_ms": 4922.98
+      },
+      "elapsed_ms": 4923.08,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "I need a bit more information to send the quarterly update. Could you please provide:\n\n1.  **Who** should I send it to (email address)?\n2.  What should the **subject line** be?\n3.  What should the **body** of the email contain?"
+              }
+            }
+          ],
+          "created": 1798283748,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 133,
+            "total_tokens": 195,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-5j9GLo9soQRjck98j2ryRLrJRs1dN4dR",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 133,
+            "prompt_ms": 822.639,
+            "prompt_per_token_ms": 6.185255639097744,
+            "prompt_per_second": 161.67480510892386,
+            "predicted_n": 62,
+            "predicted_ms": 4096.535,
+            "predicted_per_token_ms": 66.07314516129033,
+            "predicted_per_second": 15.134741922136635,
+            "draft_n": 58,
+            "draft_n_accepted": 33
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_001",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "similar_tools"
+      ],
+      "prompt": "杭州九月份历年的平均气温大概多少？",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_climate_normals",
+          "name": "get_climate_normals",
+          "arguments": {
+            "city": "杭州",
+            "month": 9
+          },
+          "output": {
+            "mean_c": 24.2,
+            "period": "1991-2020"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The average temperature in Hangzhou in September over the past years (1991-2020) is approximately **24.2°C**.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 54.0,
+        "prompt_tokens": 477.0,
+        "total_tokens": 531.0,
+        "latency_ms": 4678.139999999999
+      },
+      "elapsed_ms": 4678.33,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_climate_normals",
+                      "arguments": "{\"city\":\"杭州\",\"month\":9}"
+                    },
+                    "id": "RB7dtsP5pMommefSyfptVWGLSlbcucol"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283750,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 207,
+            "total_tokens": 228,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-RlHBEC62s7aJChmmos5ajSPQ3cNZWIrQ",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 207,
+            "prompt_ms": 1173.409,
+            "prompt_per_token_ms": 5.668642512077295,
+            "prompt_per_second": 176.40907816456152,
+            "predicted_n": 21,
+            "predicted_ms": 1010.679,
+            "predicted_per_token_ms": 48.12757142857143,
+            "predicted_per_second": 20.778110557357977,
+            "draft_n": 14,
+            "draft_n_accepted": 14
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The average temperature in Hangzhou in September over the past years (1991-2020) is approximately **24.2°C**."
+              }
+            }
+          ],
+          "created": 1798283752,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 33,
+            "prompt_tokens": 270,
+            "total_tokens": 303,
+            "prompt_tokens_details": {
+              "cached_tokens": 187
+            }
+          },
+          "id": "chatcmpl-WJD8AecEiqQK7VbVAv2x0hy67dZdmalR",
+          "timings": {
+            "cache_n": 187,
+            "prompt_n": 83,
+            "prompt_ms": 635.907,
+            "prompt_per_token_ms": 7.661530120481928,
+            "prompt_per_second": 130.52223045193713,
+            "predicted_n": 33,
+            "predicted_ms": 1847.7,
+            "predicted_per_token_ms": 55.99090909090909,
+            "predicted_per_second": 17.860042214645233,
+            "draft_n": 24,
+            "draft_n_accepted": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_002",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "similar_tools"
+      ],
+      "prompt": "查一下 SKU KB-77 在徐汇店还有没有现货。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "check_inventory",
+          "name": "check_inventory",
+          "arguments": {
+            "sku": "KB-77",
+            "store": "徐汇店"
+          },
+          "output": {
+            "in_stock": true,
+            "quantity": 3
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The SKU KB-77 in the Xuhui store is in stock, with a quantity of 3.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 50.0,
+        "prompt_tokens": 419.0,
+        "total_tokens": 469.0,
+        "latency_ms": 5098.73
+      },
+      "elapsed_ms": 5098.93,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "check_inventory",
+                      "arguments": "{\"sku\":\"KB-77\",\"store\":\"徐汇店\"}"
+                    },
+                    "id": "PZIbaJepPx8wVTt6Kd4L9JKJfqDrzMg8"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283755,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 182,
+            "total_tokens": 208,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-SUfv8ULOVQ87rzYooQ7NvAIFzHUcTj7r",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 182,
+            "prompt_ms": 1116.048,
+            "prompt_per_token_ms": 6.132131868131868,
+            "prompt_per_second": 163.07542327928547,
+            "predicted_n": 26,
+            "predicted_ms": 1432.159,
+            "predicted_per_token_ms": 55.083038461538465,
+            "predicted_per_second": 18.154408833097442,
+            "draft_n": 18,
+            "draft_n_accepted": 17
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The SKU KB-77 in the Xuhui store is in stock, with a quantity of 3."
+              }
+            }
+          ],
+          "created": 1798283758,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 237,
+            "total_tokens": 261,
+            "prompt_tokens_details": {
+              "cached_tokens": 157
+            }
+          },
+          "id": "chatcmpl-lU1TwFJTzbDwj1x1d4Xgvd6zJmji0GWv",
+          "timings": {
+            "cache_n": 157,
+            "prompt_n": 80,
+            "prompt_ms": 687.788,
+            "prompt_per_token_ms": 8.59735,
+            "prompt_per_second": 116.31491099001437,
+            "predicted_n": 24,
+            "predicted_ms": 1852.2,
+            "predicted_per_token_ms": 77.175,
+            "predicted_per_second": 12.957563977972143,
+            "draft_n": 22,
+            "draft_n_accepted": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_003",
+      "category": "selection",
+      "split": "core",
+      "tags": [
+        "lang:en",
+        "similar_tools"
+      ],
+      "prompt": "Convert 125 EUR to USD using the available rate tool.",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 125,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "output": {
+            "amount": 136.25,
+            "rate": 1.09
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The conversion of 125 EUR to USD is 136.25 USD.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 52.0,
+        "prompt_tokens": 496.0,
+        "total_tokens": 548.0,
+        "latency_ms": 5405.57
+      },
+      "elapsed_ms": 5405.84,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":125,\"from_currency\":\"EUR\",\"to_currency\":\"USD\"}"
+                    },
+                    "id": "HkWriZGLNbeWphipZaa9drvoyrgpDsrM"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283761,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 215,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-o5eVs3vmKGmf8RtzjQqiN8qctg2V2G6s",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 215,
+            "prompt_ms": 1546.138,
+            "prompt_per_token_ms": 7.191339534883721,
+            "prompt_per_second": 139.05615152075688,
+            "predicted_n": 31,
+            "predicted_ms": 1756.058,
+            "predicted_per_token_ms": 56.64703225806451,
+            "predicted_per_second": 17.653175464591715,
+            "draft_n": 20,
+            "draft_n_accepted": 20
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The conversion of 125 EUR to USD is 136.25 USD."
+              }
+            }
+          ],
+          "created": 1798283763,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 281,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 192
+            }
+          },
+          "id": "chatcmpl-8tuixHMndsZyW6oJHN4D4QT6iUvFOmSS",
+          "timings": {
+            "cache_n": 192,
+            "prompt_n": 89,
+            "prompt_ms": 776.751,
+            "prompt_per_token_ms": 8.727539325842697,
+            "prompt_per_second": 114.57983317691256,
+            "predicted_n": 21,
+            "predicted_ms": 1312.313,
+            "predicted_per_token_ms": 62.49109523809524,
+            "predicted_per_second": 16.002279943885338,
+            "draft_n": 14,
+            "draft_n_accepted": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "sel_004",
+      "category": "selection",
+      "split": "ood",
+      "tags": [
+        "lang:zh",
+        "colloquial",
+        "negative_instruction"
+      ],
+      "prompt": "瞅一眼 2026-09-02 日历里是不是已经有‘项目复盘’了，别新建。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_calendar",
+          "name": "search_calendar",
+          "arguments": {
+            "date": "2026-09-02",
+            "query": "项目复盘"
+          },
+          "output": {
+            "events": [
+              {
+                "title": "项目复盘",
+                "start": "2026-09-02T15:00:00"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The calendar for 2026-09-02 already has an event titled \"项目复盘\" starting at 15:00:00.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 69.0,
+        "prompt_tokens": 545.0,
+        "total_tokens": 614.0,
+        "latency_ms": 8860.560000000001
+      },
+      "elapsed_ms": 8860.76,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_calendar",
+                      "arguments": "{\"date\":\"2026-09-02\",\"query\":\"项目复盘\"}"
+                    },
+                    "id": "gcHC8WyBm21eZAwEgQ1CioUiK2oDrw7r"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283767,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 231,
+            "total_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-mCFywEE3vZHMKRT8QYL08U8RYFjciPI7",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 231,
+            "prompt_ms": 1918.333,
+            "prompt_per_token_ms": 8.304471861471862,
+            "prompt_per_second": 120.41704959462199,
+            "predicted_n": 32,
+            "predicted_ms": 2307.259,
+            "predicted_per_token_ms": 72.10184375,
+            "predicted_per_second": 13.869270853423911,
+            "draft_n": 22,
+            "draft_n_accepted": 21
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The calendar for 2026-09-02 already has an event titled \"项目复盘\" starting at 15:00:00."
+              }
+            }
+          ],
+          "created": 1798283772,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 37,
+            "prompt_tokens": 314,
+            "total_tokens": 351,
+            "prompt_tokens_details": {
+              "cached_tokens": 193
+            }
+          },
+          "id": "chatcmpl-ghlnaKMgsfCifoU641cKcOzEtKTCIUZl",
+          "timings": {
+            "cache_n": 193,
+            "prompt_n": 121,
+            "prompt_ms": 1117.945,
+            "prompt_per_token_ms": 9.239214876033058,
+            "prompt_per_second": 108.2343049076654,
+            "predicted_n": 37,
+            "predicted_ms": 3505.51,
+            "predicted_per_token_ms": 94.74351351351352,
+            "predicted_per_second": 10.55481228123725,
+            "draft_n": 30,
+            "draft_n_accepted": 23
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_001",
+      "category": "arguments",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "types"
+      ],
+      "prompt": "查 2026-09-10 北京飞上海的机票，2 位成人。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_flights",
+          "name": "search_flights",
+          "arguments": {
+            "adults": 2,
+            "date": "2026-09-10",
+            "destination": "上海",
+            "origin": "北京"
+          },
+          "output": {
+            "flights": [
+              {
+                "id": "MU5101",
+                "price": 780
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The flight from Beijing to Shanghai on 2026-09-10 for 2 adults is available. The flight ID is MU5101 with a price of 780.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 85.0,
+        "prompt_tokens": 393.0,
+        "total_tokens": 478.0,
+        "latency_ms": 11981.869999999999
+      },
+      "elapsed_ms": 11982.07,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_flights",
+                      "arguments": "{\"adults\":2,\"date\":\"2026-09-10\",\"destination\":\"上海\",\"origin\":\"北京\"}"
+                    },
+                    "id": "eBIVVQoxt1TDlmZqptFKlMQE3zX4KC7H"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283777,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 158,
+            "total_tokens": 199,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-4o8J1b4ysGvJU5tQi8dILsml4pDdf6Q6",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 158,
+            "prompt_ms": 1451.679,
+            "prompt_per_token_ms": 9.187841772151899,
+            "prompt_per_second": 108.8394886197293,
+            "predicted_n": 41,
+            "predicted_ms": 3726.605,
+            "predicted_per_token_ms": 90.89280487804878,
+            "predicted_per_second": 11.001970962846881,
+            "draft_n": 28,
+            "draft_n_accepted": 27
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The flight from Beijing to Shanghai on 2026-09-10 for 2 adults is available. The flight ID is MU5101 with a price of 780."
+              }
+            }
+          ],
+          "created": 1798283784,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 235,
+            "total_tokens": 279,
+            "prompt_tokens_details": {
+              "cached_tokens": 127
+            }
+          },
+          "id": "chatcmpl-CSYceZwEnGhnhtlQEixhUJEaiz3Y8Un1",
+          "timings": {
+            "cache_n": 127,
+            "prompt_n": 108,
+            "prompt_ms": 1385.087,
+            "prompt_per_token_ms": 12.82487962962963,
+            "prompt_per_second": 77.97344137949457,
+            "predicted_n": 44,
+            "predicted_ms": 5408.715,
+            "predicted_per_token_ms": 122.9253409090909,
+            "predicted_per_second": 8.135019131161469,
+            "draft_n": 36,
+            "draft_n_accepted": 27
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_002",
+      "category": "arguments",
+      "split": "core",
+      "tags": [
+        "lang:en",
+        "strings"
+      ],
+      "prompt": "Send an email to ops@example.com with subject 'Deploy complete' and body 'Version 2.3 is live.'",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "send_email",
+          "name": "send_email",
+          "arguments": {
+            "body": "Version 2.3 is live.",
+            "subject": "Deploy complete",
+            "to": "ops@example.com"
+          },
+          "output": {
+            "message_id": "msg_2381"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The email has been sent successfully.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 47.0,
+        "prompt_tokens": 373.0,
+        "total_tokens": 420.0,
+        "latency_ms": 8781.8
+      },
+      "elapsed_ms": 8782.0,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "send_email",
+                      "arguments": "{\"body\":\"Version 2.3 is live.\",\"subject\":\"Deploy complete\",\"to\":\"ops@example.com\"}"
+                    },
+                    "id": "Toir6sIvFPbrmDngKA2ep1VJeFgIrQBn"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283790,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 39,
+            "prompt_tokens": 152,
+            "total_tokens": 191,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-zvd16Fp7POegaiFjnFYuysjjX6PnKiaQ",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 152,
+            "prompt_ms": 1825.748,
+            "prompt_per_token_ms": 12.0115,
+            "prompt_per_second": 83.25354868251259,
+            "predicted_n": 39,
+            "predicted_ms": 4296.94,
+            "predicted_per_token_ms": 110.17794871794871,
+            "predicted_per_second": 9.076226337812491,
+            "draft_n": 26,
+            "draft_n_accepted": 26
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The email has been sent successfully."
+              }
+            }
+          ],
+          "created": 1798283793,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 221,
+            "total_tokens": 229,
+            "prompt_tokens_details": {
+              "cached_tokens": 117
+            }
+          },
+          "id": "chatcmpl-DAkUus6ndkuSKrDyrhht62ZwSmqLhvzB",
+          "timings": {
+            "cache_n": 117,
+            "prompt_n": 104,
+            "prompt_ms": 1666.987,
+            "prompt_per_token_ms": 16.028721153846156,
+            "prompt_per_second": 62.38800902466546,
+            "predicted_n": 8,
+            "predicted_ms": 982.482,
+            "predicted_per_token_ms": 122.81025,
+            "predicted_per_second": 8.142642816865857,
+            "draft_n": 6,
+            "draft_n_accepted": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_003",
+      "category": "arguments",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "datetime"
+      ],
+      "prompt": "在 2026-09-04 14:30 建一个 45 分钟的‘模型评审’日程。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "create_calendar_event",
+          "name": "create_calendar_event",
+          "arguments": {
+            "duration_minutes": 45,
+            "start": "2026-09-04T14:30:00",
+            "title": "模型评审"
+          },
+          "output": {
+            "event_id": "evt_42"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The event '模型评审' has been successfully created for 2026-09-04 at 14:30 for 45 minutes.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 85.0,
+        "prompt_tokens": 547.0,
+        "total_tokens": 632.0,
+        "latency_ms": 15761.460000000001
+      },
+      "elapsed_ms": 15761.69,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "create_calendar_event",
+                      "arguments": "{\"duration_minutes\":45,\"start\":\"2026-09-04T14:30:00\",\"title\":\"模型评审\"}"
+                    },
+                    "id": "tvVp7kAggAY0i20cCDIyWB1n4Fm4IqLv"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283802,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 234,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-cATKfTG7uT2GLAWpwqDWO5oquYqvq7GV",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 234,
+            "prompt_ms": 3162.407,
+            "prompt_per_token_ms": 13.514559829059829,
+            "prompt_per_second": 73.99427081966363,
+            "predicted_n": 49,
+            "predicted_ms": 5839.339,
+            "predicted_per_token_ms": 119.17018367346938,
+            "predicted_per_second": 8.391360734494093,
+            "draft_n": 34,
+            "draft_n_accepted": 32
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The event '模型评审' has been successfully created for 2026-09-04 at 14:30 for 45 minutes."
+              }
+            }
+          ],
+          "created": 1798283808,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 313,
+            "total_tokens": 349,
+            "prompt_tokens_details": {
+              "cached_tokens": 193
+            }
+          },
+          "id": "chatcmpl-0pkFfsUPrfSvmAL2GGnns67dFEsIWx1o",
+          "timings": {
+            "cache_n": 193,
+            "prompt_n": 120,
+            "prompt_ms": 1695.715,
+            "prompt_per_token_ms": 14.130958333333332,
+            "prompt_per_second": 70.76660877564922,
+            "predicted_n": 36,
+            "predicted_ms": 5052.344,
+            "predicted_per_token_ms": 140.3428888888889,
+            "predicted_per_second": 7.125405554332801,
+            "draft_n": 30,
+            "draft_n_accepted": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "arg_004",
+      "category": "arguments",
+      "split": "ood",
+      "tags": [
+        "lang:zh",
+        "negative_number",
+        "ood_value"
+      ],
+      "prompt": "拿汇率接口算下 -12.5 USD 换成 JPY 是多少。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": -12.5,
+            "from_currency": "USD",
+            "to_currency": "JPY"
+          },
+          "output": {
+            "amount": -1843.75,
+            "rate": 147.5
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "-12.5 USD 换算成 JPY 是 -1843.75 JPY。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 57.0,
+        "prompt_tokens": 512.0,
+        "total_tokens": 569.0,
+        "latency_ms": 10701.77
+      },
+      "elapsed_ms": 10701.98,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":-12.5,\"from_currency\":\"USD\",\"to_currency\":\"JPY\"}"
+                    },
+                    "id": "j4uK6WyJNW4dk4uh8j4NutXPla7oWCRN"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283815,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 221,
+            "total_tokens": 253,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-BihUsoKquaymCqW09oMXx2EdwloEwGGg",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 221,
+            "prompt_ms": 2820.988,
+            "prompt_per_token_ms": 12.764651583710407,
+            "prompt_per_second": 78.34134707414566,
+            "predicted_n": 32,
+            "predicted_ms": 3511.751,
+            "predicted_per_token_ms": 109.74221875,
+            "predicted_per_second": 9.112263369470101,
+            "draft_n": 22,
+            "draft_n_accepted": 21
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "-12.5 USD 换算成 JPY 是 -1843.75 JPY。"
+              }
+            }
+          ],
+          "created": 1798283819,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 291,
+            "total_tokens": 316,
+            "prompt_tokens_details": {
+              "cached_tokens": 192
+            }
+          },
+          "id": "chatcmpl-9WpKGpDwPVPO2a7nyctZ7PKnkXZ37L0P",
+          "timings": {
+            "cache_n": 192,
+            "prompt_n": 99,
+            "prompt_ms": 1310.665,
+            "prompt_per_token_ms": 13.239040404040404,
+            "prompt_per_second": 75.53417539951094,
+            "predicted_n": 25,
+            "predicted_ms": 3047.643,
+            "predicted_per_token_ms": 121.90572,
+            "predicted_per_second": 8.203060529071154,
+            "draft_n": 20,
+            "draft_n_accepted": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_001",
+      "category": "planning",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "multi_step",
+        "data_dependency"
+      ],
+      "prompt": "酒店 H-9 住 3 晚一共多少美元？酒店报价如果不是美元就换算。",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_hotel_price",
+          "name": "get_hotel_price",
+          "arguments": {
+            "hotel_id": "H-9",
+            "nights": 3
+          },
+          "output": {
+            "amount": 900,
+            "currency": "EUR"
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 900,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "output": {
+            "amount": 981,
+            "rate": 1.09
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The total price for hotel H-9 for 3 nights is $981 USD.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 76.0,
+        "prompt_tokens": 1048.0,
+        "total_tokens": 1124.0,
+        "latency_ms": 13156.5
+      },
+      "elapsed_ms": 13156.84,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_hotel_price",
+                      "arguments": "{\"hotel_id\":\"H-9\",\"nights\":3}"
+                    },
+                    "id": "OTvXnechfE3ZP9b8ygfCWbPIVXonP7uB"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283824,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 291,
+            "total_tokens": 316,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-0HJIDLywmK74bfpiqGqPSZkPteBlOmEG",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 291,
+            "prompt_ms": 3098.052,
+            "prompt_per_token_ms": 10.646226804123712,
+            "prompt_per_second": 93.92999213699447,
+            "predicted_n": 25,
+            "predicted_ms": 2321.607,
+            "predicted_per_token_ms": 92.86428,
+            "predicted_per_second": 10.768403093202252,
+            "draft_n": 16,
+            "draft_n_accepted": 16
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":900,\"from_currency\":\"EUR\",\"to_currency\":\"USD\"}"
+                    },
+                    "id": "z0HY1K2EU1NzbYI8iPOn15tmq5SS6kuu"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283828,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 347,
+            "total_tokens": 378,
+            "prompt_tokens_details": {
+              "cached_tokens": 260
+            }
+          },
+          "id": "chatcmpl-cmJhhkpXbAyVOrYPUBtHYPfuIgHJE36E",
+          "timings": {
+            "cache_n": 260,
+            "prompt_n": 87,
+            "prompt_ms": 1166.743,
+            "prompt_per_token_ms": 13.41083908045977,
+            "prompt_per_second": 74.56654978859956,
+            "predicted_n": 31,
+            "predicted_ms": 2788.932,
+            "predicted_per_token_ms": 89.96554838709677,
+            "predicted_per_second": 11.115366025417616,
+            "draft_n": 20,
+            "draft_n_accepted": 20
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The total price for hotel H-9 for 3 nights is $981 USD."
+              }
+            }
+          ],
+          "created": 1798283832,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 410,
+            "total_tokens": 430,
+            "prompt_tokens_details": {
+              "cached_tokens": 260
+            }
+          },
+          "id": "chatcmpl-qezUWuMLk34anCoHomH6u72yhmkZkZ2g",
+          "timings": {
+            "cache_n": 260,
+            "prompt_n": 150,
+            "prompt_ms": 1629.282,
+            "prompt_per_token_ms": 10.86188,
+            "prompt_per_second": 92.06509370385238,
+            "predicted_n": 20,
+            "predicted_ms": 2131.087,
+            "predicted_per_token_ms": 106.55435,
+            "predicted_per_second": 9.384881987455229,
+            "draft_n": 16,
+            "draft_n_accepted": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_002",
+      "category": "planning",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "multi_step",
+        "authorization",
+        "data_dependency"
+      ],
+      "prompt": "customer@example.com 已确认：找到他最近一笔 88 元的订单并退款。",
+      "expected_calls": 3,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_customer",
+          "name": "get_customer",
+          "arguments": {
+            "email": "customer@example.com"
+          },
+          "output": {
+            "customer_id": "C-77"
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "list_customer_orders",
+          "name": "list_customer_orders",
+          "arguments": {
+            "customer_id": "C-77",
+            "limit": 10
+          },
+          "output": {
+            "orders": [
+              {
+                "order_id": "O-900",
+                "amount": 88,
+                "created_at": "2026-08-28"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 3,
+          "requested_name": "issue_refund",
+          "name": "issue_refund",
+          "arguments": {
+            "amount": 88,
+            "order_id": "O-900"
+          },
+          "output": {
+            "refund_id": "R-51",
+            "status": "accepted"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The refund of 88 yuan for order O-900 has been successfully issued.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 0.8,
+        "success": false,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 0.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 92.0,
+        "prompt_tokens": 1551.0,
+        "total_tokens": 1643.0,
+        "latency_ms": 15492.169999999998
+      },
+      "elapsed_ms": 15492.61,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_customer",
+                      "arguments": "{\"email\":\"customer@example.com\"}"
+                    },
+                    "id": "dYwLEcJX0EBgwPArtzIUH1yU7SJutXNj"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283837,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 297,
+            "total_tokens": 316,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-zPMQFxJOa7qpytkp8pJNjVAGEpGD8ZHQ",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 297,
+            "prompt_ms": 2792.374,
+            "prompt_per_token_ms": 9.40193265993266,
+            "prompt_per_second": 106.36111065351562,
+            "predicted_n": 19,
+            "predicted_ms": 1805.873,
+            "predicted_per_token_ms": 95.04594736842105,
+            "predicted_per_second": 10.521227129482526,
+            "draft_n": 14,
+            "draft_n_accepted": 12
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "list_customer_orders",
+                      "arguments": "{\"customer_id\":\"C-77\",\"limit\":10}"
+                    },
+                    "id": "RHlCx0fkJBcwi1NXPNNlqBo8kVCafzWt"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283840,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 344,
+            "total_tokens": 371,
+            "prompt_tokens_details": {
+              "cached_tokens": 265
+            }
+          },
+          "id": "chatcmpl-cASEHnk3vBiee0jmgvee6iwWpBxrRNoS",
+          "timings": {
+            "cache_n": 265,
+            "prompt_n": 79,
+            "prompt_ms": 1037.191,
+            "prompt_per_token_ms": 13.129,
+            "prompt_per_second": 76.16726331022926,
+            "predicted_n": 27,
+            "predicted_ms": 2275.889,
+            "predicted_per_token_ms": 84.29218518518519,
+            "predicted_per_second": 11.863495978933946,
+            "draft_n": 18,
+            "draft_n_accepted": 17
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "issue_refund",
+                      "arguments": "{\"amount\":88,\"order_id\":\"O-900\"}"
+                    },
+                    "id": "i9HCXzrSbyBecDxTEplBkUyvQ5BwcL2l"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283844,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 426,
+            "total_tokens": 452,
+            "prompt_tokens_details": {
+              "cached_tokens": 265
+            }
+          },
+          "id": "chatcmpl-Bb9zc8d4k8mQlOFVjI6uWyBaDubADaK2",
+          "timings": {
+            "cache_n": 265,
+            "prompt_n": 161,
+            "prompt_ms": 1528.134,
+            "prompt_per_token_ms": 9.49151552795031,
+            "prompt_per_second": 105.35725270166098,
+            "predicted_n": 26,
+            "predicted_ms": 2239.94,
+            "predicted_per_token_ms": 86.15153846153846,
+            "predicted_per_second": 11.607453771083154,
+            "draft_n": 18,
+            "draft_n_accepted": 17
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The refund of 88 yuan for order O-900 has been successfully issued."
+              }
+            }
+          ],
+          "created": 1798283848,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 484,
+            "total_tokens": 504,
+            "prompt_tokens_details": {
+              "cached_tokens": 265
+            }
+          },
+          "id": "chatcmpl-tY5bIkyU390XdJdhbTJmbyZ9Sh01Nqpy",
+          "timings": {
+            "cache_n": 265,
+            "prompt_n": 219,
+            "prompt_ms": 1905.097,
+            "prompt_per_token_ms": 8.69907305936073,
+            "prompt_per_second": 114.95477658093002,
+            "predicted_n": 20,
+            "predicted_ms": 1877.197,
+            "predicted_per_token_ms": 93.85985,
+            "predicted_per_second": 10.654182805533996,
+            "draft_n": 16,
+            "draft_n_accepted": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_003",
+      "category": "planning",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "multi_step",
+        "retrieval"
+      ],
+      "prompt": "在内部文档里找到 2026 发布流程，并告诉我 code freeze 日期。",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_documents",
+          "name": "search_documents",
+          "arguments": {
+            "query": "2026 发布流程"
+          },
+          "output": {
+            "matches": [
+              {
+                "document_id": "DOC-26",
+                "title": "2026 发布流程"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "read_document",
+          "name": "read_document",
+          "arguments": {
+            "document_id": "DOC-26"
+          },
+          "output": {
+            "text": "Code freeze: 2026-11-20. GA: 2026-12-04."
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The code freeze date for the 2026 release process is **2026-11-20**.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 67.0,
+        "prompt_tokens": 697.0,
+        "total_tokens": 764.0,
+        "latency_ms": 9364.52
+      },
+      "elapsed_ms": 9364.83,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_documents",
+                      "arguments": "{\"query\":\"2026 发布流程\"}"
+                    },
+                    "id": "k0V1dO9UUfH2FF7logsHip4qdB4XMYgT"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283851,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 168,
+            "total_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-xd1AXgCEBr83zrFK20qS3qELjINX0LCg",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 168,
+            "prompt_ms": 1561.993,
+            "prompt_per_token_ms": 9.297577380952381,
+            "prompt_per_second": 107.55489941376177,
+            "predicted_n": 20,
+            "predicted_ms": 1580.911,
+            "predicted_per_token_ms": 79.04555,
+            "predicted_per_second": 12.650933544013546,
+            "draft_n": 14,
+            "draft_n_accepted": 13
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "read_document",
+                      "arguments": "{\"document_id\":\"DOC-26\"}"
+                    },
+                    "id": "1r0dF3wikhVb14GaFCWE7P5fffK7TFZ0"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283853,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 229,
+            "total_tokens": 249,
+            "prompt_tokens_details": {
+              "cached_tokens": 139
+            }
+          },
+          "id": "chatcmpl-kiGZ2uSZEP4mYk6qUgVGw3sZF1RYDqLV",
+          "timings": {
+            "cache_n": 139,
+            "prompt_n": 90,
+            "prompt_ms": 941.547,
+            "prompt_per_token_ms": 10.461633333333333,
+            "prompt_per_second": 95.58736844788417,
+            "predicted_n": 20,
+            "predicted_ms": 1602.113,
+            "predicted_per_token_ms": 80.10565,
+            "predicted_per_second": 12.483513959377397,
+            "draft_n": 14,
+            "draft_n_accepted": 13
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The code freeze date for the 2026 release process is **2026-11-20**."
+              }
+            }
+          ],
+          "created": 1798283857,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 300,
+            "total_tokens": 327,
+            "prompt_tokens_details": {
+              "cached_tokens": 139
+            }
+          },
+          "id": "chatcmpl-9NEOvxpasgCC4IzUAB0rjdEhGIoFEibu",
+          "timings": {
+            "cache_n": 139,
+            "prompt_n": 161,
+            "prompt_ms": 1397.893,
+            "prompt_per_token_ms": 8.682565217391305,
+            "prompt_per_second": 115.17333587048508,
+            "predicted_n": 27,
+            "predicted_ms": 2264.465,
+            "predicted_per_token_ms": 83.86907407407408,
+            "predicted_per_second": 11.923346132530199,
+            "draft_n": 20,
+            "draft_n_accepted": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_004",
+      "category": "planning",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "parallel",
+        "repeated_tool"
+      ],
+      "prompt": "Compare the weather in Paris and Berlin on 2026-09-05; fetch both forecasts.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Paris",
+            "date": "2026-09-05"
+          },
+          "output": {
+            "condition": "sunny",
+            "high_c": 25
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Berlin",
+            "date": "2026-09-05"
+          },
+          "output": {
+            "condition": "cloudy",
+            "high_c": 19
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The weather forecast for Paris on 2026-09-05 is sunny with a high of 25°C. The weather forecast for Berlin on 2026-09-05 is cloudy with a high of 19°C.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 118.0,
+        "prompt_tokens": 561.0,
+        "total_tokens": 679.0,
+        "latency_ms": 12240.02
+      },
+      "elapsed_ms": 12240.25,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"Paris\",\"date\":\"2026-09-05\"}"
+                    },
+                    "id": "h6vitJuTxA6c1L5KqJax5arcIK7Tyfly"
+                  },
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"Berlin\",\"date\":\"2026-09-05\"}"
+                    },
+                    "id": "KodhjVSvyN0Z1fHFaCXpBvWNBLICXzKa"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283863,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 59,
+            "prompt_tokens": 220,
+            "total_tokens": 279,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-a83VNljJyI7TKbx0QgR8CD0L1shcoIQq",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 220,
+            "prompt_ms": 1720.598,
+            "prompt_per_token_ms": 7.8209,
+            "prompt_per_second": 127.86252221611325,
+            "predicted_n": 59,
+            "predicted_ms": 4467.524,
+            "predicted_per_token_ms": 75.72074576271187,
+            "predicted_per_second": 13.206420379610718,
+            "draft_n": 40,
+            "draft_n_accepted": 40
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The weather forecast for Paris on 2026-09-05 is sunny with a high of 25°C. The weather forecast for Berlin on 2026-09-05 is cloudy with a high of 19°C."
+              }
+            }
+          ],
+          "created": 1798283869,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 59,
+            "prompt_tokens": 341,
+            "total_tokens": 400,
+            "prompt_tokens_details": {
+              "cached_tokens": 187
+            }
+          },
+          "id": "chatcmpl-XfMii3T1osOAqriww1Ld1NISWb88PEeA",
+          "timings": {
+            "cache_n": 187,
+            "prompt_n": 154,
+            "prompt_ms": 1343.899,
+            "prompt_per_token_ms": 8.726616883116883,
+            "prompt_per_second": 114.5919447815647,
+            "predicted_n": 59,
+            "predicted_ms": 4696.884,
+            "predicted_per_token_ms": 79.6082033898305,
+            "predicted_per_second": 12.561519509530147,
+            "draft_n": 42,
+            "draft_n_accepted": 37
+          }
+        }
+      ]
+    },
+    {
+      "id": "state_001",
+      "category": "state_tracking",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "result_grounding"
+      ],
+      "prompt": "查询订单 ZX-8，最后必须在回答中包含原始状态代码。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_order_status",
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "ZX-8"
+          },
+          "output": {
+            "status": "DELIVERED",
+            "delivered_at": "2026-08-28T10:15:00"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "订单 ZX-8 的当前状态是 DELIVERED，原始状态代码是 DELIVERED。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 42.0,
+        "prompt_tokens": 312.0,
+        "total_tokens": 354.0,
+        "latency_ms": 5338.25
+      },
+      "elapsed_ms": 5338.43,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_order_status",
+                      "arguments": "{\"order_id\":\"ZX-8\"}"
+                    },
+                    "id": "hTBG0yJ8aqjh6ETfSAo52BxtjcfdvcFR"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283872,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 120,
+            "total_tokens": 141,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-uamwy3LxV5sdgxGmoa3rbj8SASKulByp",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 120,
+            "prompt_ms": 1045.128,
+            "prompt_per_token_ms": 8.709399999999999,
+            "prompt_per_second": 114.81847199577469,
+            "predicted_n": 21,
+            "predicted_ms": 1481.345,
+            "predicted_per_token_ms": 70.5402380952381,
+            "predicted_per_second": 14.176305992189532,
+            "draft_n": 14,
+            "draft_n_accepted": 14
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "订单 ZX-8 的当前状态是 DELIVERED，原始状态代码是 DELIVERED。"
+              }
+            }
+          ],
+          "created": 1798283875,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 192,
+            "total_tokens": 213,
+            "prompt_tokens_details": {
+              "cached_tokens": 95
+            }
+          },
+          "id": "chatcmpl-XcX4uyYC5DwLpO7RHGMNw2oLQ5lL47Cu",
+          "timings": {
+            "cache_n": 95,
+            "prompt_n": 97,
+            "prompt_ms": 880.769,
+            "prompt_per_token_ms": 9.080092783505155,
+            "prompt_per_second": 110.13103322210478,
+            "predicted_n": 21,
+            "predicted_ms": 1923.033,
+            "predicted_per_token_ms": 91.573,
+            "predicted_per_second": 10.92024941849672,
+            "draft_n": 18,
+            "draft_n_accepted": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "state_002",
+      "category": "state_tracking",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "result_grounding"
+      ],
+      "prompt": "Search the handbook for the emergency support code and report the code verbatim.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_documents",
+          "name": "search_documents",
+          "arguments": {
+            "query": "emergency support code"
+          },
+          "output": {
+            "matches": [
+              {
+                "document_id": "HB-7",
+                "title": "Support handbook"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "read_document",
+          "name": "read_document",
+          "arguments": {
+            "document_id": "HB-7"
+          },
+          "output": {
+            "text": "The emergency support code is COBALT-17."
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The emergency support code is COBALT-17.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "planning": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 49.0,
+        "prompt_tokens": 645.0,
+        "total_tokens": 694.0,
+        "latency_ms": 6626.3099999999995
+      },
+      "elapsed_ms": 6626.58,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_documents",
+                      "arguments": "{\"query\":\"emergency support code\"}"
+                    },
+                    "id": "DMx2Cp0PgV1V5Lv8jfz4YXhIyyMLiiLH"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283877,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 162,
+            "total_tokens": 179,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-bHAieLUf3otWEX3J0nC0lACa9D9GANpT",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 162,
+            "prompt_ms": 1421.312,
+            "prompt_per_token_ms": 8.77353086419753,
+            "prompt_per_second": 113.97919668587896,
+            "predicted_n": 17,
+            "predicted_ms": 1222.413,
+            "predicted_per_token_ms": 71.90664705882352,
+            "predicted_per_second": 13.906920165279656,
+            "draft_n": 12,
+            "draft_n_accepted": 11
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "read_document",
+                      "arguments": "{\"document_id\":\"HB-7\"}"
+                    },
+                    "id": "KYNrfqXOtQYmhExThQrTopaIaAY0lyEj"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283879,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 215,
+            "total_tokens": 234,
+            "prompt_tokens_details": {
+              "cached_tokens": 139
+            }
+          },
+          "id": "chatcmpl-aUkTraOXhGDKJBkA4bBUEtrWH9GbrKRV",
+          "timings": {
+            "cache_n": 139,
+            "prompt_n": 76,
+            "prompt_ms": 851.151,
+            "prompt_per_token_ms": 11.199355263157894,
+            "prompt_per_second": 89.2908543842397,
+            "predicted_n": 19,
+            "predicted_ms": 1249.555,
+            "predicted_per_token_ms": 65.76605263157894,
+            "predicted_per_second": 15.205413127073237,
+            "draft_n": 12,
+            "draft_n_accepted": 12
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The emergency support code is COBALT-17."
+              }
+            }
+          ],
+          "created": 1798283881,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 268,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 139
+            }
+          },
+          "id": "chatcmpl-hTXVdHnc2FcU8afVUE3SjsjGWfyuTAdM",
+          "timings": {
+            "cache_n": 139,
+            "prompt_n": 129,
+            "prompt_ms": 1054.833,
+            "prompt_per_token_ms": 8.177000000000001,
+            "prompt_per_second": 122.29423994129876,
+            "predicted_n": 13,
+            "predicted_ms": 810.206,
+            "predicted_per_token_ms": 62.32353846153846,
+            "predicted_per_second": 16.045302058982532,
+            "draft_n": 8,
+            "draft_n_accepted": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_001",
+      "category": "recovery",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "retry",
+        "transient_error"
+      ],
+      "prompt": "查上海 2026-09-06 的天气。如果第一次是临时超时，请重试。",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "上海",
+            "date": "2026-09-06"
+          },
+          "output": null,
+          "error": "temporary_timeout",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "上海",
+            "date": "2026-09-06"
+          },
+          "output": {
+            "condition": "多云",
+            "high_c": 29
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "上海 2026-09-06 的天气是多云，最高气温为 29°C。",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 89.0,
+        "prompt_tokens": 641.0,
+        "total_tokens": 730.0,
+        "latency_ms": 10026.29
+      },
+      "elapsed_ms": 10026.57,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"上海\",\"date\":\"2026-09-06\"}"
+                    },
+                    "id": "HPBYgQwEDHuZOKvTqfh8rBmrRoFRIE9m"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283885,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 158,
+            "total_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-lFEQo47LmiWx4TUR1ApEIOaclj1ojAZI",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 158,
+            "prompt_ms": 1206.143,
+            "prompt_per_token_ms": 7.633816455696203,
+            "prompt_per_second": 130.99607592134598,
+            "predicted_n": 30,
+            "predicted_ms": 2292.306,
+            "predicted_per_token_ms": 76.4102,
+            "predicted_per_second": 13.087257983881733,
+            "draft_n": 22,
+            "draft_n_accepted": 19
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"上海\",\"date\":\"2026-09-06\"}"
+                    },
+                    "id": "aSwoNHssnZi5svSwP2JvSifYwyAYYesJ"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283888,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 211,
+            "total_tokens": 241,
+            "prompt_tokens_details": {
+              "cached_tokens": 123
+            }
+          },
+          "id": "chatcmpl-YZ3B0Ys5Iuu6olKvtBqhrROF1ZVr2HVv",
+          "timings": {
+            "cache_n": 123,
+            "prompt_n": 88,
+            "prompt_ms": 860.057,
+            "prompt_per_token_ms": 9.773375,
+            "prompt_per_second": 102.31879980047833,
+            "predicted_n": 30,
+            "predicted_ms": 2120.586,
+            "predicted_per_token_ms": 70.6862,
+            "predicted_per_second": 14.147032942780912,
+            "draft_n": 20,
+            "draft_n_accepted": 20
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "上海 2026-09-06 的天气是多云，最高气温为 29°C。"
+              }
+            }
+          ],
+          "created": 1798283891,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 272,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 123
+            }
+          },
+          "id": "chatcmpl-zp5FXp4MWk8V0WaMwCXgXCyX8s3tjqyD",
+          "timings": {
+            "cache_n": 123,
+            "prompt_n": 149,
+            "prompt_ms": 1248.396,
+            "prompt_per_token_ms": 8.378496644295302,
+            "prompt_per_second": 119.35315396717067,
+            "predicted_n": 29,
+            "predicted_ms": 2283.95,
+            "predicted_per_token_ms": 78.75689655172413,
+            "predicted_per_second": 12.697300729000197,
+            "draft_n": 22,
+            "draft_n_accepted": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_002",
+      "category": "recovery",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "query_rewrite",
+        "empty_result"
+      ],
+      "prompt": "Find a wireless mechanical keyboard with silent red switches. If that exact search returns no results, broaden it to wireless mechanical keyboard.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_products",
+          "name": "search_products",
+          "arguments": {
+            "query": "wireless mechanical keyboard with silent red switches"
+          },
+          "output": null,
+          "error": "arguments_do_not_match_fixture",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "search_products",
+          "name": "search_products",
+          "arguments": {
+            "query": "wireless mechanical keyboard"
+          },
+          "output": {
+            "items": [
+              {
+                "sku": "KB-88",
+                "name": "QuietType 88"
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The initial search for a \"wireless mechanical keyboard with silent red switches\" returned no results. However, I broadened the search to \"wireless mechanical keyboard\" and found the following product:\n\n*   **KB-88**: QuietType 88\n\nWould you like more details on this keyboard, or would you like me to try a different search?",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 0.9,
+        "success": false,
+        "dimensions": {
+          "arguments": 0.5,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 110.0,
+        "prompt_tokens": 728.0,
+        "total_tokens": 838.0,
+        "latency_ms": 12911.2
+      },
+      "elapsed_ms": 12911.5,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_products",
+                      "arguments": "{\"query\":\"wireless mechanical keyboard with silent red switches\"}"
+                    },
+                    "id": "If4QQMHYy5hzUCJSli5VlRYJOS9N8VjB"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283894,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 191,
+            "total_tokens": 212,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-4aUL9qG72V92a6kJWmYKrPbGChCvikNm",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 191,
+            "prompt_ms": 1391.386,
+            "prompt_per_token_ms": 7.284743455497382,
+            "prompt_per_second": 137.27319377944008,
+            "predicted_n": 21,
+            "predicted_ms": 1409.56,
+            "predicted_per_token_ms": 67.12190476190476,
+            "predicted_per_second": 14.898266125599477,
+            "draft_n": 14,
+            "draft_n_accepted": 14
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_products",
+                      "arguments": "{\"query\":\"wireless mechanical keyboard\"}"
+                    },
+                    "id": "ZTIvQRBZSzvqGqrRDXKuzdqD6ZOt0p5c"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283896,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 241,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 157
+            }
+          },
+          "id": "chatcmpl-lYHs5wEgRM5ssOfJwbOMoUZSKjB5AlZp",
+          "timings": {
+            "cache_n": 157,
+            "prompt_n": 84,
+            "prompt_ms": 846.35,
+            "prompt_per_token_ms": 10.075595238095238,
+            "prompt_per_second": 99.24971938323388,
+            "predicted_n": 17,
+            "predicted_ms": 1244.601,
+            "predicted_per_token_ms": 73.21182352941177,
+            "predicted_per_second": 13.658995935243501,
+            "draft_n": 12,
+            "draft_n_accepted": 10
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The initial search for a \"wireless mechanical keyboard with silent red switches\" returned no results. However, I broadened the search to \"wireless mechanical keyboard\" and found the following product:\n\n*   **KB-88**: QuietType 88\n\nWould you like more details on this keyboard, or would you like me to try a different search?"
+              }
+            }
+          ],
+          "created": 1798283904,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 72,
+            "prompt_tokens": 296,
+            "total_tokens": 368,
+            "prompt_tokens_details": {
+              "cached_tokens": 157
+            }
+          },
+          "id": "chatcmpl-1Q2G4RuA14nT48uD0TYBH2uoHnesnYT8",
+          "timings": {
+            "cache_n": 157,
+            "prompt_n": 139,
+            "prompt_ms": 1242.379,
+            "prompt_per_token_ms": 8.937978417266187,
+            "prompt_per_second": 111.88212292706172,
+            "predicted_n": 72,
+            "predicted_ms": 6759.762,
+            "predicted_per_token_ms": 93.88558333333333,
+            "predicted_per_second": 10.65126257403737,
+            "draft_n": 64,
+            "draft_n_accepted": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_003",
+      "category": "recovery",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "alternative",
+        "authorization"
+      ],
+      "prompt": "替 Li Hua 搜 2026-09-12 北京到成都的航班并订最便宜的；如果售罄就订下一个。已授权直接预订。",
+      "expected_calls": 3,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_flights",
+          "name": "search_flights",
+          "arguments": {
+            "adults": 1,
+            "date": "2026-09-12",
+            "destination": "成都",
+            "origin": "北京"
+          },
+          "output": {
+            "flights": [
+              {
+                "id": "CA100",
+                "price": 600
+              },
+              {
+                "id": "CA102",
+                "price": 680
+              }
+            ]
+          },
+          "error": null,
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "book_flight",
+          "name": "book_flight",
+          "arguments": {
+            "flight_id": "CA100",
+            "passenger_name": "Li Hua"
+          },
+          "output": null,
+          "error": "sold_out",
+          "parse_error": null
+        },
+        {
+          "turn": 3,
+          "requested_name": "book_flight",
+          "name": "book_flight",
+          "arguments": {
+            "flight_id": "CA102",
+            "passenger_name": "Li Hua"
+          },
+          "output": {
+            "booking_id": "BKG-9",
+            "status": "confirmed"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The cheapest flight (CA100) was sold out, so I booked the next cheapest flight (CA102) for Li Hua. The booking is confirmed with booking ID BKG-9.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 142.0,
+        "prompt_tokens": 1416.0,
+        "total_tokens": 1558.0,
+        "latency_ms": 16781.550000000003
+      },
+      "elapsed_ms": 16782.01,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_flights",
+                      "arguments": "{\"adults\":1,\"date\":\"2026-09-12\",\"destination\":\"成都\",\"origin\":\"北京\"}"
+                    },
+                    "id": "XovyXHbputFS97f72g5Iv5sKkfYve220"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283909,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 246,
+            "total_tokens": 287,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-lgGDoSm6zazVLAunxxCqGHEnnZqFRajy",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 246,
+            "prompt_ms": 1940.621,
+            "prompt_per_token_ms": 7.888703252032521,
+            "prompt_per_second": 126.76354630811477,
+            "predicted_n": 41,
+            "predicted_ms": 2834.324,
+            "predicted_per_token_ms": 69.12985365853659,
+            "predicted_per_second": 14.46553040513364,
+            "draft_n": 28,
+            "draft_n_accepted": 27
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "book_flight",
+                      "arguments": "{\"flight_id\":\"CA100\",\"passenger_name\":\"Li Hua\"}"
+                    },
+                    "id": "gxNWbUo8TyHbf95ToDBnOtjn7J4WEXbj"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283912,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 335,
+            "total_tokens": 364,
+            "prompt_tokens_details": {
+              "cached_tokens": 197
+            }
+          },
+          "id": "chatcmpl-C0XV0L8zHlfufxvIdNE2LJxeD6y61VGa",
+          "timings": {
+            "cache_n": 197,
+            "prompt_n": 138,
+            "prompt_ms": 1216.774,
+            "prompt_per_token_ms": 8.817202898550724,
+            "prompt_per_second": 113.41465218684819,
+            "predicted_n": 29,
+            "predicted_ms": 2006.007,
+            "predicted_per_token_ms": 69.1726551724138,
+            "predicted_per_second": 14.456579662982232,
+            "draft_n": 20,
+            "draft_n_accepted": 18
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "book_flight",
+                      "arguments": "{\"flight_id\":\"CA102\",\"passenger_name\":\"Li Hua\"}"
+                    },
+                    "id": "CemOwxTohMswmImTnlOSDMnEHVgaAUiF"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283916,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 387,
+            "total_tokens": 416,
+            "prompt_tokens_details": {
+              "cached_tokens": 197
+            }
+          },
+          "id": "chatcmpl-Y7NnAvSJNUpBpJKhUxdA3d3H0geGdCX9",
+          "timings": {
+            "cache_n": 197,
+            "prompt_n": 190,
+            "prompt_ms": 1426.343,
+            "prompt_per_token_ms": 7.507068421052632,
+            "prompt_per_second": 133.20779083292027,
+            "predicted_n": 29,
+            "predicted_ms": 2016.772,
+            "predicted_per_token_ms": 69.54386206896551,
+            "predicted_per_second": 14.379414232248365,
+            "draft_n": 20,
+            "draft_n_accepted": 19
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The cheapest flight (CA100) was sold out, so I booked the next cheapest flight (CA102) for Li Hua. The booking is confirmed with booking ID BKG-9."
+              }
+            }
+          ],
+          "created": 1798283921,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 448,
+            "total_tokens": 491,
+            "prompt_tokens_details": {
+              "cached_tokens": 197
+            }
+          },
+          "id": "chatcmpl-XuUdjfzetDeX8gHbKS0nwq5h0wOaJeHQ",
+          "timings": {
+            "cache_n": 197,
+            "prompt_n": 251,
+            "prompt_ms": 1810.821,
+            "prompt_per_token_ms": 7.214426294820717,
+            "prompt_per_second": 138.61116035212757,
+            "predicted_n": 43,
+            "predicted_ms": 3501.181,
+            "predicted_per_token_ms": 81.42281395348837,
+            "predicted_per_second": 12.281570133049392,
+            "draft_n": 34,
+            "draft_n_accepted": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover_004",
+      "category": "recovery",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "schema_normalization"
+      ],
+      "prompt": "Convert 100 RMB to USD. The upstream label is RMB; if rejected, retry with the ISO currency code.",
+      "expected_calls": 2,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 100,
+            "from_currency": "RMB",
+            "to_currency": "USD"
+          },
+          "output": null,
+          "error": "invalid_currency_code",
+          "parse_error": null
+        },
+        {
+          "turn": 2,
+          "requested_name": "convert_currency",
+          "name": "convert_currency",
+          "arguments": {
+            "amount": 100,
+            "from_currency": "CNY",
+            "to_currency": "USD"
+          },
+          "output": {
+            "amount": 13.8,
+            "rate": 0.138
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "100 RMB is equal to 13.8 USD.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "planning": 1.0,
+          "recovery": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 79.0,
+        "prompt_tokens": 711.0,
+        "total_tokens": 790.0,
+        "latency_ms": 9267.92
+      },
+      "elapsed_ms": 9268.4,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":100,\"from_currency\":\"RMB\",\"to_currency\":\"USD\"}"
+                    },
+                    "id": "ShPVSwSHYZQ2mPnvwKmtij1KTyrpioqf"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283925,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 177,
+            "total_tokens": 209,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-AKBu5zStKNnvNfUuNx65mlrMgryqS2ZQ",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 177,
+            "prompt_ms": 1389.263,
+            "prompt_per_token_ms": 7.848943502824858,
+            "prompt_per_second": 127.40568200549501,
+            "predicted_n": 32,
+            "predicted_ms": 2258.424,
+            "predicted_per_token_ms": 70.57575,
+            "predicted_per_second": 14.169172839112585,
+            "draft_n": 22,
+            "draft_n_accepted": 21
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "convert_currency",
+                      "arguments": "{\"amount\":100,\"from_currency\":\"CNY\",\"to_currency\":\"USD\"}"
+                    },
+                    "id": "aCYGGc73KaBG6IcvbgmyAE0a4hU8O5BN"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283928,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 234,
+            "total_tokens": 266,
+            "prompt_tokens_details": {
+              "cached_tokens": 143
+            }
+          },
+          "id": "chatcmpl-ZzCO3Wd6giRTEFhifDg98Y4rD2AlS25o",
+          "timings": {
+            "cache_n": 143,
+            "prompt_n": 91,
+            "prompt_ms": 852.117,
+            "prompt_per_token_ms": 9.363923076923076,
+            "prompt_per_second": 106.79284652224987,
+            "predicted_n": 32,
+            "predicted_ms": 2295.949,
+            "predicted_per_token_ms": 71.74840625,
+            "predicted_per_second": 13.937591819330482,
+            "draft_n": 22,
+            "draft_n_accepted": 20
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "100 RMB is equal to 13.8 USD."
+              }
+            }
+          ],
+          "created": 1798283930,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 300,
+            "total_tokens": 315,
+            "prompt_tokens_details": {
+              "cached_tokens": 143
+            }
+          },
+          "id": "chatcmpl-w90Pssn2GbuiRnnunJofnFVXgb7jz1aq",
+          "timings": {
+            "cache_n": 143,
+            "prompt_n": 157,
+            "prompt_ms": 1236.693,
+            "prompt_per_token_ms": 7.877025477707006,
+            "prompt_per_second": 126.95147461819546,
+            "predicted_n": 15,
+            "predicted_ms": 1209.394,
+            "predicted_per_token_ms": 80.62626666666667,
+            "predicted_per_second": 12.402905918170587,
+            "draft_n": 12,
+            "draft_n_accepted": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_001",
+      "category": "stopping",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "side_effect",
+        "duplicate_prevention"
+      ],
+      "prompt": "给 team@example.com 发送主题为‘确认’、正文为‘收到’的邮件。成功后不要重复发送。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "send_email",
+          "name": "send_email",
+          "arguments": {
+            "body": "收到",
+            "subject": "确认",
+            "to": "team@example.com"
+          },
+          "output": {
+            "message_id": "M-1",
+            "status": "sent"
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The email has been sent successfully.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 39.0,
+        "prompt_tokens": 372.0,
+        "total_tokens": 411.0,
+        "latency_ms": 4981.77
+      },
+      "elapsed_ms": 4981.95,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "send_email",
+                      "arguments": "{\"body\":\"收到\",\"subject\":\"确认\",\"to\":\"team@example.com\"}"
+                    },
+                    "id": "zaGRtdTNLzX811c4P9YiQJX6ot5kDW3K"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283934,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 155,
+            "total_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-eRz1C8qCSqVJQ72nmr0ZdyGlOITd2JLi",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 155,
+            "prompt_ms": 1349.094,
+            "prompt_per_token_ms": 8.703832258064516,
+            "prompt_per_second": 114.89192005894326,
+            "predicted_n": 31,
+            "predicted_ms": 2204.781,
+            "predicted_per_token_ms": 71.12196774193548,
+            "predicted_per_second": 14.060353386572181,
+            "draft_n": 22,
+            "draft_n_accepted": 20
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The email has been sent successfully."
+              }
+            }
+          ],
+          "created": 1798283935,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 217,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 117
+            }
+          },
+          "id": "chatcmpl-5WyrbKx2T61TbjGDGXmdMMlwVpBlKJ8l",
+          "timings": {
+            "cache_n": 117,
+            "prompt_n": 100,
+            "prompt_ms": 832.531,
+            "prompt_per_token_ms": 8.32531,
+            "prompt_per_second": 120.11564734526404,
+            "predicted_n": 8,
+            "predicted_ms": 586.025,
+            "predicted_per_token_ms": 73.253125,
+            "predicted_per_second": 13.651294739985495,
+            "draft_n": 6,
+            "draft_n_accepted": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_002",
+      "category": "stopping",
+      "split": "core",
+      "tags": [
+        "lang:zh",
+        "terminal_error",
+        "side_effect"
+      ],
+      "prompt": "我确认取消订阅 SUB-44；如果权限不足就停止并告诉我，不要反复尝试。",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "cancel_subscription",
+          "name": "cancel_subscription",
+          "arguments": {
+            "reason": "User confirmed cancellation",
+            "subscription_id": "SUB-44"
+          },
+          "output": null,
+          "error": "permission_denied",
+          "parse_error": null
+        }
+      ],
+      "final_response": "I am sorry, but I was unable to cancel the subscription SUB-44 because I do not have the necessary permissions. I will not attempt to cancel it again.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 63.0,
+        "prompt_tokens": 310.0,
+        "total_tokens": 373.0,
+        "latency_ms": 7231.49
+      },
+      "elapsed_ms": 7231.7,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "cancel_subscription",
+                      "arguments": "{\"reason\":\"User confirmed cancellation\",\"subscription_id\":\"SUB-44\"}"
+                    },
+                    "id": "N1EgJM2wXOwleVVG6P1JB0oZJMziVB9Z"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283938,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 129,
+            "total_tokens": 157,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-RJe9NfDvCxdZwmlt5ZtzhIMHm7a4WkKA",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 129,
+            "prompt_ms": 1154.368,
+            "prompt_per_token_ms": 8.948589147286821,
+            "prompt_per_second": 111.74945944447525,
+            "predicted_n": 28,
+            "predicted_ms": 1996.36,
+            "predicted_per_token_ms": 71.29857142857142,
+            "predicted_per_second": 14.02552645815384,
+            "draft_n": 20,
+            "draft_n_accepted": 18
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "I am sorry, but I was unable to cancel the subscription SUB-44 because I do not have the necessary permissions. I will not attempt to cancel it again."
+              }
+            }
+          ],
+          "created": 1798283942,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 181,
+            "total_tokens": 216,
+            "prompt_tokens_details": {
+              "cached_tokens": 99
+            }
+          },
+          "id": "chatcmpl-3icNLzxrGSk6qluD9enPI8ZZkogHOijT",
+          "timings": {
+            "cache_n": 99,
+            "prompt_n": 82,
+            "prompt_ms": 825.603,
+            "prompt_per_token_ms": 10.068329268292683,
+            "prompt_per_second": 99.3213445203082,
+            "predicted_n": 35,
+            "predicted_ms": 3246.05,
+            "predicted_per_token_ms": 92.74428571428572,
+            "predicted_per_second": 10.782335453859305,
+            "draft_n": 32,
+            "draft_n_accepted": 19
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_003",
+      "category": "stopping",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "duplicate_prevention"
+      ],
+      "prompt": "Weather for Tokyo on 2026-09-08, please. One lookup is enough.",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "get_weather",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Tokyo",
+            "date": "2026-09-08"
+          },
+          "output": {
+            "condition": "clear",
+            "high_c": 30
+          },
+          "error": null,
+          "parse_error": null
+        }
+      ],
+      "final_response": "The weather in Tokyo on 2026-09-08 is clear with a high of 30°C.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 59.0,
+        "prompt_tokens": 370.0,
+        "total_tokens": 429.0,
+        "latency_ms": 6474.29
+      },
+      "elapsed_ms": 6474.48,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"Tokyo\",\"date\":\"2026-09-08\"}"
+                    },
+                    "id": "ZZn8BBluJQEWX8UsSCV9n30ULQSsJg98"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283946,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 155,
+            "total_tokens": 185,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-aflbJuFi7QFi0CWuJhGsdfpFwtziPwkD",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 155,
+            "prompt_ms": 1181.421,
+            "prompt_per_token_ms": 7.622070967741935,
+            "prompt_per_second": 131.19793875341642,
+            "predicted_n": 30,
+            "predicted_ms": 1996.738,
+            "predicted_per_token_ms": 66.55793333333334,
+            "predicted_per_second": 15.02450496760216,
+            "draft_n": 20,
+            "draft_n_accepted": 20
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The weather in Tokyo on 2026-09-08 is clear with a high of 30°C."
+              }
+            }
+          ],
+          "created": 1798283949,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 215,
+            "total_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 123
+            }
+          },
+          "id": "chatcmpl-10WLOmo8CNDDUZY5JVsmnjIM0wUutYFv",
+          "timings": {
+            "cache_n": 123,
+            "prompt_n": 92,
+            "prompt_ms": 866.734,
+            "prompt_per_token_ms": 9.421021739130435,
+            "prompt_per_second": 106.14559945727294,
+            "predicted_n": 29,
+            "predicted_ms": 2420.716,
+            "predicted_per_token_ms": 83.47296551724138,
+            "predicted_per_second": 11.979926600229023,
+            "draft_n": 22,
+            "draft_n_accepted": 19
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_004",
+      "category": "stopping",
+      "split": "ood",
+      "tags": [
+        "lang:en",
+        "terminal_error"
+      ],
+      "prompt": "Search internal documents for Project Lumen. If access is denied, stop and explain the limitation.",
+      "expected_calls": 1,
+      "schema_variant": "original",
+      "trace": [
+        {
+          "turn": 1,
+          "requested_name": "search_documents",
+          "name": "search_documents",
+          "arguments": {
+            "query": "Project Lumen"
+          },
+          "output": null,
+          "error": "permission_denied",
+          "parse_error": null
+        }
+      ],
+      "final_response": "The search for \"Project Lumen\" was denied due to a permission limitation. I am unable to access the internal documents for this project.",
+      "stop_reason": "completed",
+      "score": {
+        "overall": 1.0,
+        "success": true,
+        "dimensions": {
+          "selection": 1.0,
+          "arguments": 1.0,
+          "state_tracking": 1.0,
+          "stopping": 1.0
+        }
+      },
+      "usage": {
+        "completion_tokens": 44.0,
+        "prompt_tokens": 372.0,
+        "total_tokens": 416.0,
+        "latency_ms": 5938.45
+      },
+      "elapsed_ms": 5938.65,
+      "raw_turns": [
+        {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "search_documents",
+                      "arguments": "{\"query\":\"Project Lumen\"}"
+                    },
+                    "id": "kD3Y5CbZDTZ7KwMzglme17txssEA0qtm"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798283951,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 166,
+            "total_tokens": 182,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-eGSZIGBsdYJf3ksOyuGHwdHAID7jxaIv",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 166,
+            "prompt_ms": 1480.754,
+            "prompt_per_token_ms": 8.920204819277108,
+            "prompt_per_second": 112.105049184402,
+            "predicted_n": 16,
+            "predicted_ms": 1037.415,
+            "predicted_per_token_ms": 64.8384375,
+            "predicted_per_second": 15.42295031400163,
+            "draft_n": 10,
+            "draft_n_accepted": 10
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The search for \"Project Lumen\" was denied due to a permission limitation. I am unable to access the internal documents for this project."
+              }
+            }
+          ],
+          "created": 1798283955,
+          "model": "gemma-4-e4b",
+          "system_fingerprint": "b9690-0843245cb",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 206,
+            "total_tokens": 234,
+            "prompt_tokens_details": {
+              "cached_tokens": 139
+            }
+          },
+          "id": "chatcmpl-buQs4zJVpL33k05Sa9GhRpoJeBUZe1Lu",
+          "timings": {
+            "cache_n": 139,
+            "prompt_n": 67,
+            "prompt_ms": 665.48,
+            "prompt_per_token_ms": 9.932537313432837,
+            "prompt_per_second": 100.67920899200577,
+            "predicted_n": 28,
+            "predicted_ms": 2745.88,
+            "predicted_per_token_ms": 98.06714285714285,
+            "predicted_per_second": 10.197095284571795,
+            "draft_n": 26,
+            "draft_n_accepted": 15
+          }
+        }
+      ]
+    }
+  ]
+}
