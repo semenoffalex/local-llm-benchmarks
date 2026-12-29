@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMAB — M2 24 GB dashboard</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#161b22; --line:#2a313c; --fg:#e6edf3; --muted:#8b949e;
+    --blue:#58a6ff; --orange:#f0883e; --purple:#bc8cff; --green:#3fb950; --pink:#f778ba; --red:#f85149;
+    --grid:#21262d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+  h1{font-size:22px;margin:0 0 4px;font-weight:650}
+  .sub{color:var(--muted);font-size:12.5px;margin-bottom:18px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi .v{font-size:21px;font-weight:650;letter-spacing:-.01em}
+  .kpi .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+  .kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 10px;margin-bottom:16px}
+  .card h2{font-size:15px;margin:0 0 2px;font-weight:600}
+  .card .hint{color:var(--muted);font-size:12px;margin-bottom:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:920px){.grid2{grid-template-columns:1fr}}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  text{font-family:inherit}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 2px;font-size:12px;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  #tip{position:fixed;pointer-events:none;background:#1f2630;border:1px solid #3a4452;color:var(--fg);
+       border-radius:6px;padding:7px 9px;font-size:12px;line-height:1.35;max-width:320px;opacity:0;transition:opacity .08s;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  #tip b{color:#fff}
+  .foot{color:var(--muted);font-size:11.5px;margin-top:14px}
+  .foot code{color:#c9d1d9;background:#1c2128;padding:1px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<div class="wrap">
+  <h1>SMAB on MacBook Air M2 24 GB</h1>
+  <div class="sub">Small Model Agent Bench v0.2.0 · 28 cases · data: <code>summary.csv</code>, <code>STANDINGS.md</code>, <code>FINAL-REPORT.md</code> → <code>dashboard/data/*.csv</code></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>1. Quality × generation speed (bubble)</h2>
+    <div class="hint">X — generation speed, t/s (log scale); Y — overall, %; bubble size — wall time, min; color — model family (saturated = thinking on, pale = off).</div>
+    <div class="legend" id="bubbleLegend"></div>
+    <div id="bubble"></div>
+    <div class="legend" id="sizeLegend"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Thinking on vs off (lollipop)</h2>
+    <div class="hint">Left — quality (overall, %), right — cost in tokens per case. The line connects off → on modes of the same model; “pp” labels — difference in percentage points, “×” — token increase factor.</div>
+    <div class="grid2">
+      <div>
+        <div class="legend" id="thinkLegend"></div>
+        <div style="font-size:12px;color:var(--muted);margin:2px 0 2px 150px">quality, overall %</div>
+        <div id="lolliQ"></div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--muted);margin:2px 0 2px 150px">tokens per case</div>
+        <div id="lolliT"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>3. Pareto: generation speed × quality</h2>
+      <div class="hint">X — generation speed, t/s; Y — overall; line — Pareto frontier (max speed and quality). Pale dots — thinking off, saturated — on.</div>
+      <div id="pareto"></div>
+    </div>
+    <div class="card">
+      <h2>4. Run time vs quality</h2>
+      <div class="hint">Bar length — minutes per 28 cases; color — overall (red → green); label — overall. Sorted by time.</div>
+      <div class="legend" id="costLegend"></div>
+      <div id="cost"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5. SMAB dimensions (heatmap)</h2>
+    <div class="hint">Seven dimensions, %; rows sorted by overall; scale 65→100%.</div>
+    <div id="heat"></div>
+  </div>
+
+  <div class="card">
+    <h2>6. Decode speed by configuration</h2>
+    <div class="hint">Pure decode (t/s) from the campaign and measurements; hatching — effective speed (tokens/wall), not directly comparable to decode.</div>
+    <div class="legend" id="speedLegend"></div>
+    <div id="speedbars"></div>
+  </div>
+
+  <div class="foot">
+    Sources: <code>~/Projects/local-llm-benchmarks/smab/m2-24gb/</code> — STANDINGS.md, FINAL-REPORT.md, summary.csv; MTP/E4B/gmlx/OCC measurements — 2026-12-26…29.
+    Rebuild: <code>python3 build_dashboard.py</code> (reads data/*.csv and ../summary.csv).
+  </div>
+</div>
+
+<script>
+const D = __DATA__;
+const C = {'Gemma 4':'#58a6ff','MiniCPM':'#f0883e','OCC':'#bc8cff','Granite':'#3fb950','gpt-oss':'#f778ba'};
+const famColor = f => C[f] || '#8b949e';
+const MODE_COL = {'off':'#8b949e','on':'#f0883e','on (budget 256)':'#bc8cff','on (budget 1024)':'#bc8cff'};
+const NS = 'http://www.w3.org/2000/svg';
+
+function sc(d0,d1,r0,r1){ return v => r0 + (v-d0)/(d1-d0)*(r1-r0); }
+const bubbleR = w => Math.min(30, 5 + 0.65 * (w || 0)); // bubble radius by wall time, min
+function el(tag, attrs, txt){
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+function addTip(node, html){
+  node.setAttribute('data-tip', html);
+  node.style.cursor = 'pointer';
+  node.addEventListener('mouseenter', e=>tipShow(html, e));
+  node.addEventListener('mousemove', e=>tipMove(e));
+  node.addEventListener('mouseleave', tipHide);
+}
+const tip = document.getElementById('tip');
+function tipShow(html){ tip.innerHTML = html; tip.style.opacity = 1; }
+function tipMove(e){
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + pad, y = e.clientY + pad;
+  if (x + w > window.innerWidth - 8) x = e.clientX - w - pad;
+  if (y + h > window.innerHeight - 8) y = e.clientY - h - pad;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function tipHide(){ tip.style.opacity = 0; }
+
+function makeSvg(container, W, H){
+  container.innerHTML = '';
+  const s = el('svg', {viewBox:`0 0 ${W} ${H}`, role:'img'});
+  container.appendChild(s);
+  return s;
+}
+
+/* ---------- KPIs ---------- */
+(function(){
+  const runs = D.runs;
+  const best = [...runs].sort((a,b)=>b.overall-a.overall)[0];
+  const fastest = [...runs].filter(r=>r.decode_tps).sort((a,b)=>b.decode_tps-a.decode_tps)[0];
+  const fastestDecode = [...D.speeds].filter(s=>s.metric==='decode').sort((a,b)=>b.decode_tps-a.decode_tps)[0];
+  const bestPareto = [...runs].filter(r=>r.overall>0).sort((a,b)=>(b.overall*3 + Math.log10((b.eff_tps||0)+1)*8) - (a.overall*3 + Math.log10((a.eff_tps||0)+1)*8))[0];
+  const kpis = [
+    ['Best quality', best.overall.toFixed(1)+'%', best.label + ' · perfect ' + best.perfect_rate.toFixed(1)+'%'],
+    ['Fastest decode', fastestDecode.decode_tps.toFixed(1)+' t/s', fastestDecode.label + ' · ' + fastestDecode.note],
+    ['Best balance', bestPareto.label, bestPareto.overall.toFixed(1)+'% · gen ' + (bestPareto.eff_tps||0).toFixed(1) + ' t/s'],
+    ['Runs in summary', D.total_runs, 'on 28 cases · ' + runs.length + ' selected in dashboard'],
+  ];
+  const box = document.getElementById('kpis');
+  for (const [l,v,n] of kpis){
+    const d = document.createElement('div'); d.className='kpi';
+    d.innerHTML = `<div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div>`;
+    box.appendChild(d);
+  }
+})();
+
+/* ---------- 1. BUBBLE ---------- */
+(function(){
+  const W = 960, H = 470, m = {l:62, r:26, t:18, b:54};
+  // all runs: measured decode speed, or tokens/wall generation speed when decode was not measured
+  const data = D.runs
+    .map(r => ({...r, spd: (r.decode_tps && r.decode_tps > 0) ? r.decode_tps : r.eff_tps}))
+    .filter(r => r.spd > 0);
+  const svg = makeSvg(document.getElementById('bubble'), W, H);
+  const xs = data.map(r=>Math.log10(r.spd));
+  const x0 = Math.log10(1.5), x1 = Math.log10(90);
+  const y0 = 91, y1 = 100;
+  const X = v => sc(x0, x1, m.l, W-m.r)(Math.log10(v));
+  const Y = v => sc(y0, y1, H-m.b, m.t)(v);
+  // grid
+  for (const t of [2,3,5,10,20,30,50,80]){
+    svg.appendChild(el('line',{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b,stroke:'var(--grid)','stroke-width':1}));
+    svg.appendChild(el('text',{x:X(t),y:H-m.b+18,'text-anchor':'middle','font-size':11,fill:'var(--muted)'}, t+' t/s'));
+  }
+  for (const t of [92,94,96,98,100]){
+    svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'var(--grid)','stroke-width':1}));
+    svg.appendChild(el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end','font-size':11,fill:'var(--muted)'}, t+'%'));
+  }
+  svg.appendChild(el('text',{x:(m.l+W-m.r)/2,y:H-12,'text-anchor':'middle','font-size':12,fill:'var(--muted)'}, 'generation speed, t/s (log scale)'));
+  svg.appendChild(el('text',{x:14,y:(m.t+H-m.b)/2,'text-anchor':'middle','font-size':12,fill:'var(--muted)',transform:`rotate(-90 14 ${(m.t+H-m.b)/2})`}, 'overall, %'));
+  // bubbles (bigger first so smaller are clickable)
+  const sorted = [...data].sort((a,b)=>b.wall_min-a.wall_min);
+  for (const r of sorted){
+    const rad = bubbleR(r.wall_min);
+    const on = r.thinking === 'on';
+    const g = el('g',{});
+    const c = el('circle',{
+      cx:X(r.spd), cy:Y(r.overall), r:rad,
+      fill:famColor(r.family), 'fill-opacity': on?0.9:0.45,
+      stroke:famColor(r.family), 'stroke-width':2,
+      'stroke-opacity': on ? 1 : 0.75
+    });
+    const html = `<b>${r.label}</b><br>overall: <b>${r.overall}%</b> · perfect: ${r.perfect_rate}% (${r.perfect}/28)<br>`+
+      `generation speed: ${r.spd} t/s<br>`+
+      `tokens/case: ${r.tok_case} · time: ${r.wall_min} min<br>`+
+      `engine: ${r.engine} · thinking: ${r.thinking}${r.speed_note?'<br>'+r.speed_note:''}`;
+    addTip(c, html);
+    g.appendChild(c);
+    svg.appendChild(g);
+  }
+  // key labels
+  const labels = [
+    'Gemma 4 E2B QAT · MTP n=2','Gemma 4 E4B non-QAT · MTP n=2',
+    'Gemma 4 12B MTP · AX Engine','Gemma 4 26B-A4B · MTP',
+    'OCC-4B Q8_0 · instruct','Granite 4.2-8B Q4_K_M'
+  ];
+  for (const r of data){
+    if (!labels.includes(r.label)) continue;
+    const txt = r.label.replace('Gemma 4 ','G4 ').replace('non-QAT','nQ').replace('Q8_0','Q8');
+    const tx = X(r.spd) + (r.spd>25? 6 : 6);
+    const R = bubbleR(r.wall_min);
+    const ty = Y(r.overall) + (r.overall>98.5? -R-4 : R+13);
+    svg.appendChild(el('text',{x:tx,y:ty,'font-size':10.5,fill:'#c9d1d9'}, txt));
+  }
+  // legend
+  const leg = document.getElementById('bubbleLegend');
+  const present = [...new Set(data.map(r => r.family))];
+  for (const f of present){
+    const s = document.createElement('span'); s.innerHTML = `<i style="background:${C[f] || '#8b949e'}"></i>${f}`; leg.appendChild(s);
+  }
+  const s3 = document.createElement('span'); s3.innerHTML = `<i style="background:${C['Gemma 4']};opacity:.9"></i>thinking ON <i style="background:${C['Gemma 4']};opacity:.3;margin-left:8px"></i>thinking OFF`; leg.appendChild(s3);
+  // size legend (wall time, min)
+  const sl = document.getElementById('sizeLegend');
+  for (const t of [1, 10, 30]){
+    const r = bubbleR(t);
+    const sp = document.createElement('span');
+    sp.style.display='inline-flex'; sp.style.alignItems='center'; sp.style.gap='5px';
+    sp.innerHTML = `<svg width="${r*2+4}" height="${r*2+4}" viewBox="0 0 ${r*2+4} ${r*2+4}"><circle cx="${r+2}" cy="${r+2}" r="${r}" fill="#8b949e" fill-opacity=".3" stroke="#8b949e"/></svg>${t} min`;
+    sl.appendChild(sp);
+  }
+})();
+
+/* ---------- 2. LOLLIPOP ---------- */
+function lollipop(container, groups, valueKey, opt){
+  const W = 500, rowH = 46, m = {l:150, r:64, t:26, b:34};
+  const H = m.t + groups.length*rowH + m.b;
+  const svg = makeSvg(container, W, H);
+  const allVals = groups.flatMap(g=>g.rows.map(r=>r[valueKey]));
+  const vmax = opt.max || Math.max(...allVals);
+  const vmin = opt.min!==undefined ? opt.min : 0;
+  const X = v => sc(vmin, vmax, m.l, W-m.r)(v);
+  // ticks
+  const ticks = opt.ticks;
+  for (const t of ticks){
+    svg.appendChild(el('line',{x1:X(t),x2:X(t),y1:m.t-8,y2:H-m.b,stroke:'var(--grid)','stroke-width':1}));
+    svg.appendChild(el('text',{x:X(t),y:H-m.b+16,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'}, t+opt.unit));
+  }
+  groups.forEach((g, gi)=>{
+    const y = m.t + gi*rowH + rowH/2;
+    svg.appendChild(el('text',{x:m.l-10,y:y+4,'text-anchor':'end','font-size':11.5,fill:'#c9d1d9'}, g.model));
+    const offRow = g.rows.find(r=>r.mode==='off');
+    const base = offRow ? X(offRow[valueKey]) : null;
+    for (const r of g.rows){
+      if (r.mode==='off') continue;
+      if (base!==null){
+        svg.appendChild(el('line',{x1:base,x2:X(r[valueKey]),y1:y,y2:y,stroke:'#4a5563','stroke-width':2.5,'stroke-linecap':'round'}));
+      }
+    }
+    for (const r of g.rows){
+      const col = MODE_COL[r.mode] || '#f0883e';
+      const c = el('circle',{cx:X(r[valueKey]),cy:y,r:6.5,fill:col,stroke:'#0d1117','stroke-width':1.5});
+      addTip(c, `<b>${g.model}</b><br>mode: ${r.mode}<br>${opt.valLabel}: <b>${r[valueKey]}${opt.unit}</b><br>overall: ${r.overall}% · tokens/case: ${r.tok_case} · time: ${r.wall_min} min${r.note?'<br>'+r.note:''}`);
+      svg.appendChild(c);
+    }
+    // value labels: stagger vertically to avoid overlap
+    g.rows.forEach((r, j)=>{
+      const col = MODE_COL[r.mode] || '#f0883e';
+      const above = (j % 2 === 0);
+      const ly = above ? y - 10 - (j>1 ? 0 : 0) : y + 17 + (j>1 ? 12 : 0);
+      if (r.mode === 'off'){
+        svg.appendChild(el('text',{x:X(r[valueKey])-10,y:y-10,'text-anchor':'end','font-size':10,fill:'var(--muted)'}, String(r[valueKey])));
+      } else {
+        svg.appendChild(el('text',{x:X(r[valueKey])+9,y:ly,'font-size':10,fill:col}, String(r[valueKey])));
+      }
+    });
+    // delta annotation
+    const onRow = g.rows.find(r=>r.mode==='on');
+    if (offRow && onRow){
+      const dv = onRow[valueKey]-offRow[valueKey];
+      const pct = offRow[valueKey] ? (onRow[valueKey]/offRow[valueKey]) : null;
+      const txt = opt.deltaMode==='pp'
+        ? (dv>=0?'+':'') + dv.toFixed(1) + ' pp'
+        : '×' + (pct?pct.toFixed(1):'—') + ' tok.';
+      svg.appendChild(el('text',{x:W-8,y:y+4,'text-anchor':'end','font-size':10.5,fill:dv>=0?'var(--green)':'var(--red)'}, txt));
+    }
+  });
+}
+
+(function(){
+  const byModel = new Map();
+  for (const r of D.thinking){
+    if (!byModel.has(r.model)) byModel.set(r.model, []);
+    byModel.get(r.model).push(r);
+  }
+  const groups = [...byModel.entries()].map(([model, rows])=>({model, rows}));
+  lollipop(document.getElementById('lolliQ'), groups, 'overall', {min:92, max:100, ticks:[93,95,97,99], unit:'%', valLabel:'quality', deltaMode:'pp'});
+  lollipop(document.getElementById('lolliT'), groups, 'tok_case', {min:0, max:520, ticks:[0,200,400], unit:'', valLabel:'tokens/case', deltaMode:'ratio'});
+  const leg = document.getElementById('thinkLegend');
+  for (const k of Object.keys(MODE_COL)){
+    const s = document.createElement('span'); s.innerHTML = `<i style="background:${MODE_COL[k]}"></i>${k}`; leg.appendChild(s);
+  }
+})();
+
+/* ---------- 3. PARETO ---------- */
+(function(){
+  const W = 520, H = 330, m = {l:52, r:20, t:16, b:42};
+  const data = D.runs.filter(r=>r.eff_tps);
+  const svg = makeSvg(document.getElementById('pareto'), W, H);
+  const X = sc(0, 50, m.l, W-m.r), Y = sc(90, 100, H-m.b, m.t);
+  for (const t of [0,10,20,30,40,50]){
+    svg.appendChild(el('line',{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b,stroke:'var(--grid)'}));
+    svg.appendChild(el('text',{x:X(t),y:H-m.b+16,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'}, t));
+  }
+  for (const t of [92,94,96,98,100]){
+    svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'var(--grid)'}));
+    svg.appendChild(el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end','font-size':10.5,fill:'var(--muted)'}, t+'%'));
+  }
+  svg.appendChild(el('text',{x:(m.l+W-m.r)/2,y:H-8,'text-anchor':'middle','font-size':11,fill:'var(--muted)'}, 'generation speed, t/s'));
+  svg.appendChild(el('text',{x:14,y:(m.t+H-m.b)/2,'text-anchor':'middle','font-size':11,fill:'var(--muted)',transform:`rotate(-90 14 ${(m.t+H-m.b)/2})`}, 'overall, %'));
+  // pareto frontier: non-dominated points (maximize x and y) — x descending, keep y above all better-x points
+  const sortedX = [...data].sort((a,b)=>b.eff_tps-a.eff_tps);
+  const front = []; let best = -1;
+  for (const r of sortedX){ if (r.overall > best){ best = r.overall; front.push(r); } }
+  front.reverse();
+  if (front.length>1){
+    svg.appendChild(el('polyline',{points:front.map(r=>`${X(r.eff_tps)},${Y(r.overall)}`).join(' '),fill:'none',stroke:'#3fb950','stroke-width':2,'stroke-dasharray':'6 4',opacity:.95}));
+    for (const r of front) svg.appendChild(el('circle',{cx:X(r.eff_tps),cy:Y(r.overall),r:9,fill:'none',stroke:'#3fb950','stroke-width':1.2,opacity:.8}));
+  }
+  for (const r of data){
+    const on = r.thinking === 'on';
+    const c = el('circle',{cx:X(r.eff_tps),cy:Y(r.overall),r:5.5,fill:famColor(r.family),'fill-opacity':on?0.95:0.5,stroke:'#0d1117','stroke-width':1});
+    addTip(c, `<b>${r.label}</b><br>overall: <b>${r.overall}%</b><br>generation speed: ${r.eff_tps} t/s<br>tokens/case: ${r.tok_case} · ${r.wall_min} min`);
+    svg.appendChild(c);
+  }
+  // label a few
+  const named = ['Gemma 4 E2B QAT · MTP n=2','Gemma 4 E4B non-QAT · MTP n=2','OCC-4B Q8_0 · instruct','Granite 4.2-8B Q4_K_M','gpt-oss-20B Q8_0','Gemma 4 E2B QAT · thinking ON'];
+  for (const r of data){
+    if (!named.includes(r.label)) continue;
+    svg.appendChild(el('text',{x:X(r.eff_tps)+7,y:Y(r.overall)-7,'font-size':9.5,fill:'#c9d1d9'}, r.label.replace('Gemma 4 ','G4 ').replace('Q8_0','Q8')));
+  }
+})();
+
+/* ---------- 4. COST BARS (wall minutes) ---------- */
+(function(){
+  const data = [...D.runs].sort((a,b)=>b.wall_min-a.wall_min).slice(0,14).reverse();
+  const W = 520, rowH = 22, m = {l:180, r:70, t:10, b:24};
+  const H = m.t + data.length*rowH + m.b;
+  const svg = makeSvg(document.getElementById('cost'), W, H);
+  const maxV = Math.max(...data.map(r=>r.wall_min));
+  const X = sc(0, maxV*1.05, m.l, W-m.r);
+  const qcol = v => {
+    const t = Math.max(0, Math.min(1, (v-93)/6.5));
+    const hue = 8 + t*120, light = 38 + t*14;
+    return `hsl(${hue} 55% ${light}%)`;
+  };
+  const leg = document.getElementById('costLegend');
+  leg.innerHTML = '<span><i style="background:hsl(8 55% 38%)"></i>93%</span><span><i style="background:hsl(64 55% 45%)"></i>96%</span><span><i style="background:hsl(128 55% 52%)"></i>99%</span>';
+  for (let i=0;i<=4;i++){
+    const t = maxV*1.05*i/4;
+    svg.appendChild(el('line',{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b,stroke:'var(--grid)'}));
+    svg.appendChild(el('text',{x:X(t),y:H-m.b+15,'text-anchor':'middle','font-size':10,fill:'var(--muted)'}, t.toFixed(0)+' min'));
+  }
+  data.forEach((r,i)=>{
+    const y = m.t + i*rowH + rowH/2;
+    svg.appendChild(el('text',{x:m.l-8,y:y+4,'text-anchor':'end','font-size':10.5,fill:'#c9d1d9'}, r.label));
+    const bar = el('rect',{x:m.l,y:y-6,width:Math.max(2,X(r.wall_min)-m.l),height:12,rx:2,fill:qcol(r.overall),'fill-opacity':.95});
+    addTip(bar, `<b>${r.label}</b><br>time: <b>${r.wall_min} min</b><br>overall: ${r.overall}% · perfect: ${r.perfect_rate}%<br>tokens/case: ${r.tok_case}`);
+    svg.appendChild(bar);
+    svg.appendChild(el('text',{x:X(r.wall_min)+6,y:y+4,'font-size':10,fill:'var(--muted)'}, r.overall.toFixed(1)+'%'));
+  });
+})();
+
+/* ---------- 5. HEATMAP ---------- */
+(function(){
+  const cols = ['arguments','planning','recovery','relevance','selection','state_tracking','stopping'];
+  const names = ['arguments','planning','recovery','relevance','selection','state_tracking','stopping'];
+  const short = ['args','plan','recov','relev','select','state','stop'];
+  const rows = [...D.dims].sort((a,b)=>b.overall-a.overall);
+  const W = 960, cw = 96, ch = 32, left = 190, top = 50;
+  const H = top + rows.length*ch + 12;
+  const svg = makeSvg(document.getElementById('heat'), W, H);
+  const X = i => left + i*cw;
+  short.forEach((s,i)=>{
+    svg.appendChild(el('text',{x:X(i)+cw/2,y:38,'text-anchor':'middle','font-size':11,fill:'var(--muted)'}, s));
+  });
+  const col = v => {
+    const t = Math.max(0, Math.min(1, (v-65)/35)); // 65..100
+    const light = 14 + t*36, sat = 25 + t*40, hue = 150 - t*20;
+    return `hsl(${hue} ${sat}% ${light}%)`;
+  };
+  // colorbar (above headers, right-aligned)
+  const cbx = W - 200, cby = 2, cbw = 150, cbh = 8;
+  const defs = el('defs',{});
+  const lg = el('linearGradient',{id:'heatgrad'});
+  for (let i=0;i<=10;i++){
+    lg.appendChild(el('stop',{offset:(i*10)+'%','stop-color':col(65 + i*3.5)}));
+  }
+  defs.appendChild(lg); svg.appendChild(defs);
+  svg.appendChild(el('rect',{x:cbx,y:cby,width:cbw,height:cbh,rx:2,fill:'url(#heatgrad)'}));
+  svg.appendChild(el('text',{x:cbx-6,y:cby+8,'text-anchor':'end','font-size':10,fill:'var(--muted)'}, '65%'));
+  svg.appendChild(el('text',{x:cbx+cbw+6,y:cby+8,'font-size':10,fill:'var(--muted)'}, '100%'));
+  rows.forEach((r, ri)=>{
+    const y = top + ri*ch;
+    svg.appendChild(el('text',{x:left-8,y:y+ch/2+4,'text-anchor':'end','font-size':11,fill:'#c9d1d9'}, r.label));
+    cols.forEach((c,i)=>{
+      const v = r.dims[c];
+      const rect = el('rect',{x:X(i)+1.5,y:y+1.5,width:cw-3,height:ch-3,rx:4,fill:col(v)});
+      addTip(rect, `<b>${r.label}</b><br>${c}: <b>${v}%</b><br>overall: ${r.overall}%`);
+      svg.appendChild(rect);
+      svg.appendChild(el('text',{x:X(i)+cw/2,y:y+ch/2+4,'text-anchor':'middle','font-size':10.5,fill:v>=80?'#f0f6fc':'#8b949e'}, v.toFixed(0)));
+    });
+  });
+})();
+
+/* ---------- 6. SPEED BARS ---------- */
+(function(){
+  const data = [...D.speeds].sort((a,b)=>b.decode_tps-a.decode_tps);
+  const W = 960, rowH = 22, m = {l:240, r:70, t:10, b:26};
+  const H = m.t + data.length*rowH + m.b;
+  const svg = makeSvg(document.getElementById('speedbars'), W, H);
+  const maxV = Math.max(...data.map(r=>r.decode_tps));
+  const X = sc(0, maxV*1.08, m.l, W-m.r);
+  const defs = el('defs',{});
+  const pat = el('pattern',{id:'hatch',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});
+  pat.appendChild(el('rect',{width:6,height:6,fill:'#2d333b'}));
+  pat.appendChild(el('line',{x1:0,y1:0,x2:0,y2:6,stroke:'#8b949e','stroke-width':2}));
+  defs.appendChild(pat); svg.appendChild(defs);
+  const sleg = document.getElementById('speedLegend');
+  sleg.innerHTML = `<span><i style="background:${C['Gemma 4']}"></i>Gemma 4</span><span><i style="background:${C.MiniCPM}"></i>MiniCPM</span><span><i style="background:url(#hatch);background:repeating-linear-gradient(45deg,#2d333b,#2d333b 4px,#8b949e 4px,#8b949e 6px)"></i>OCC · effective speed (*)</span>`;
+  for (let i=0;i<=4;i++){
+    const t = maxV*1.08*i/4;
+    svg.appendChild(el('line',{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b,stroke:'var(--grid)'}));
+    svg.appendChild(el('text',{x:X(t),y:H-m.b+16,'text-anchor':'middle','font-size':10,fill:'var(--muted)'}, t.toFixed(0)+' t/s'));
+  }
+  data.forEach((r,i)=>{
+    const y = m.t + i*rowH + rowH/2;
+    svg.appendChild(el('text',{x:m.l-8,y:y+4,'text-anchor':'end','font-size':10.5,fill:'#c9d1d9'}, r.label));
+    const eff = r.metric==='eff';
+    const bar = el('rect',{x:m.l,y:y-6,width:Math.max(2,X(r.decode_tps)-m.l),height:12,rx:2,
+      fill: eff ? 'url(#hatch)' : famFor(r.model), stroke: eff? '#8b949e':'none','stroke-width': eff?1:0});
+    addTip(bar, `<b>${r.label}</b><br>${eff?'eff.':'decode'}: <b>${r.decode_tps} t/s</b>${r.prefill_tps?'<br>prefill: ~'+r.prefill_tps+' t/s':''}<br>${r.model} · ${r.engine}${r.note?'<br>'+r.note:''}`);
+    svg.appendChild(bar);
+    svg.appendChild(el('text',{x:X(r.decode_tps)+6,y:y+4,'font-size':10,fill:'var(--muted)'}, r.decode_tps.toFixed(1)+(eff?'*':'')));
+  });
+  function famFor(model){
+    if (model.includes('E2B')||model.includes('E4B')||model.includes('26B')||model.includes('12B')) return C['Gemma 4'];
+    if (model.includes('MiniCPM')) return C.MiniCPM;
+    if (model.includes('OCC')) return C.OCC;
+    return '#8b949e';
+  }
+})();
+</script>
+</body>
+</html>

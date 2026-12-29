@@ -4,7 +4,7 @@
 > Вторая кампания (поиск оптимального оркестратора: 38 прогонов, 6 движков, 15+ моделей) —
 > в [`FINAL-REPORT.md`](FINAL-REPORT.md); лестница результатов — в [`STANDINGS.md`](STANDINGS.md);
 > машинно-независимая сводка по всем прогонам — в [`summary.csv`](summary.csv); сырые прогоны и
-> трейсы — в [`runs/`](runs/).
+> трейсы — в [`runs/`](runs/); интерактивный дашборд — [`dashboard/dashboard.html`](dashboard/dashboard.html).
 > Переносимые рецепты: [`../../recipes/`](../../recipes/) · разборы движков: [`../../engines/`](../../engines/) ·
 > скрипты и замеры: [`../../harness/`](../../harness/).
 
@@ -224,3 +224,8 @@ REASONING_BUDGET=256 ~/Projects/local-llm-benchmarks/harness/start_e2b_optimal.s
 - `summary.csv` — 38 полных прогонов: overall, perfect-case rate, ток/кейс, время, 7 измерений
 - `STANDINGS.md` — лестница всех прогонов с обсуждением
 - `FINAL-REPORT.md` — технический отчёт: методология, все цифры, проверенные и опровергнутые рецепты
+- `dashboard/dashboard.html` — интерактивный дашборд (self-contained, без внешних зависимостей):
+  bubble «качество × скорость генерации» (размер — время прогона, цвет — семейство, бледнее —
+  thinking off), lollipop thinking on/off, Pareto-фронт, время против качества, heatmap по 7
+  измерениям SMAB, скорость декода по конфигурациям. Данные — `dashboard/data/*.csv`, сборка —
+  `python3 dashboard/build_dashboard.py` (читает `summary.csv` и `data/*.csv`)
