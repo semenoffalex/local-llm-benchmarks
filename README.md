@@ -34,7 +34,7 @@
 **M2 24 ГБ.** Оркестратор: **Gemma 4 E2B QAT UD-Q4_K_XL + MTP-драфт `n_max=2` на llama.cpp** —
 97.6% SMAB при 61 t/s и 56 с на прогон. Максимум качества — тот же сервер с `--reasoning-budget 256`
 (99.2%, ~10 мин). Подробно: [FINAL-REPORT.md](smab/m2-24gb/FINAL-REPORT.md).
-Интерактивный дашборд кампании: [smab/m2-24gb/dashboard/dashboard.html](smab/m2-24gb/dashboard/dashboard.html).
+Интерактивный дашборд кампании: [открыть в браузере (GitHub Pages)](https://semenoffalex.github.io/local-llm-benchmarks/smab/m2-24gb/dashboard/dashboard.html) · [исходник](smab/m2-24gb/dashboard/dashboard.html).
 
 **RTX 16 ГБ.** Лучший результат набора — Brilliance IQ3_S 97.2% при 95.9 tok/s; MoE-модели
 крупнее 16 ГБ считались с `--cpu-moe`. Подробно: [smab/README.md](smab/README.md).
