@@ -345,6 +345,23 @@ python3 -m smab run --model gemma-4-e2b --base-url http://127.0.0.1:8080/v1 \
 - **E4B non-QAT с мышлением off**: 98.9% (26/28), +1.3 п.п. к E2B и лучше «думающего» E4B (98.5%, 364 ток/кейс, 13.1 мин); провалы только `plan_002` (80%) и `recover_002` (90%).
 - **Скорость E4B на M2 (measure_gen 256, ABBA)**: MTP `n_max=3` 23–24 t/s > без MTP 20.5–21.7 > `n_max=2` 16.2–18.0. Для E4B оптимум по скорости — `n_max=3` (в отличие от E2B); детали и сырые логи — [`e4b-mtp-speed-2026-12-26/`](e4b-mtp-speed-2026-12-26/README.md).
 
+## Дополнение 2026-12-29: OCC-4B на Unsloth Studio (`occ-ai/OCC-4B-GGUF`, Q8_0)
+
+Две версии (instruct и thinking) на одном сервере Unsloth Studio `:8888` (llama.cpp, `-c 65536`, KV `q8_0`,
+`--spec-type draft-mtp --spec-draft-n-max 3`, `--reasoning on --reasoning-budget 1024`), native/original,
+T=0, max_tokens 512, seed 0:
+
+| Режим | Overall | Perfect | ток/кейс | Время | Эфф. t/s | args | plan | recov | relevance | sel | state | stop |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| instruct (мышление off) | 93.5% | 85.7% | 229 | 5.6 мин | 19.2 | 97.8 | 100 | 100 | **66.7** | 97.6 | 93.3 | 92.9 |
+| thinking (budget 1024) | **93.8%** | 85.7% | 390 | **23.0 мин** | 7.9 | 98.6 | 100 | 100 | **83.3** | 96.4 | 86.7 | 92.3 |
+
+- Обе версии далеки от Gemma 4 E2B (97.6%) и E4B (98.9%) и тратят в 3–6× больше токенов на кейс.
+- Thinking поднимает relevance (+16.6 п.п., цикл `rel_006` исчезает), но просаживает state_tracking/selection и стоит 4× времени и +70% токенов; итог +0.3 п.п.
+- Провалы: instruct — `rel_006` 0% (`max_turns`), `rel_005` 55.6%, `arg_003` 77.8%, `recover_002` 83.3%; thinking — `rel_005` 0% (`max_turns`), `sel_004` и `recover_002` по 66.7%.
+- Probe: 10 ok / 2 unsupported, рекомендован `native`, constrained decoding — `sglang-json-schema`.
+- Прогоны: `runs/unsloth-occ4b-native.{json,md}`, `runs/unsloth-occ4b-thinking-native.{json,md}`, probe — `runs/probe-unsloth-occ4b.{json,md}`.
+
 ## Приложение: артефакты
 
 | Что | Где в репозитории |

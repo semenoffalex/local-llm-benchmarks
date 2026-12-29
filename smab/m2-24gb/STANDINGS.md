@@ -34,7 +34,9 @@
 | 94.7% | LFM2.5 | llama.cpp | 12.5 мин | 327 |
 | **94.6%** | **MiniCPM5-2B Q8 + DSpark** | llama.cpp b13004 | 3.9 мин | 80 |
 | **94.6%** | **MiniCPM5-2B 8-bit** | **SGLang MLX** | **1.7–2.2 мин** | 80–81 |
+| **93.8%** | **OCC-4B Q8_0 (thinking on, budget 1024)** | **Unsloth Studio** | 23.0 мин | 390 |
 | 93.7% | gpt-oss-20B Q8_0 | llama.cpp | 9.9 мин | 142 |
+| 93.5% | OCC-4B Q8_0 (instruct, мышление off) | Unsloth Studio | 5.6 мин | 229 |
 | 89.4% | Granite H-Tiny | MLX | 4.6 мин | 114 |
 | 87.4% | MiniCPM5-2B Q4_K_M + DSpark | llama.cpp | 4.5 мин | 101 |
 | 87.1% | Granite H-Tiny Q4 | llama.cpp | 5.6 мин | 107 |
